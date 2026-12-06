@@ -54,6 +54,7 @@ Charter for text, Commit Mono for code, both from anandprashant.com. Sizes are o
 - Lists have no bullet glyphs. Items are separated by space.
 - Code sits on the paper with no box. To focus lines, the others shrink to `text-code-small` and fade (`Code` `focus` prop).
 - Diagram outlines (model boxes, memory blocks) are 2px `rule-strong`, square corners. A running model's outline turns `ink`.
+- Charts have a 2px `rule-strong` baseline. Chart legends use a small square swatch, then the meaning in `ink`. Token legends (slides 17, 39) write each label in its own token color instead.
 - Accent appears only inside diagrams.
 - No slide transitions. Step reveals fade over 200 ms.
 - Placeholders for content still to come are plain `ink-muted` text in brackets, like `[photo]`.

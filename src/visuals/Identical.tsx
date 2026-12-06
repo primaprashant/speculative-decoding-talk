@@ -36,7 +36,7 @@ export default function Identical() {
   const finished = checked === rows;
 
   return (
-    <div ref={ref} className="flex flex-col gap-10">
+    <div ref={ref} className="flex flex-col gap-6">
       <div className="grid grid-cols-[1fr_80px_1fr] font-mono text-code-small">
         <p className="mb-6 font-text text-small font-bold">{labels[0]}</p>
         <span />
