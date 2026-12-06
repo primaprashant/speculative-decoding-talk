@@ -1,0 +1,11 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import { COMMAND, OUTPUT } from '../data/bench';
+---
+
+<Slide title="Running it on this laptop">
+  <Code code={COMMAND} lang="bash" />
+  <p class="mt-16 mb-4 text-small text-ink-muted">Expected</p>
+  <pre class="font-mono text-code">{OUTPUT}</pre>
+</Slide>

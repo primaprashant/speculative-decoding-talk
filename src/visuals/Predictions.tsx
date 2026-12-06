@@ -19,8 +19,8 @@ export default function Predictions() {
     <div ref={ref} className="flex flex-col">
       <div className="flex">
         {PREDICTIONS.slice(0, COUNT).map((odds, i) => (
-          <div key={i} className="flex h-[192px] items-end justify-center" style={{ width: COLUMN }}>
-            <Bars data={odds} height={150} barWidth={28} gap={4} labels={passed ? 'top' : 'none'} show={passed} />
+          <div key={i} className={`flex h-[200px] items-end justify-center transition-opacity duration-200 ${passed ? 'opacity-100' : 'opacity-0'}`} style={{ width: COLUMN }}>
+            <Bars data={odds} height={150} barWidth={28} gap={4} labels="top" show={passed} />
           </div>
         ))}
       </div>

@@ -34,7 +34,7 @@ const list = soFar.slice(0, items);
     </div>
     <div>
       <p class="mb-10 text-small text-ink-muted">So far</p>
-      <ul class="flex flex-col gap-6 text-small text-pretty">
+      <ul class="flex flex-col gap-3 text-small text-pretty">
         {list.map((item, i) => <li class:list={[i < items - fresh && 'text-ink-muted']}>{item}</li>)}
       </ul>
     </div>

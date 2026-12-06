@@ -1,0 +1,13 @@
+---
+import Checkpoint from '../components/Checkpoint.astro';
+---
+
+<Checkpoint
+  answers={[
+    'Each pass reads the whole model, so checking k guesses costs about one pass.',
+    'Partly. With greedy decoding, the big model decides every token. Seen live: same text.',
+    null,
+  ]}
+  items={6}
+  fresh={2}
+/>

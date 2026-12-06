@@ -1,0 +1,32 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+
+const code = `
+class LM:
+    """A language model plus its KV cache (its memory of tokens already read)."""
+
+    def __init__(self, model, temperature: float):
+        self.model = model
+        self.temperature = temperature
+        self.cache = make_prompt_cache(model)
+
+    def seen(self) -> int:
+        """How many tokens are in the cache."""
+        return self.cache[0].offset
+
+    def probs(self, tokens: list[int]) -> mx.array:
+        """Read the tokens not seen yet; return one next-token distribution per token read."""
+        logits = self.model(mx.array(tokens[self.seen() :])[None], cache=self.cache)[0]
+        return to_probs(logits, self.temperature)
+
+    def rewind(self, n: int) -> None:
+        """Forget everything after the first n tokens (used to drop rejected guesses)."""
+        if self.seen() > n:
+            trim_prompt_cache(self.cache, self.seen() - n)
+`;
+---
+
+<Slide title="A model with a memory you can rewind">
+  <Code code={code} focus={['1-7', '7', '15', '18-21']} />
+</Slide>

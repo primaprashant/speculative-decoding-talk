@@ -1,0 +1,11 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import VerifyGreedy from '../visuals/VerifyGreedy';
+import { VERIFY } from '../data/verify-code';
+---
+
+<Slide title="verify keeps or rejects each guess" steps={4}>
+  <Code code={VERIFY} focus={['1-2', '4-5', '4-5', '8-10', '11']} />
+  <div class="mt-8"><VerifyGreedy client:load /></div>
+</Slide>

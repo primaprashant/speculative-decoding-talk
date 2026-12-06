@@ -1,0 +1,9 @@
+---
+import Slide from '../components/Slide.astro';
+import CodeMap from '../visuals/CodeMap';
+import source from '../../docs/talk/speculative.py?raw';
+---
+
+<Slide title="The whole thing is 64 lines of code" steps={5}>
+  <CodeMap client:load source={source} />
+</Slide>
