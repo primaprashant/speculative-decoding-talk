@@ -1,0 +1,13 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import AcceptProb from '../visuals/AcceptProb';
+
+const code = `if mx.random.uniform().item() < (p[i, guess] / q[i, guess]).item():`;
+---
+
+<Slide title="Accept a guess with probability min(1, p/q)" steps={1}>
+  <p class="text-display font-bold">min(1, p / q)</p>
+  <Code class="mt-6 mb-2" code={code} />
+  <AcceptProb client:load />
+</Slide>

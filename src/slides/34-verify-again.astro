@@ -1,0 +1,23 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import OneHotToReal from '../visuals/OneHotToReal';
+import { VERIFY } from '../data/verify-code';
+
+// Notes sit level with lines 5, 9 and 11; lines 5 and 9-11, the lines in focus (28px * 1.4); the others are 18px * 1.4.
+const FOCUS = [5, 9, 10, 11];
+const top = (line: number) => Array.from({ length: line - 1 }, (_, i) => (FOCUS.includes(i + 1) ? 39.2 : 25.2)).reduce((a, b) => a + b, 0);
+const notes = [
+  { line: 5, text: 'min(1, p/q)' },
+  { line: 9, text: 'leftover' },
+  { line: 11, text: 'extra token' },
+];
+---
+
+<Slide title="verify already does all of this" steps={1}>
+  <div class="relative">
+    <Code code={VERIFY} focus={['5,9-11', '5,9-11']} />
+    {notes.map((note) => <p class="absolute left-[1420px] text-small leading-[39px] text-ink-muted" style={{ top: `${top(note.line)}px` }}>{note.text}</p>)}
+  </div>
+  <div class="mt-8"><OneHotToReal client:load /></div>
+</Slide>

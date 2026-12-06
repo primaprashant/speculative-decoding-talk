@@ -1,0 +1,9 @@
+---
+import Slide from '../components/Slide.astro';
+import Sampling from '../visuals/Sampling';
+---
+
+<Slide title="Chat models sample from probabilities" steps={3}>
+  <p class="-mt-8 mb-12 text-small text-ink-muted">Next token after “Every morning I brew a cup of coffee with a”, temperature 0.7</p>
+  <Sampling client:load />
+</Slide>

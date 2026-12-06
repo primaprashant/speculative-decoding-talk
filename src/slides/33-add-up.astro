@@ -1,0 +1,9 @@
+---
+import Slide from '../components/Slide.astro';
+import AddUp from '../visuals/AddUp';
+---
+
+<Slide title="Kept plus leftover equals the big model’s odds" steps={2}>
+  <AddUp client:load />
+  <p data-step="2" class="mt-10 text-body font-bold">Not an approximation. Any small model gives exactly the big model’s odds.</p>
+</Slide>

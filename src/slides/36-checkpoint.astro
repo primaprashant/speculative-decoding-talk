@@ -1,0 +1,13 @@
+---
+import Checkpoint from '../components/Checkpoint.astro';
+---
+
+<Checkpoint
+  answers={[
+    'Each pass reads the whole model, so checking k guesses costs about one pass.',
+    'Accept with min(1, p/q), fill rejections from the leftover. The result has exactly the big model’s odds.',
+    null,
+  ]}
+  items={8}
+  fresh={2}
+/>
