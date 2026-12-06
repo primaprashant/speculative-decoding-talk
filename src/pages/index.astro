@@ -1,0 +1,13 @@
+---
+import Deck from '../layouts/Deck.astro';
+
+// Every file in src/slides is one slide, ordered by filename.
+const modules = import.meta.glob<{ default: any }>('../slides/*.astro', { eager: true });
+const slides = Object.keys(modules)
+  .sort()
+  .map((path) => modules[path].default);
+---
+
+<Deck title="Speculative Decoding in 100 Lines of Python">
+  {slides.map((Slide) => <Slide />)}
+</Deck>

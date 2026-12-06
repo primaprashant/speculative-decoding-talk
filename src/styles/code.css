@@ -1,0 +1,19 @@
+/* Code blocks: no box, just type on paper. Token colors live in components/code-theme.ts. */
+.code pre {
+  margin: 0;
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code--line-height);
+  tab-size: 4;
+  overflow: visible;
+}
+
+.code .line {
+  transition: opacity 200ms ease-out;
+}
+
+/* When marked, lines outside `highlight` fade back. */
+.code.is-marked .line:not(.hl) {
+  opacity: 0.3;
+}

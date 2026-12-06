@@ -8,3 +8,12 @@ Apply these guidelines in every agent session.
 - **Be concise.** Keep responses, docs, comments, specs, plans, plan updates, and verification notes short, direct, and free of jargon. Include only what helps someone understand, decide, implement, or verify. Avoid repetition and unnecessary documents.
 - **Design with intent.** Never join UI items with separator characters (`·`, `•`, `—`, `|`); they read as careless, generated design. Use layout instead: alignment, spacing, columns or separate lines. Never mark status (failed, partial, ok) with colored dots or similar markers.
 - **Make the project easy for agents to navigate.** Use clear names, logical grouping, and reasonably short files and functions. Follow progressive disclosure: keep entry-point docs brief and link to focused details that agents can read when needed. Make relevant code and documentation easy to find without loading everything into context.
+
+## This project
+
+Slides for the PyCon Mini Tokyo 2026 talk "Speculative Decoding in 100 Lines of Python", built with Astro, Tailwind and React islands. One file per slide in `src/slides/`.
+
+- [docs/slides.md](docs/slides.md): running the deck, adding slides, steps, code, interactive visuals
+- [docs/design.md](docs/design.md): design tokens and rules; read before any visual change
+
+Run the dev server in the background with `npx astro dev --background` (manage it with `astro dev stop`, `status` and `logs`).

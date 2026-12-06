@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./code.css";
+
+/* Design tokens. Defaults are reset so only these exist. See docs/design.md. */
+@theme {
+  --color-*: initial;
+  --color-paper: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #555555;
+  --color-rule: #e6e6e6;
+  --color-rule-strong: #c6c6c6;
+  --color-accent: #185c9e;
+
+  --font-*: initial;
+  --font-text: "Charter", "Charter Fallback", Georgia, serif;
+  --font-mono: "Commit Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Sizes are for the 1920x1080 stage. */
+  --text-*: initial;
+  --text-display: 128px;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.015em;
+  --text-title: 72px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.01em;
+  --text-body: 44px;
+  --text-body--line-height: 1.4;
+  --text-small: 30px;
+  --text-small--line-height: 1.4;
+  --text-code: 34px;
+  --text-code--line-height: 1.5;
+
+  --spacing-margin-x: 160px;
+  --spacing-margin-y: 120px;
+  --container-measure: 1400px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(24 92 158 / 0.16);
+}
+
+/* Stage: fixed 1920x1080, scaled to fit by deck.ts. */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.slide[data-active] {
+  visibility: visible;
+}
+
+/* Step reveals: hidden but keeps its space until its step. */
+[data-step] {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+[data-step].is-shown {
+  opacity: 1;
+}

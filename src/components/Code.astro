@@ -1,0 +1,27 @@
+---
+// Highlighted code block. With `highlight`, the other lines fade at step `markStep`.
+import { Code as ShikiCode } from 'astro:components';
+import type { ShikiTransformer } from 'shiki';
+import theme from './code-theme';
+
+interface Props {
+  code: string;
+  lang?: string;
+  /** 1-based line numbers to keep at full strength. */
+  highlight?: number[];
+  /** Step at which the highlight turns on. */
+  markStep?: number;
+}
+
+const { code, lang = 'python', highlight = [], markStep = 1 } = Astro.props;
+
+const markLines: ShikiTransformer = {
+  line(node, line) {
+    if (highlight.includes(line)) this.addClassToHast(node, 'hl');
+  },
+};
+---
+
+<div class="code" data-mark={highlight.length ? markStep : undefined}>
+  <ShikiCode code={code.trim()} lang={lang as any} theme={theme} transformers={[markLines]} />
+</div>

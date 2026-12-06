@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+
+const points = [
+  'Each new token needs a full pass through the model.',
+  'Each pass reads every weight from memory.',
+  'The GPU spends most of that time waiting on memory, not computing.',
+];
+---
+
+<Slide title="Why language models are slow">
+  <ol class="flex max-w-measure flex-col gap-12 text-body">
+    {points.map((point, i) => <li data-step={i || undefined}>{point}</li>)}
+  </ol>
+</Slide>

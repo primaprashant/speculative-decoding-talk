@@ -1,0 +1,18 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+
+const code = `
+def speculate(target, draft, tokens, k=4):
+    guesses = []
+    for _ in range(k):
+        guesses.append(draft.next_token(tokens + guesses))
+
+    checked = target.next_tokens(tokens + guesses)
+    return accept(guesses, checked)
+`;
+---
+
+<Slide title="The draft loop">
+  <Code code={code} highlight={[3, 4]} />
+</Slide>

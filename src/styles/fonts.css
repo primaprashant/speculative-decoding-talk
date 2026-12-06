@@ -1,0 +1,68 @@
+/* Same faces as anandprashant.com. Files live in public/fonts. */
+@font-face {
+  font-family: "Charter";
+  src: url("/fonts/charter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Charter";
+  src: url("/fonts/charter-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Charter";
+  src: url("/fonts/charter-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Charter";
+  src: url("/fonts/charter-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("/fonts/commit-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("/fonts/commit-mono-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+/* Georgia scaled to Charter's metrics, used only if Charter fails to load. */
+@font-face {
+  font-family: "Charter Fallback";
+  src: local("Georgia");
+  font-weight: 400;
+  ascent-override: 98%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Charter Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  font-weight: 700;
+  size-adjust: 91.6%;
+  ascent-override: 107%;
+  descent-override: 25.8%;
+  line-gap-override: 0%;
+}

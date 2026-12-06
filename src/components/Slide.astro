@@ -1,0 +1,24 @@
+---
+// One slide on the 1920x1080 stage. See docs/slides.md.
+interface Props {
+  /** title: opening slide. statement: one big sentence. content: heading + body. */
+  layout?: 'title' | 'statement' | 'content';
+  /** Heading for content slides. */
+  title?: string;
+  /** Minimum step count, for islands that use useStep(). */
+  steps?: number;
+}
+
+const { layout = 'content', title, steps = 0 } = Astro.props;
+
+const layouts = {
+  title: 'justify-center',
+  statement: 'justify-center',
+  content: 'justify-start',
+};
+---
+
+<section data-slide data-steps={steps} class:list={['slide flex flex-col px-margin-x py-margin-y', layouts[layout]]}>
+  {title && <h2 class="mb-20 max-w-measure text-title font-bold">{title}</h2>}
+  <slot />
+</section>
