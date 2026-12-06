@@ -71,8 +71,14 @@ Use them with `client:load`, and set `steps` on the slide:
 Shared pieces live in `src/visuals/parts/`:
 
 - `tokens.ts`: token colors (`tokenClass.guess` and so on)
-- `Bars.tsx`: probability bars
+- `Legend.tsx`: what the token colors mean
+- `Bars.tsx`: simple probability bars
+- `OddsBars.tsx`, `OddsLegend.tsx`: the part 5 charts of `p` and `q`, built from segments that move between steps
 - `ModelBox.tsx`: the big and small model, to scale
+
+`Round.tsx` draws one round of the running example (slides 16 to 18), and `Race.tsx` the race (slides 2 and 39).
+
+The dev server sometimes misses Tailwind classes used for the first time in a new file. Restart it if a new class has no effect.
 
 Data lives in `src/data/`. Files marked PLACEHOLDER are listed in [talk/numbers.md](talk/numbers.md).
 

@@ -32,3 +32,19 @@ Build these in the talk repo. Leave `speculative.py` unchanged so the slides sta
    - Wall time of the live bench.
    - The k=4 rows for slide 27.
    - Qwen3 tokenization of the slide 7 sentence.
+
+## Slides waiting on data
+
+Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so on screen in muted brackets where noted.
+
+| Slide | Needs | File |
+| --- | --- | --- |
+| 2, 3, 17, 39 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
+| 7 | Qwen3 tokenization and token ids for the sentence. Ids show as "[id]". | `src/data/next-token.ts` (`SENTENCE`, `TOKEN_IDS`) |
+| 8, 11 | Qwen3-4B's top-3 next-token probabilities after each prefix of the sentence. | `src/data/next-token.ts` (`PREDICTIONS`) |
+| 16 | The big model's prediction after the last guess ("in") in round 1. Shows "…". | `src/data/example.ts` |
+| 27 | The real k=4 rows of the live bench ("..." cells). | `src/data/bench.ts` |
+| 38 | Token origins for the code and story outputs. Shows "[placeholder data]". | `src/data/token-origin.ts` |
+| 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
+
+Content still to fill in: the photo (6), the coffee shop name and photo (13), the LinkedIn QR code (42).
