@@ -1,0 +1,21 @@
+---
+import Slide from '../components/Slide.astro';
+import MemoryToChip from '../visuals/MemoryToChip';
+
+const lines = [
+  'Qwen3-4B in bf16: about 8 GB of weights',
+  'Each token reads all 8 GB from memory',
+  'M5 memory bandwidth: about 153 GB/s',
+  '153 ÷ 8 ≈ 19 tokens/s at most',
+  'Measured: 14 tokens/s',
+];
+---
+
+<Slide title="Every token reads all 8 GB of weights">
+  <div class="flex items-center justify-between gap-16">
+    <ul class="flex flex-col gap-6 text-body">
+      {lines.map((line) => <li>{line}</li>)}
+    </ul>
+    <MemoryToChip client:load />
+  </div>
+</Slide>

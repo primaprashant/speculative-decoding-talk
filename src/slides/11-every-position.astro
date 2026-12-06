@@ -1,0 +1,16 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import Predictions from '../visuals/Predictions';
+
+const code = `
+logits = self.model(mx.array(tokens[self.seen():])[None], cache=self.cache)[0]
+# shape: (tokens fed in, vocabulary size), one next-token prediction per position
+`;
+---
+
+<Slide title="One pass predicts the next token at every position" steps={1}>
+  <Predictions client:load />
+  <p data-step="1" class="mt-8 text-small text-ink-muted">One pass gives a prediction at every position.</p>
+  <div data-step="2" class="mt-12"><Code code={code} /></div>
+</Slide>

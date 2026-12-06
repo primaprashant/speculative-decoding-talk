@@ -1,0 +1,19 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import AutoregressiveLoop from '../visuals/AutoregressiveLoop';
+
+const code = `
+def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
+    """Plain autoregressive decoding: one full forward pass of the model per token."""
+    lm, tokens = LM(model, temperature), list(prompt)
+    while len(tokens) - len(prompt) < max_tokens and tokens[-1] != eos:
+        tokens.append(sample(lm.probs(tokens)[-1]))
+    return finish(tokens[len(prompt):], max_tokens, eos)
+`;
+---
+
+<Slide title="LLMs write one token per pass">
+  <AutoregressiveLoop client:load />
+  <Code class="mt-16" code={code} focus={['4-5']} />
+</Slide>

@@ -22,3 +22,8 @@
   font-size: var(--text-code-small);
   opacity: 0.3;
 }
+
+/* Indentation keeps the small width, so focused lines stay aligned with the rest. */
+.code:has(.is-focus) .indent {
+  font-size: var(--text-code-small);
+}

@@ -18,15 +18,15 @@ const list = soFar.slice(0, items);
 ---
 
 <Slide>
-  <div class="grid grid-cols-[650px_1fr] gap-x-20">
+  <div class="grid grid-cols-2 gap-x-20">
     <div>
       <p class="mb-10 text-small text-ink-muted">Questions</p>
-      <ol class="flex flex-col gap-12">
+      <ol class="flex flex-col gap-10">
         {
           questions.map((question, i) => (
             <li class:list={[!answers[i] && 'text-ink-muted']}>
               <p class="text-body font-bold">{question}</p>
-              {answers[i] && <p class="mt-2 text-small">{answers[i]}</p>}
+              {answers[i] && <p class="mt-3 text-small">{answers[i]}</p>}
             </li>
           ))
         }

@@ -32,6 +32,14 @@ const transformer: ShikiTransformer = {
     node.children = node.children.filter((child) => !(child.type === 'text' && child.value === '\n'));
   },
   line(node, line) {
+    // Wrap the indentation so it can keep one width while focused lines grow.
+    const first = node.children[0];
+    const text = first?.type === 'element' && first.children[0]?.type === 'text' ? first.children[0] : null;
+    const indent = text?.value.match(/^\s+/)?.[0];
+    if (text && indent) {
+      text.value = text.value.slice(indent.length);
+      node.children.unshift({ type: 'element', tagName: 'span', properties: { class: 'indent' }, children: [{ type: 'text', value: indent }] });
+    }
     const steps = lines.flatMap((list, step) => (list.includes(line) ? [step] : []));
     if (steps.length) node.properties['data-focus'] = steps.join(' ');
   },
