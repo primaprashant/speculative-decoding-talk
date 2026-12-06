@@ -13,7 +13,10 @@ Apply these guidelines in every agent session.
 
 Slides for the PyCon Mini Tokyo 2026 talk "Speculative Decoding in 100 Lines of Python", built with Astro, Tailwind and React islands. One file per slide in `src/slides/`.
 
+- [docs/talk/](docs/talk/README.md): the talk brief, what goes on each slide and why; build slides from this
 - [docs/slides.md](docs/slides.md): running the deck, adding slides, steps, code, interactive visuals
 - [docs/design.md](docs/design.md): design tokens and rules; read before any visual change
 
 Run the dev server in the background with `npx astro dev --background` (manage it with `astro dev stop`, `status` and `logs`).
+
+`drafts/` is git-ignored and holds unaccepted drafts (speaker notes, the original brief). Don't build from it.
