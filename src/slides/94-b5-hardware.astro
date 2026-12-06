@@ -1,0 +1,15 @@
+---
+import Backup from '../components/Backup.astro';
+---
+
+<Backup
+  title="The cheap check depends on hardware"
+  lines={[
+    'Time per pass, 1 → 16 tokens fed in:',
+    'Qwen3-0.6B bf16: 13.0 → 16.4 ms',
+    'Qwen3-4B bf16: 69.3 → 83.7 ms',
+    'Qwen3-0.6B 4-bit: 4.7 → 12.0 ms',
+    'Qwen3-8B 4-bit: 37.7 → 120.4 ms',
+    '4-bit kernels on MLX don’t stay flat: use a bf16 big model or a small k.',
+  ]}
+/>

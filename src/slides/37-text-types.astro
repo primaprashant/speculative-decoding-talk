@@ -1,0 +1,12 @@
+---
+import Slide from '../components/Slide.astro';
+import TextTypes from '../visuals/TextTypes';
+import { SAMPLED } from '../data/text-types';
+---
+
+<Slide title="Predictable text gets more guesses accepted">
+  <TextTypes />
+  <p class="mt-10 text-small text-ink-muted">
+    Greedy, 200 tokens, best k. With sampling (temperature 0.7, k = 4): {SAMPLED.map((s) => `${s.toFixed(2)}×`).join(', ')}.
+  </p>
+</Slide>

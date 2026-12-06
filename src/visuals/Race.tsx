@@ -45,8 +45,16 @@ export default function Race({ speed = 1, explain = false }: { speed?: number; e
   const done = elapsed >= endTime(plain);
 
   return (
-    <div ref={ref} className="flex flex-col gap-16">
-      <p className="max-w-measure text-body text-balance text-ink-muted">{trace.prompt}</p>
+    <div ref={ref} className="relative flex flex-col gap-16">
+      {!explain && <p className="max-w-measure text-body text-balance text-ink-muted">{trace.prompt}</p>}
+      {explain && (
+        <div className="flex gap-12 text-body">
+          <span className={tokenClass.guess}>accepted guess</span>
+          <span className={tokenClass.rejected}>rejected guess</span>
+          <span className={tokenClass.big}>big model’s own token</span>
+          {trace.placeholder && <span className="text-small text-ink-muted">[placeholder trace]</span>}
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-x-20">
         <Column label={labels[0]} note={explain ? '1 token per pass' : undefined} tokens={plain} elapsed={elapsed} speed={speed} explain={explain} />
         <Column
@@ -57,16 +65,8 @@ export default function Race({ speed = 1, explain = false }: { speed?: number; e
           explain={explain}
         />
       </div>
-      <p className={`text-title font-bold transition-opacity duration-200 ${done ? 'opacity-100' : 'opacity-0'}`}>
-        {speedup.toFixed(1)}× faster
-      </p>
-      {explain && (
-        <div className="flex gap-16 text-small">
-          <span className={tokenClass.guess}>accepted guess</span>
-          <span className={tokenClass.rejected}>rejected guess</span>
-          <span className={tokenClass.big}>big model's own token</span>
-        </div>
-      )}
+      <p className={`text-title font-bold transition-opacity duration-200 ${done ? 'opacity-100' : 'opacity-0'}`}>{speedup.toFixed(1)}× faster</p>
+      {trace.placeholder && !explain && <p className="absolute top-0 right-0 text-small text-ink-muted">[placeholder trace]</p>}
     </div>
   );
 }
@@ -93,10 +93,13 @@ function Column({ label, note, tokens, elapsed, speed, explain }: ColumnProps) {
       <div className="flex items-baseline gap-12 text-small tabular-nums">
         <span>{clock > 0 ? (count / clock).toFixed(1) : '0.0'} tokens/s</span>
         <span>{clock.toFixed(1)} s</span>
-        {explain && <span>{rounds} big passes</span>}
-        {explain && rounds > 0 && !note && <span>{(count / rounds).toFixed(1)} tokens per pass</span>}
-        {explain && note && <span>{note}</span>}
       </div>
+      {explain && (
+        <div className="flex items-baseline gap-12 text-small tabular-nums">
+          <span>{rounds} big passes</span>
+          <span>{note ?? (rounds > 0 ? `${(count / rounds).toFixed(1)} tokens per pass` : '')}</span>
+        </div>
+      )}
       <pre className="mt-10 font-mono text-code-small whitespace-pre-wrap">
         {shown.map((tok, i) => (
           <span key={i} className={tokenClass[tok.kind]}>

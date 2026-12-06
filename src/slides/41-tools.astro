@@ -1,0 +1,31 @@
+---
+import Slide from '../components/Slide.astro';
+
+// [VERIFY] llama.cpp flags, MLX-LM flags, Gemma 4 claim, AI Overviews wording (docs/talk/numbers.md).
+const tools = [
+  { name: 'llama.cpp', code: 'llama-server -m big.gguf -md small.gguf', note: '--spec-draft-n-max sets k' },
+  { name: 'MLX-LM', code: 'mlx_lm.generate --model … --draft-model … --num-draft-tokens 3' },
+  { name: 'LM Studio', text: 'The “Speculative Decoding” setting, then pick a draft model' },
+  { name: 'vLLM, SGLang', code: '--speculative-config …', note: 'draft model, n-gram, EAGLE, MTP' },
+  { name: 'Gemma 4', text: 'An official small draft model for every size, “up to 3× faster”' },
+];
+---
+
+<Slide title="It’s built into tools you already use">
+  <dl class="grid grid-cols-[320px_1fr] gap-x-16 gap-y-8">
+    {
+      tools.map((tool) => (
+        <>
+          <dt class="text-body font-bold">{tool.name}</dt>
+          <dd>
+            {tool.code ? <code class="font-mono text-code leading-[62px]">{tool.code}</code> : <p class="text-body">{tool.text}</p>}
+            {tool.note && <p class="text-small text-ink-muted">{tool.note}</p>}
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+  <p class="mt-14 max-w-measure text-small text-ink-muted">
+    Invented at Google (Leviathan, Kalman, Matias, 2022) and DeepMind (Chen et al., 2023). Google says it speeds up AI Overviews in Search.
+  </p>
+</Slide>

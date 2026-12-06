@@ -1,0 +1,12 @@
+---
+import Backup from '../components/Backup.astro';
+---
+
+<Backup
+  title="At large batch sizes the gain shrinks"
+  lines={[
+    'At batch size 1, compute sits idle, so it’s a big win.',
+    'At large batch sizes compute is already busy. vLLM has reported slowdowns under high load.',
+    'It trades extra compute for lower latency. It doesn’t save compute.',
+  ]}
+/>
