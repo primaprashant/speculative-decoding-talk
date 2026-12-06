@@ -48,7 +48,7 @@ Charter for text, Commit Mono for code, both from anandprashant.com. Sizes are o
 ## Rules
 
 - Emphasis comes from size, weight, position and whitespace. No colored words, no italic flourishes, no mixed fonts.
-- No cards, pills, rounded boxes, shadows, gradients, or colored and one-sided borders.
+- No cards, pills, rounded boxes, shadows, gradients, or colored and one-sided borders. The one round shape is the speaker photo on slide 6.
 - No dots or separator characters (`·`, `•`, `—`, `|`) between items. Use spacing, columns or separate lines.
 - No colored dots or badges for status.
 - Lists have no bullet glyphs. Items are separated by space.
