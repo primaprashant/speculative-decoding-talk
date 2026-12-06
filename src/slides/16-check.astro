@@ -1,0 +1,8 @@
+---
+import Slide from '../components/Slide.astro';
+import Round from '../visuals/Round';
+---
+
+<Slide title="Step 2: the big model checks every guess in one pass" steps={1}>
+  <Round client:load round={0} mode="check" />
+</Slide>

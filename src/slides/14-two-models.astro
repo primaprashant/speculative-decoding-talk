@@ -1,0 +1,28 @@
+---
+import Slide from '../components/Slide.astro';
+import ModelBox from '../visuals/parts/ModelBox';
+
+const models = [
+  { kind: 'big', name: 'Big model: Qwen3-4B', size: '8 GB (bf16), about 69 ms per pass', role: 'The one whose answer we want.', aka: 'Also called the target model.' },
+  { kind: 'small', name: 'Small model: Qwen3-0.6B', size: '0.4 GB (4-bit), about 5 ms per pass', role: 'A fast guesser.', aka: 'Also called the draft model.' },
+] as const;
+---
+
+<Slide title="A big model and a small one">
+  <div class="grid grid-cols-2 gap-x-20">
+    {
+      models.map((model) => (
+        <div class="flex flex-col">
+          <div class="flex h-[300px] items-end">
+            <ModelBox kind={model.kind} scale={1.5} label={false} />
+          </div>
+          <p class="mt-6 text-body font-bold">{model.name}</p>
+          <p class="text-body">{model.size}</p>
+          <p class="mt-4 text-body">{model.role}</p>
+          <p class="text-small text-ink-muted">{model.aka}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mt-10 text-body font-bold">Same family, same tokenizer. That’s the one hard requirement.</p>
+</Slide>

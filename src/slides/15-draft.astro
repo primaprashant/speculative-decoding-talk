@@ -1,0 +1,9 @@
+---
+import Slide from '../components/Slide.astro';
+import DraftStep from '../visuals/DraftStep';
+---
+
+<Slide title="Step 1: the small model guesses k tokens" steps={1}>
+  <DraftStep client:load />
+  <p data-step="2" class="mt-16 text-body">Like autocomplete in your editor: nothing is committed yet.</p>
+</Slide>

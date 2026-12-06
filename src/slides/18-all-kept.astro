@@ -1,0 +1,8 @@
+---
+import Slide from '../components/Slide.astro';
+import Round from '../visuals/Round';
+---
+
+<Slide title="If every guess is kept, we get one more token" steps={1}>
+  <Round client:load round={1} mode="judge" />
+</Slide>

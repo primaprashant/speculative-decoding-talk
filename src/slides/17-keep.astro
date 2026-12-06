@@ -1,0 +1,17 @@
+---
+import Slide from '../components/Slide.astro';
+import Round from '../visuals/Round';
+import Legend from '../visuals/parts/Legend';
+import RaceStill from '../visuals/RaceStill';
+---
+
+<Slide title="Step 3: keep guesses up to the first mismatch" steps={2}>
+  <Round client:load round={0} mode="judge" />
+  <div data-step="2" class="mt-14 grid grid-cols-[1fr_1040px] gap-x-20">
+    <Legend />
+    <div>
+      <p class="mb-4 text-small text-ink-muted">From the opening race</p>
+      <RaceStill lines={3} />
+    </div>
+  </div>
+</Slide>

@@ -16,20 +16,23 @@ interface Props {
   /** Stretch the box, e.g. to span a row of tokens fed in together. */
   width?: number;
   height?: number;
+  /** Draw larger, keeping the ratio (slide 14). */
+  scale?: number;
+  label?: boolean;
   children?: ReactNode;
 }
 
-export default function ModelBox({ kind, busy = false, width, height, children }: Props) {
+export default function ModelBox({ kind, busy = false, width, height, scale = 1, label = true, children }: Props) {
   const size = MODEL_SIZE[kind];
   return (
     <div className="flex flex-col items-start gap-2">
       <div
         className={`flex items-center justify-center border-2 transition-colors duration-200 ${busy ? 'border-ink' : 'border-rule-strong'}`}
-        style={{ width: width ?? size.width, height: height ?? size.height }}
+        style={{ width: width ?? size.width * scale, height: height ?? size.height * scale }}
       >
         {children}
       </div>
-      <span className="text-small text-ink-muted">{NAMES[kind]}</span>
+      {label && <span className="text-small text-ink-muted">{NAMES[kind]}</span>}
     </div>
   );
 }

@@ -107,3 +107,23 @@ function Column({ label, note, tokens, elapsed, speed, explain }: ColumnProps) {
     </div>
   );
 }
+
+// A still of the race's right column: its first `lines` lines, rejected guesses struck through.
+export function RaceStill({ lines = 3 }: { lines?: number }) {
+  const shown: Token[] = [];
+  let breaks = 0;
+  for (const tok of speculative) {
+    if (tok.kind !== 'rejected') breaks += tok.text.split('\n').length - 1;
+    if (breaks >= lines) break;
+    shown.push(tok);
+  }
+  return (
+    <pre className="font-mono text-code whitespace-pre-wrap">
+      {shown.map((tok, i) => (
+        <span key={i} className={tokenClass[tok.kind]}>
+          {tok.text}
+        </span>
+      ))}
+    </pre>
+  );
+}
