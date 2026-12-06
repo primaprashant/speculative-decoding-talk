@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+
+const points = [
+  'You’ll know why LLMs are slow, and why that leaves room for this trick.',
+  'You’ll know why the output can’t change.',
+  'We’ll write it in about 100 lines of Python and run it live.',
+];
+---
+
+<Slide title="By the end of this talk">
+  <ul class="flex max-w-measure flex-col gap-12 text-body">
+    {points.map((point) => <li>{point}</li>)}
+  </ul>
+</Slide>

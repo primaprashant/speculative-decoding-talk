@@ -1,0 +1,17 @@
+---
+import Slide from '../components/Slide.astro';
+import { questions } from '../data/questions';
+---
+
+<Slide layout="statement">
+  <ol class="flex flex-col gap-14 text-title font-bold">
+    {
+      questions.map((question, i) => (
+        <li data-step={i || undefined} class="flex gap-12">
+          <span class="text-ink-muted">{i + 1}</span>
+          {question}
+        </li>
+      ))
+    }
+  </ol>
+</Slide>

@@ -1,0 +1,1154 @@
+{
+"placeholder": true,
+"prompt": "Write a Python function is_palindrome(s) with a docstring and three doctests.",
+"plain": [
+{
+"t": 0.07,
+"text": "def"
+},
+{
+"t": 0.141,
+"text": " is_palindrome"
+},
+{
+"t": 0.211,
+"text": "("
+},
+{
+"t": 0.282,
+"text": "s"
+},
+{
+"t": 0.352,
+"text": ")"
+},
+{
+"t": 0.423,
+"text": ":"
+},
+{
+"t": 0.493,
+"text": "\n"
+},
+{
+"t": 0.563,
+"text": "    \""
+},
+{
+"t": 0.634,
+"text": "\""
+},
+{
+"t": 0.704,
+"text": "\""
+},
+{
+"t": 0.775,
+"text": "Return"
+},
+{
+"t": 0.845,
+"text": " True"
+},
+{
+"t": 0.915,
+"text": " if"
+},
+{
+"t": 0.986,
+"text": " s"
+},
+{
+"t": 1.056,
+"text": " reads"
+},
+{
+"t": 1.127,
+"text": " the"
+},
+{
+"t": 1.197,
+"text": " same"
+},
+{
+"t": 1.268,
+"text": " forwards"
+},
+{
+"t": 1.338,
+"text": " and"
+},
+{
+"t": 1.408,
+"text": " backwards"
+},
+{
+"t": 1.479,
+"text": "."
+},
+{
+"t": 1.549,
+"text": "\n"
+},
+{
+"t": 1.62,
+"text": "\n"
+},
+{
+"t": 1.69,
+"text": "    Case"
+},
+{
+"t": 1.761,
+"text": " and"
+},
+{
+"t": 1.831,
+"text": " non"
+},
+{
+"t": 1.901,
+"text": "-"
+},
+{
+"t": 1.972,
+"text": "alphanumeric"
+},
+{
+"t": 2.042,
+"text": " characters"
+},
+{
+"t": 2.113,
+"text": " are"
+},
+{
+"t": 2.183,
+"text": " ignored"
+},
+{
+"t": 2.254,
+"text": "."
+},
+{
+"t": 2.324,
+"text": "\n"
+},
+{
+"t": 2.394,
+"text": "\n"
+},
+{
+"t": 2.465,
+"text": "    >"
+},
+{
+"t": 2.535,
+"text": ">"
+},
+{
+"t": 2.606,
+"text": ">"
+},
+{
+"t": 2.676,
+"text": " is_palindrome"
+},
+{
+"t": 2.746,
+"text": "("
+},
+{
+"t": 2.817,
+"text": "\""
+},
+{
+"t": 2.887,
+"text": "A"
+},
+{
+"t": 2.958,
+"text": " man"
+},
+{
+"t": 3.028,
+"text": ","
+},
+{
+"t": 3.099,
+"text": " a"
+},
+{
+"t": 3.169,
+"text": " plan"
+},
+{
+"t": 3.239,
+"text": ","
+},
+{
+"t": 3.31,
+"text": " a"
+},
+{
+"t": 3.38,
+"text": " canal"
+},
+{
+"t": 3.451,
+"text": ":"
+},
+{
+"t": 3.521,
+"text": " Panama"
+},
+{
+"t": 3.592,
+"text": "\""
+},
+{
+"t": 3.662,
+"text": ")"
+},
+{
+"t": 3.732,
+"text": "\n"
+},
+{
+"t": 3.803,
+"text": "    True"
+},
+{
+"t": 3.873,
+"text": "\n"
+},
+{
+"t": 3.944,
+"text": "    >"
+},
+{
+"t": 4.014,
+"text": ">"
+},
+{
+"t": 4.085,
+"text": ">"
+},
+{
+"t": 4.155,
+"text": " is_palindrome"
+},
+{
+"t": 4.225,
+"text": "("
+},
+{
+"t": 4.296,
+"text": "\""
+},
+{
+"t": 4.366,
+"text": "hello"
+},
+{
+"t": 4.437,
+"text": "\""
+},
+{
+"t": 4.507,
+"text": ")"
+},
+{
+"t": 4.577,
+"text": "\n"
+},
+{
+"t": 4.648,
+"text": "    False"
+},
+{
+"t": 4.718,
+"text": "\n"
+},
+{
+"t": 4.789,
+"text": "    >"
+},
+{
+"t": 4.859,
+"text": ">"
+},
+{
+"t": 4.93,
+"text": ">"
+},
+{
+"t": 5.0,
+"text": " is_palindrome"
+},
+{
+"t": 5.07,
+"text": "("
+},
+{
+"t": 5.141,
+"text": "\""
+},
+{
+"t": 5.211,
+"text": "\""
+},
+{
+"t": 5.282,
+"text": ")"
+},
+{
+"t": 5.352,
+"text": "\n"
+},
+{
+"t": 5.423,
+"text": "    True"
+},
+{
+"t": 5.493,
+"text": "\n"
+},
+{
+"t": 5.563,
+"text": "    \""
+},
+{
+"t": 5.634,
+"text": "\""
+},
+{
+"t": 5.704,
+"text": "\""
+},
+{
+"t": 5.775,
+"text": "\n"
+},
+{
+"t": 5.845,
+"text": "    cleaned"
+},
+{
+"t": 5.915,
+"text": " ="
+},
+{
+"t": 5.986,
+"text": " ["
+},
+{
+"t": 6.056,
+"text": "c"
+},
+{
+"t": 6.127,
+"text": "."
+},
+{
+"t": 6.197,
+"text": "lower"
+},
+{
+"t": 6.268,
+"text": "("
+},
+{
+"t": 6.338,
+"text": ")"
+},
+{
+"t": 6.408,
+"text": " for"
+},
+{
+"t": 6.479,
+"text": " c"
+},
+{
+"t": 6.549,
+"text": " in"
+},
+{
+"t": 6.62,
+"text": " s"
+},
+{
+"t": 6.69,
+"text": " if"
+},
+{
+"t": 6.761,
+"text": " c"
+},
+{
+"t": 6.831,
+"text": "."
+},
+{
+"t": 6.901,
+"text": "isalnum"
+},
+{
+"t": 6.972,
+"text": "("
+},
+{
+"t": 7.042,
+"text": ")"
+},
+{
+"t": 7.113,
+"text": "]"
+},
+{
+"t": 7.183,
+"text": "\n"
+},
+{
+"t": 7.254,
+"text": "    return"
+},
+{
+"t": 7.324,
+"text": " cleaned"
+},
+{
+"t": 7.394,
+"text": " ="
+},
+{
+"t": 7.465,
+"text": "="
+},
+{
+"t": 7.535,
+"text": " cleaned"
+},
+{
+"t": 7.606,
+"text": "["
+},
+{
+"t": 7.676,
+"text": ":"
+},
+{
+"t": 7.746,
+"text": ":"
+},
+{
+"t": 7.817,
+"text": "-"
+},
+{
+"t": 7.887,
+"text": "1"
+},
+{
+"t": 7.958,
+"text": "]"
+},
+{
+"t": 8.028,
+"text": "\n"
+}
+],
+"speculative": [
+{
+"t": 0.09,
+"text": "def",
+"origin": "accepted"
+},
+{
+"t": 0.09,
+"text": " is_palindrome",
+"origin": "accepted"
+},
+{
+"t": 0.09,
+"text": "(",
+"origin": "accepted"
+},
+{
+"t": 0.09,
+"text": ":",
+"origin": "rejected"
+},
+{
+"t": 0.09,
+"text": "s",
+"origin": "big"
+},
+{
+"t": 0.181,
+"text": ")",
+"origin": "accepted"
+},
+{
+"t": 0.181,
+"text": "    \"",
+"origin": "rejected"
+},
+{
+"t": 0.181,
+"text": ":",
+"origin": "big"
+},
+{
+"t": 0.271,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 0.271,
+"text": "    \"",
+"origin": "accepted"
+},
+{
+"t": 0.271,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 0.271,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 0.271,
+"text": "Return",
+"origin": "big"
+},
+{
+"t": 0.362,
+"text": " True",
+"origin": "accepted"
+},
+{
+"t": 0.362,
+"text": " if",
+"origin": "accepted"
+},
+{
+"t": 0.362,
+"text": " the",
+"origin": "rejected"
+},
+{
+"t": 0.362,
+"text": " s",
+"origin": "big"
+},
+{
+"t": 0.452,
+"text": " same",
+"origin": "rejected"
+},
+{
+"t": 0.452,
+"text": " reads",
+"origin": "big"
+},
+{
+"t": 0.543,
+"text": " the",
+"origin": "accepted"
+},
+{
+"t": 0.543,
+"text": " same",
+"origin": "accepted"
+},
+{
+"t": 0.543,
+"text": " forwards",
+"origin": "accepted"
+},
+{
+"t": 0.543,
+"text": " and",
+"origin": "accepted"
+},
+{
+"t": 0.543,
+"text": " backwards",
+"origin": "big"
+},
+{
+"t": 0.633,
+"text": ".",
+"origin": "accepted"
+},
+{
+"t": 0.633,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 0.633,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 0.633,
+"text": " non",
+"origin": "rejected"
+},
+{
+"t": 0.633,
+"text": "    Case",
+"origin": "big"
+},
+{
+"t": 0.724,
+"text": " and",
+"origin": "accepted"
+},
+{
+"t": 0.724,
+"text": "alphanumeric",
+"origin": "rejected"
+},
+{
+"t": 0.724,
+"text": " non",
+"origin": "big"
+},
+{
+"t": 0.814,
+"text": "-",
+"origin": "accepted"
+},
+{
+"t": 0.814,
+"text": "alphanumeric",
+"origin": "accepted"
+},
+{
+"t": 0.814,
+"text": " ignored",
+"origin": "rejected"
+},
+{
+"t": 0.814,
+"text": " characters",
+"origin": "big"
+},
+{
+"t": 0.905,
+"text": " are",
+"origin": "accepted"
+},
+{
+"t": 0.905,
+"text": " ignored",
+"origin": "accepted"
+},
+{
+"t": 0.905,
+"text": ".",
+"origin": "accepted"
+},
+{
+"t": 0.905,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 0.905,
+"text": "\n",
+"origin": "big"
+},
+{
+"t": 0.995,
+"text": ">",
+"origin": "rejected"
+},
+{
+"t": 0.995,
+"text": "    >",
+"origin": "big"
+},
+{
+"t": 1.086,
+"text": ">",
+"origin": "accepted"
+},
+{
+"t": 1.086,
+"text": ">",
+"origin": "accepted"
+},
+{
+"t": 1.086,
+"text": " is_palindrome",
+"origin": "accepted"
+},
+{
+"t": 1.086,
+"text": "A",
+"origin": "rejected"
+},
+{
+"t": 1.086,
+"text": "(",
+"origin": "big"
+},
+{
+"t": 1.176,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 1.176,
+"text": "A",
+"origin": "accepted"
+},
+{
+"t": 1.176,
+"text": " a",
+"origin": "rejected"
+},
+{
+"t": 1.176,
+"text": " man",
+"origin": "big"
+},
+{
+"t": 1.267,
+"text": ",",
+"origin": "accepted"
+},
+{
+"t": 1.267,
+"text": " a",
+"origin": "accepted"
+},
+{
+"t": 1.267,
+"text": " plan",
+"origin": "accepted"
+},
+{
+"t": 1.267,
+"text": ",",
+"origin": "accepted"
+},
+{
+"t": 1.267,
+"text": " a",
+"origin": "big"
+},
+{
+"t": 1.357,
+"text": " canal",
+"origin": "accepted"
+},
+{
+"t": 1.357,
+"text": "\"",
+"origin": "rejected"
+},
+{
+"t": 1.357,
+"text": ":",
+"origin": "big"
+},
+{
+"t": 1.448,
+"text": " Panama",
+"origin": "accepted"
+},
+{
+"t": 1.448,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 1.448,
+"text": ")",
+"origin": "accepted"
+},
+{
+"t": 1.448,
+"text": "\n",
+"origin": "big"
+},
+{
+"t": 1.538,
+"text": "    True",
+"origin": "accepted"
+},
+{
+"t": 1.538,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 1.538,
+"text": "    >",
+"origin": "accepted"
+},
+{
+"t": 1.538,
+"text": " is_palindrome",
+"origin": "rejected"
+},
+{
+"t": 1.538,
+"text": ">",
+"origin": "big"
+},
+{
+"t": 1.629,
+"text": ">",
+"origin": "accepted"
+},
+{
+"t": 1.629,
+"text": "\"",
+"origin": "rejected"
+},
+{
+"t": 1.629,
+"text": " is_palindrome",
+"origin": "big"
+},
+{
+"t": 1.719,
+"text": "(",
+"origin": "accepted"
+},
+{
+"t": 1.719,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 1.719,
+"text": "hello",
+"origin": "accepted"
+},
+{
+"t": 1.719,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 1.719,
+"text": ")",
+"origin": "big"
+},
+{
+"t": 1.81,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 1.81,
+"text": "    False",
+"origin": "accepted"
+},
+{
+"t": 1.81,
+"text": ">",
+"origin": "rejected"
+},
+{
+"t": 1.81,
+"text": "\n",
+"origin": "big"
+},
+{
+"t": 1.9,
+"text": ">",
+"origin": "rejected"
+},
+{
+"t": 1.9,
+"text": "    >",
+"origin": "big"
+},
+{
+"t": 1.99,
+"text": ">",
+"origin": "accepted"
+},
+{
+"t": 1.99,
+"text": ">",
+"origin": "accepted"
+},
+{
+"t": 1.99,
+"text": " is_palindrome",
+"origin": "accepted"
+},
+{
+"t": 1.99,
+"text": "(",
+"origin": "accepted"
+},
+{
+"t": 1.99,
+"text": "\"",
+"origin": "big"
+},
+{
+"t": 2.081,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 2.081,
+"text": ")",
+"origin": "accepted"
+},
+{
+"t": 2.081,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 2.081,
+"text": "    \"",
+"origin": "rejected"
+},
+{
+"t": 2.081,
+"text": "    True",
+"origin": "big"
+},
+{
+"t": 2.171,
+"text": "\n",
+"origin": "accepted"
+},
+{
+"t": 2.171,
+"text": "\"",
+"origin": "rejected"
+},
+{
+"t": 2.171,
+"text": "    \"",
+"origin": "big"
+},
+{
+"t": 2.262,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 2.262,
+"text": "\"",
+"origin": "accepted"
+},
+{
+"t": 2.262,
+"text": " =",
+"origin": "rejected"
+},
+{
+"t": 2.262,
+"text": "\n",
+"origin": "big"
+},
+{
+"t": 2.352,
+"text": "    cleaned",
+"origin": "accepted"
+},
+{
+"t": 2.352,
+"text": " =",
+"origin": "accepted"
+},
+{
+"t": 2.352,
+"text": " [",
+"origin": "accepted"
+},
+{
+"t": 2.352,
+"text": "c",
+"origin": "accepted"
+},
+{
+"t": 2.352,
+"text": ".",
+"origin": "big"
+},
+{
+"t": 2.443,
+"text": ")",
+"origin": "rejected"
+},
+{
+"t": 2.443,
+"text": "lower",
+"origin": "big"
+},
+{
+"t": 2.533,
+"text": "(",
+"origin": "accepted"
+},
+{
+"t": 2.533,
+"text": ")",
+"origin": "accepted"
+},
+{
+"t": 2.533,
+"text": " for",
+"origin": "accepted"
+},
+{
+"t": 2.533,
+"text": " s",
+"origin": "rejected"
+},
+{
+"t": 2.533,
+"text": " c",
+"origin": "big"
+},
+{
+"t": 2.624,
+"text": " in",
+"origin": "accepted"
+},
+{
+"t": 2.624,
+"text": " s",
+"origin": "accepted"
+},
+{
+"t": 2.624,
+"text": ".",
+"origin": "rejected"
+},
+{
+"t": 2.624,
+"text": " if",
+"origin": "big"
+},
+{
+"t": 2.714,
+"text": " c",
+"origin": "accepted"
+},
+{
+"t": 2.714,
+"text": ".",
+"origin": "accepted"
+},
+{
+"t": 2.714,
+"text": "isalnum",
+"origin": "accepted"
+},
+{
+"t": 2.714,
+"text": "(",
+"origin": "accepted"
+},
+{
+"t": 2.714,
+"text": ")",
+"origin": "big"
+},
+{
+"t": 2.805,
+"text": "]",
+"origin": "accepted"
+},
+{
+"t": 2.805,
+"text": " cleaned",
+"origin": "rejected"
+},
+{
+"t": 2.805,
+"text": "\n",
+"origin": "big"
+},
+{
+"t": 2.895,
+"text": "    return",
+"origin": "accepted"
+},
+{
+"t": 2.895,
+"text": " cleaned",
+"origin": "accepted"
+},
+{
+"t": 2.895,
+"text": " =",
+"origin": "accepted"
+},
+{
+"t": 2.895,
+"text": "[",
+"origin": "rejected"
+},
+{
+"t": 2.895,
+"text": "=",
+"origin": "big"
+},
+{
+"t": 2.986,
+"text": " cleaned",
+"origin": "accepted"
+},
+{
+"t": 2.986,
+"text": "[",
+"origin": "accepted"
+},
+{
+"t": 2.986,
+"text": ":",
+"origin": "accepted"
+},
+{
+"t": 2.986,
+"text": "1",
+"origin": "rejected"
+},
+{
+"t": 2.986,
+"text": ":",
+"origin": "big"
+},
+{
+"t": 3.076,
+"text": "-",
+"origin": "accepted"
+},
+{
+"t": 3.076,
+"text": "1",
+"origin": "big"
+},
+{
+"t": 3.167,
+"text": "]",
+"origin": "accepted"
+},
+{
+"t": 3.167,
+"text": "\n",
+"origin": "big"
+}
+]
+}

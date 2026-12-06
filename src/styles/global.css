@@ -28,8 +28,10 @@
   --text-body--line-height: 1.4;
   --text-small: 30px;
   --text-small--line-height: 1.4;
-  --text-code: 34px;
-  --text-code--line-height: 1.5;
+  --text-code: 28px;
+  --text-code--line-height: 1.4;
+  --text-code-small: 18px;
+  --text-code-small--line-height: 1.4;
 
   --spacing-margin-x: 160px;
   --spacing-margin-y: 120px;

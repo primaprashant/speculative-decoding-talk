@@ -12,10 +12,10 @@ const stepCounts = slides.map(countSteps);
 let index = 0;
 let step = 0;
 
-// A slide's step count is the highest data-step / data-mark in it, or its `steps` prop.
+// A slide's step count is the highest data-step / data-mark / data-focus in it, or its `steps` prop.
 function countSteps(slide: HTMLElement): number {
-  const marked = slide.querySelectorAll<HTMLElement>('[data-step], [data-mark]');
-  const values = [...marked].map((el) => Number(el.dataset.step ?? el.dataset.mark));
+  const marked = slide.querySelectorAll<HTMLElement>('[data-step], [data-mark], [data-focus]');
+  const values = [...marked].flatMap((el) => (el.dataset.step ?? el.dataset.mark ?? el.dataset.focus!).split(' ').map(Number));
   return Math.max(Number(slide.dataset.steps ?? 0), ...values);
 }
 
@@ -29,6 +29,9 @@ function render() {
   });
   slide.querySelectorAll<HTMLElement>('[data-mark]').forEach((el) => {
     el.classList.toggle('is-marked', Number(el.dataset.mark) <= step);
+  });
+  slide.querySelectorAll<HTMLElement>('[data-focus]').forEach((el) => {
+    el.classList.toggle('is-focus', el.dataset.focus!.split(' ').includes(String(step)));
   });
 
   const fraction = slides.length > 1 ? index / (slides.length - 1) : 1;

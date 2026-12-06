@@ -13,7 +13,16 @@ The slides should read like a well-set page: white paper, near-black ink, one ty
 | `rule-strong` | `#C6C6C6` | Axes, outlines, struck-out items in diagrams |
 | `accent` | `#185C9E` | Diagrams only, one meaning per slide |
 
-Syntax colors live in `src/components/code-theme.ts`. Add semantic colors for visuals (draft, accepted, rejected) here when a real visual needs them.
+Syntax colors live in `src/components/code-theme.ts`.
+
+Tokens and probability bars use the same colors on every slide (`src/visuals/parts/tokens.ts`):
+
+| Meaning | Color |
+| --- | --- |
+| Prompt | `ink-muted` |
+| Small model's guess (unchecked or accepted), small model's `q` | `accent` |
+| Rejected guess | `rule-strong`, struck through, then removed |
+| Big model's own token, big model's `p` | `ink` |
 
 ## Type
 
@@ -25,13 +34,16 @@ Charter for text, Commit Mono for code, both from anandprashant.com. Sizes are o
 | `text-title` | 72 / 1.15, bold | Slide headings |
 | `text-body` | 44 / 1.4 | Text, lists |
 | `text-small` | 30 / 1.4 | Captions, labels |
-| `text-code` | 34 / 1.5, mono | Code |
+| `text-code` | 28 / 1.4, mono | Code, lines in focus |
+| `text-code-small` | 18 / 1.4, mono | Code lines out of focus, long outputs (the race) |
 
 ## Layout
 
 - Margins: `px-margin-x` (160) and `py-margin-y` (120), set by `Slide`.
 - Text width: `max-w-measure` (1400).
 - Content slides align top-left. Only title and statement slides center vertically.
+- Two columns split the content width into 760 + 80 gap + 760 (`grid-cols-2 gap-x-20`).
+- Headings may use the full content width and balance their line breaks.
 
 ## Rules
 
@@ -40,6 +52,8 @@ Charter for text, Commit Mono for code, both from anandprashant.com. Sizes are o
 - No dots or separator characters (`·`, `•`, `—`, `|`) between items. Use spacing, columns or separate lines.
 - No colored dots or badges for status.
 - Lists have no bullet glyphs. Items are separated by space.
-- Code sits on the paper with no box. To focus lines, fade the others (`Code` `highlight` prop).
+- Code sits on the paper with no box. To focus lines, the others shrink to `text-code-small` and fade (`Code` `focus` prop).
+- Diagram outlines (model boxes, memory blocks) are 2px `rule-strong`, square corners. A running model's outline turns `ink`.
 - Accent appears only inside diagrams.
 - No slide transitions. Step reveals fade over 200 ms.
+- Placeholders for content still to come are plain `ink-muted` text in brackets, like `[photo]`.

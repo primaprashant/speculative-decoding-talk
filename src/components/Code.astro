@@ -1,5 +1,6 @@
 ---
-// Highlighted code block. With `highlight`, the other lines fade at step `markStep`.
+// Highlighted code block. `focus` walks through the code: at each step, the listed
+// lines stay full size and the rest shrink and fade. See docs/slides.md.
 import { Code as ShikiCode } from 'astro:components';
 import type { ShikiTransformer } from 'shiki';
 import theme from './code-theme';
@@ -7,21 +8,36 @@ import theme from './code-theme';
 interface Props {
   code: string;
   lang?: string;
-  /** 1-based line numbers to keep at full strength. */
-  highlight?: number[];
-  /** Step at which the highlight turns on. */
-  markStep?: number;
+  /** Lines in focus per step, e.g. ['', '3', '6-10,12']. Index is the step; '' means no focus. */
+  focus?: string[];
+  class?: string;
 }
 
-const { code, lang = 'python', highlight = [], markStep = 1 } = Astro.props;
+const { code, lang = 'python', focus = [], class: className } = Astro.props;
 
-const markLines: ShikiTransformer = {
+// '6-10,12' -> [6, 7, 8, 9, 10, 12]
+const parse = (spec: string) =>
+  spec
+    .split(',')
+    .filter(Boolean)
+    .flatMap((part) => {
+      const [from, to = from] = part.split('-').map(Number);
+      return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    });
+const lines = focus.map(parse);
+
+const transformer: ShikiTransformer = {
+  code(node) {
+    // Lines are blocks, so drop the newlines between them.
+    node.children = node.children.filter((child) => !(child.type === 'text' && child.value === '\n'));
+  },
   line(node, line) {
-    if (highlight.includes(line)) this.addClassToHast(node, 'hl');
+    const steps = lines.flatMap((list, step) => (list.includes(line) ? [step] : []));
+    if (steps.length) node.properties['data-focus'] = steps.join(' ');
   },
 };
 ---
 
-<div class="code" data-mark={highlight.length ? markStep : undefined}>
-  <ShikiCode code={code.trim()} lang={lang as any} theme={theme} transformers={[markLines]} />
+<div class:list={['code', className]}>
+  <ShikiCode code={code.trim()} lang={lang as any} theme={theme} transformers={[transformer]} />
 </div>

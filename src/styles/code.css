@@ -10,10 +10,15 @@
 }
 
 .code .line {
-  transition: opacity 200ms ease-out;
+  display: block;
+  min-height: 1lh;
+  transition:
+    font-size 200ms ease-out,
+    opacity 200ms ease-out;
 }
 
-/* When marked, lines outside `highlight` fade back. */
-.code.is-marked .line:not(.hl) {
+/* While some lines are in focus, the others shrink and fade. */
+.code:has(.is-focus) .line:not(.is-focus) {
+  font-size: var(--text-code-small);
   opacity: 0.3;
 }

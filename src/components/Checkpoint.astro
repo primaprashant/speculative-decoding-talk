@@ -1,0 +1,42 @@
+---
+// Checkpoint slide (12, 20, 28, 36): the three questions with answers so far, and the
+// growing "So far" list. Open questions and earlier items are muted.
+import Slide from './Slide.astro';
+import { questions } from '../data/questions';
+import { soFar } from '../data/so-far';
+
+interface Props {
+  /** One per question; null while open. */
+  answers: (string | null)[];
+  /** How many "So far" items to show, and how many of them are new. */
+  items: number;
+  fresh: number;
+}
+
+const { answers, items, fresh } = Astro.props;
+const list = soFar.slice(0, items);
+---
+
+<Slide>
+  <div class="grid grid-cols-[650px_1fr] gap-x-20">
+    <div>
+      <p class="mb-10 text-small text-ink-muted">Questions</p>
+      <ol class="flex flex-col gap-12">
+        {
+          questions.map((question, i) => (
+            <li class:list={[!answers[i] && 'text-ink-muted']}>
+              <p class="text-body font-bold">{question}</p>
+              {answers[i] && <p class="mt-2 text-small">{answers[i]}</p>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div>
+      <p class="mb-10 text-small text-ink-muted">So far</p>
+      <ul class="flex flex-col gap-6 text-small">
+        {list.map((item, i) => <li class:list={[i < items - fresh && 'text-ink-muted']}>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</Slide>

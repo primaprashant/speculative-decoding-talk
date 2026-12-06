@@ -39,10 +39,14 @@ Step 0 is the slide as it first appears. Each forward key press shows the next s
 ## Code
 
 ```astro
-<Code code={source} lang="python" highlight={[3, 4]} markStep={1} />
+<Code code={source} focus={['1-5', '6-10', '12,13']} />
 ```
 
-At `markStep`, lines outside `highlight` fade. Components: `src/components/Code.astro`, theme in `code-theme.ts`.
+`focus` walks through the code: entry n lists the lines in focus at step n (`''` for none). Lines out of focus shrink and fade. Long listings should focus something at step 0 so they fit. Components: `src/components/Code.astro`, theme in `code-theme.ts`.
+
+## Checkpoints
+
+`src/components/Checkpoint.astro` lays out slides 12, 20, 28, 36: answers per question (`null` while open) and how many "So far" items to show (`src/data/so-far.ts`).
 
 ## Interactive visuals
 
@@ -62,7 +66,15 @@ Use them with `client:load`, and set `steps` on the slide:
 </Slide>
 ```
 
-`active` is false while another slide shows, so pause loops then. For Three.js or other code that touches `window` during render, use `client:only="react"`. See `src/visuals/TokenDemo.tsx` for an example.
+`active` is false while another slide shows, so pause loops then. For Three.js or other code that touches `window` during render, use `client:only="react"`. See `src/visuals/Tokenize.tsx` for a small example.
+
+Shared pieces live in `src/visuals/parts/`:
+
+- `tokens.ts`: token colors (`tokenClass.guess` and so on)
+- `Bars.tsx`: probability bars
+- `ModelBox.tsx`: the big and small model, to scale
+
+Data lives in `src/data/`. Files marked PLACEHOLDER are listed in [talk/numbers.md](talk/numbers.md).
 
 ## Where things live
 
