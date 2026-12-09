@@ -19,16 +19,14 @@ Markers used in these files:
 | [1-opening.md](1-opening.md) | 1–6: title, the speed limit, the race, three questions, about me |
 | [2-why-we-need-it.md](2-why-we-need-it.md) | 7–12: why we need speculative decoding |
 | [3-the-loop.md](3-the-loop.md) | 14–20: the loop: guess, check, keep, rewind |
-| [4-the-code.md](4-the-code.md) | 21–28: the code and the live run |
-| [5-sampling.md](5-sampling.md) | 29–36: why it stays exact with sampling |
+| [4-sampling.md](4-sampling.md) | 21–28 and 27b: how the check accepts and rejects |
+| [5-the-code.md](5-the-code.md) | 29–36: the code and the live run |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
 | [7-close.md](7-close.md) | 41–42: real tools, final slide |
 | [backup.md](backup.md) | B1–B8, for Q&A |
 | [numbers.md](numbers.md) | Measured numbers, sources, data still to collect |
 | [example.md](example.md) | The running example used in parts 3 and 5 |
 | [speculative.py](speculative.py) | The full code shown in the talk |
-
-Planned order: part 3 is the loop, part 4 is sampling and why it's exact (now in `5-sampling.md`), part 5 is the code (now in `4-the-code.md`). Part 3 already refers to them by the new numbers. The files and slide numbers move when those parts are rewritten.
 
 ## The idea
 
@@ -39,7 +37,7 @@ The talk opens with a hard limit: this model can't run faster than 19 tokens/s o
 | | Question | Answered in |
 | --- | --- | --- |
 | Q1 | Where does the speed come from? | Parts 2 and 3 |
-| Q2 | Is the output identical? | Part 3 (greedy), part 4 (live), part 5 (sampling) |
+| Q2 | Is the output identical? | Part 3 (greedy), part 4 (sampling), part 5 (live) |
 | Q3 | Why is some text faster? | Part 6 |
 
 At the end the race replays, and every part of it can now be explained.
@@ -58,7 +56,7 @@ At the end the race replays, and every part of it can now be explained.
 - Someone who misses a spoken sentence should still get the point from the slide.
 - Use the same word for the same thing every time (see the glossary).
 - Show code in chunks of 15 lines or fewer, with the important lines highlighted.
-- One formula in the main talk: `min(1, p/q)`.
+- Two formulas in the main talk, both in part 4: `min(1, p/q)` and `max(p − q, 0)`.
 
 ## Glossary
 
@@ -114,12 +112,12 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | 1. Opening | 0:00–2:30 | 1–6 | The promise: about 100 lines, run live |
 | 2. Why we need speculative decoding | 2:30–7:30 | 7–12 | One trip through the weights, one token |
 | 3. The loop | 7:30–12:30 | 14–20 | 1 to k + 1 tokens per big pass |
-| 4. The code | 12:30–17:00 | 21–28 | Live run: same text, about 2.5× faster |
-| 5. Sampling | 17:00–21:00 | 29–36 | Kept plus leftover equals the big model's odds |
+| 4. Accept and reject | 12:30–17:00 | 21–28 | Same odds, not the same text |
+| 5. The code | 17:00–21:00 | 29–36 | Live run: same text, about 2.5× faster |
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The race replay |
 | 7. Close | 23:45–25:00 | 41–42 | Final slide stays up during Q&A |
 
-The title slide is up before the talk starts. That leaves 40 slides in 25 minutes, about 37 seconds each. There is no slide 13. Many are short animation steps. Code and demo slides take longer.
+The title slide is up before the talk starts. That leaves 41 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short animation steps. Code and demo slides take longer.
 
 ## Setups and payoffs
 
@@ -129,13 +127,13 @@ Every setup should pay off later.
 | --- | --- |
 | The 19 tokens/s limit (2) | Why every token reads all the weights (9), the limit is per pass, not per token (10) |
 | Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), race replay (39) |
-| Race: the outputs are identical (4) | Greedy argument (19), live `same? True` (27), stacked bars (33) |
-| "About 100 lines, run live" (5) | Live run (27) |
-| Coffee nerd (6) | Favorite coffee shop (37), big vs small model odds (30) |
-| 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (24) |
-| Plain loop `generate()` (8) | Same shape in `speculative_generate()` (24) |
+| Race: the outputs are identical (4) | Greedy check (21), same odds, not the same text (27), live `same? True` (35) |
+| "About 100 lines, run live" (5) | Live run (35) |
+| Coffee nerd (6) | Favorite coffee shop (37), coffee, tea and milk odds (21–27) |
+| 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (32) |
+| The loop flowchart, math left out (19) | The same flowchart with `min(1, p/q)` and `max(p − q, 0)` filled in (27b) |
+| Plain loop `generate()` (8) | Same shape in `speculative_generate()` (32) |
 | Compute waits on memory (9) | Guessing isn't free either (40) |
 | Batching helps servers, not one user (11) | Gains shrink at large batch sizes (B6) |
 | "A cup of ___" (7), most next tokens are obvious (14) | "A cup of ___" vs a favorite coffee shop, counting and code are easy, stories are hard (37) |
-| The one-hot line (23) and `verify()` read as greedy (26) | The same lines read with probabilities (34) |
-| "Identical" (4) | Exact in math, nearly exact in floating point (35) |
+| "Identical" (4) | Same odds, not the same text (27), floating point in backup B9 |

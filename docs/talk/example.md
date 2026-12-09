@@ -1,8 +1,8 @@
 # Running example
 
-Used on slides 15–18 and 29–33. The numbers are illustrative, not measured.
+Used on slides 15–18 and 21–27. The numbers are illustrative, not measured.
 
-Slides 7, 14 and 37 use a separate sentence: "I can't start my day without a cup of", with a toy vocabulary of coffee, tea and milk.
+Slides 7, 14, 21 to 27 and 37 use a separate sentence: "I can't start my day without a cup of", with a toy vocabulary of coffee, tea and milk.
 
 ## Rounds (k = 4)
 
@@ -25,16 +25,19 @@ Top 3 tokens for each column. The guessed token comes first. The extra column ha
 
 These numbers also work with the part 4 rule: "in" is accepted with chance 0.10 / 0.50 = 0.2, and the leftover `max(p − q, 0)` is with 0.30, and 0.10, so the new token is "with" 3 times in 4.
 
-## Sampling
+## Sampling (slides 21 to 27)
 
-The next token after "Every morning I brew a cup of coffee with a". The big model is a coffee nerd, the small model a generalist. Real tokenizers may split "V60" or "AeroPress" into several tokens.
+The next token after "I can't start my day without a cup of", with a toy vocabulary. The big model's `p` matches slide 7. The small model is too keen on milk.
 
-| Token | `p` (big) | `q` (small) | `min(p, q)` | `max(p − q, 0)` | Leftover share | Kept + leftover |
-| --- | --- | --- | --- | --- | --- | --- |
-| V60 | 0.50 | 0.30 | 0.30 | 0.20 | 0.667 | 0.30 + 0.30 × 0.667 = 0.50 |
-| Chemex | 0.25 | 0.20 | 0.20 | 0.05 | 0.167 | 0.20 + 0.30 × 0.167 = 0.25 |
-| AeroPress | 0.15 | 0.10 | 0.10 | 0.05 | 0.167 | 0.10 + 0.30 × 0.167 = 0.15 |
-| machine | 0.10 | 0.40 | 0.10 | 0 | 0 | 0.10 + 0 = 0.10 |
-| Total | 1.00 | 1.00 | 0.70 (acceptance) | 0.30 (rejection) | 1.00 | 1.00 |
+| Token | `p` (big) | `q` (small) | Accept chance `min(1, p/q)` | Kept `min(p, q)` | Missing `max(p − q, 0)` | Leftover share | Kept + leftover |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| coffee | 0.60 | 0.35 | 1 | 0.35 | 0.25 | 0.625 | 0.35 + 0.25 = 0.60 |
+| tea | 0.30 | 0.15 | 1 | 0.15 | 0.15 | 0.375 | 0.15 + 0.15 = 0.30 |
+| milk | 0.10 | 0.50 | 0.2 | 0.10 | 0 | 0 | 0.10 + 0 = 0.10 |
+| Total | 1.00 | 1.00 | | 0.60 accepted | 0.40 rejected | 1.00 | 1.00 |
 
-Acceptance probability for a "machine" guess: min(1, 0.10 / 0.40) = 0.25. For "V60": min(1, 0.50 / 0.30) = 1.
+Greedy (slide 21): the small model's top token is milk, the big model's is coffee, so milk is rejected and coffee is the new token.
+
+Wrong refill (slide 25), resampling from `p` after a rejection: 0.35 + 0.40 × 0.60 = 0.59 coffee, 0.15 + 0.40 × 0.30 = 0.27 tea, 0.10 + 0.40 × 0.10 = 0.14 milk.
+
+Simulated with 1,000,000 rounds: correct rule 0.599, 0.301, 0.100 (total variation distance 0.0008, noise). Wrong refill 0.589, 0.271, 0.140 (distance 0.040).

@@ -79,7 +79,7 @@ Each bar chart shows the top 3 tokens with the guessed token's bar marked. The n
   4. If every guess is accepted, add one extra token from the last prediction.
   5. If a guess is rejected, replace it with a token from the check and drop the guesses after it.
   6. Both models forget the dropped guesses (rewind). Go back to 1.
-- **Visual:** `[VISUAL: loop-flowchart]` The whole flowchart appears at once, in the deck style. Plain words only: no `r`, `p/q` or `norm`. The "accepted?" box is drawn muted with "part 4" beside it. Rewind shows as the arrow back to the start. Optional second step: round 1's path (three accepts, one reject) traced in `accent`, and it stays.
+- **Visual:** `[VISUAL: loop-flowchart]` The whole flowchart appears at once, in the deck style. Plain words only: no `r`, `p/q` or `norm`. The "accepted?" box is drawn muted with "part 4" beside it. Slide 27b fills it in. Rewind shows as the arrow back to the start. Optional second step: round 1's path (three accepts, one reject) traced in `accent`, and it stays.
 - **Note:** rewind gets one sentence here: both models have read the dropped guesses, so they must forget them before the next round. Part 5 shows it in code.
 
 ## 20. Checkpoint 2 (12:10–12:30)

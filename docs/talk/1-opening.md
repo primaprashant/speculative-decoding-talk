@@ -35,7 +35,7 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
   - Then the left finishes. Final numbers: 14.2 vs 36.0 tokens per second, 2.5× faster.
   - Last step: the speed scale from slide 2 returns under both columns. 14.2 sits under the limit, 36.0 well past it.
   - `[MEASURE]` Record with the trace logger (see [numbers.md](numbers.md)). README bench, greedy, k=4, 200 tokens: plain 14.2 tok/s, speculative 36.0 tok/s, 2.53×.
-- **Note:** say it's recorded on this laptop, and that it runs live in part 4. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at nearly twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
+- **Note:** say it's recorded on this laptop, and that it runs live in part 5. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at nearly twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
 
 ## 4. The two outputs are identical (1:20–1:45)
 
@@ -43,7 +43,7 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
 - **Note:** say this run is greedy. That leaves room for Q2 on the next slide: is it always identical? Part 5 answers it.
 - **On screen:** both outputs, compared line by line. Result: 0 differences, then `left == right` → `True`.
 - **Visual:** `[VISUAL: diff-identical]` A comparison moves down both outputs line by line and ends on "Identical, token for token."
-- `[MEASURE]` Confirm this prompt, k and length print `same? True` in greedy mode on the demo laptop. bf16 near-ties can flip a token after a few dozen tokens (slide 35). If it diverges, shorten the output or pick a run that matches. Don't claim identical for a run that isn't.
+- `[MEASURE]` Confirm this prompt, k and length print `same? True` in greedy mode on the demo laptop. bf16 near-ties can flip a token after a few dozen tokens (backup B9). If it diverges, shorten the output or pick a run that matches. Don't claim identical for a run that isn't.
 
 ## 5. Three questions (1:45–2:10)
 
@@ -64,4 +64,4 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
   - Author, Agentic Coding Weekly
   - Previously ML Engineer at Mercari for 6 years
   - Specialty coffee nerd
-- **Note:** the coffee line sets up the favorite coffee shop (37) and the big vs small model odds (30), so those examples feel personal.
+- **Note:** the coffee line sets up the favorite coffee shop (37) and the coffee, tea and milk odds (21–27), so those examples feel personal.
