@@ -1,12 +1,31 @@
 ---
 import Slide from '../components/Slide.astro';
 import TextTypes from '../visuals/TextTypes';
-import { SAMPLED } from '../data/text-types';
+
+// Slide 37: an easy blank, then a hard one (the speaker's favorite shop), then measured speed-ups
+// by text type. Click 1 fills the first blank and shows the second, click 2 names the shop, click 3 shows the bars.
+// The word and its blank share one slot, so the line never reflows when the word appears.
+// The word comes first so the slot takes its baseline.
+const slot = 'inline-grid';
+const word = 'col-start-1 row-start-1 opacity-0 [&.is-marked]:opacity-100';
+const blank = 'col-start-1 row-start-1 border-b-2 border-ink [&.is-marked]:opacity-0';
 ---
 
-<Slide title="Predictable text gets more guesses accepted">
-  <TextTypes />
-  <p class="mt-10 text-small text-ink-muted">
-    Greedy, 200 tokens, best k. With sampling (temperature 0.7, k = 4): {SAMPLED.map((s) => `${s.toFixed(2)}×`).join(', ')}.
-  </p>
+<Slide title="Predictable text goes faster">
+  <div class="grid grow grid-cols-2 gap-x-20">
+    <div class="flex flex-col gap-10 text-body">
+      <p>
+        I can’t start my day<br />without a cup of <span class={slot}
+          ><span data-mark="1" class:list={[word, 'font-bold text-accent']}>coffee</span><span data-mark="1" class={blank}></span></span
+        >
+      </p>
+      <p data-step="1">
+        My favorite specialty coffee shop<br />in Tokyo is <span class={slot}
+          ><span data-mark="2" class:list={[word, 'font-bold']}>Glitch Coffee, Jimbocho</span><span data-mark="2" class={blank}></span></span
+        >
+      </p>
+      <div data-step="3" class="mt-auto"><TextTypes /></div>
+    </div>
+    <img data-step="2" src="/images/glitch-coffee.jpg" alt="Glitch Coffee in Jimbocho, Tokyo" class="h-full w-full object-cover" />
+  </div>
 </Slide>

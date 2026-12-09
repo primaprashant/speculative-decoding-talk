@@ -1,0 +1,21 @@
+---
+import Slide from '../components/Slide.astro';
+import SpeedupVsK from '../visuals/SpeedupVsK';
+---
+
+<Slide title="The best k depends on the text">
+  <div class="grid grid-cols-[1fr_960px] gap-x-20">
+    <div class="flex flex-col gap-10 text-body">
+      <div>
+        <p class="font-bold">Predictable text: k = 4 to 8</p>
+        <p class="text-small text-ink-muted">code edits, clean-up, structured output</p>
+      </div>
+      <div>
+        <p class="font-bold">Open-ended text: k = 2</p>
+        <p class="text-small text-ink-muted">stories, brainstorming</p>
+      </div>
+      <p class="mt-auto">Tools default to 3 or 4. Check the acceptance rate on your own text, then adjust.</p>
+    </div>
+    <SpeedupVsK />
+  </div>
+</Slide>
