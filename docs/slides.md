@@ -46,7 +46,7 @@ Step 0 is the slide as it first appears. Each forward key press shows the next s
 
 ## Checkpoints
 
-`src/components/Checkpoint.astro` lays out slides 12, 20, 28, 36: answers per question (`null` while open) and how many "So far" items to show (`src/data/so-far.ts`).
+`src/components/Checkpoint.astro` lays out slides 12, 20, 28, 36: one answer per question (`null` while open), each a short text and an optional thumbnail (`visual`, e.g. `'flat'` for `src/visuals/parts/MiniFlat.tsx`). Add new thumbnails to its `visuals` map.
 
 ## Section slides
 
@@ -70,7 +70,7 @@ Use them with `client:load`, and set `steps` on the slide:
 </Slide>
 ```
 
-`active` is false while another slide shows, so pause loops then. For Three.js or other code that touches `window` during render, use `client:only="react"`. See `src/visuals/Tokenize.tsx` for a small example.
+`active` is false while another slide shows, so pause loops then. For Three.js or other code that touches `window` during render, use `client:only="react"`. See `src/visuals/NearTie.tsx` for a small example. Static visuals need no `client:` directive and no `useStep`.
 
 Shared pieces live in `src/visuals/parts/`:
 
@@ -79,7 +79,9 @@ Shared pieces live in `src/visuals/parts/`:
 - `Bars.tsx`: simple probability bars
 - `OddsBars.tsx`, `OddsLegend.tsx`: the part 5 charts of `p` and `q`, built from segments that move between steps
 - `ModelBox.tsx`: the big and small model, to scale
-- `SpeedScale.tsx`: the 0 to 40 tokens/s scale with the 19 tokens/s limit (slides 2 and 3)
+- `SpeedScale.tsx`: the 0 to 40 tokens/s scale with the 19 tokens/s limit (slides 2, 3 and 9)
+- `HBars.tsx`: horizontal probability bars (slides 7 and 8)
+- `WeightsTrip.tsx`: memory, link, compute and the tokens one trip produces (slides 9 and 11)
 
 `Round.tsx` draws one round of the running example (slides 16 to 18), and `Race.tsx` the race (slides 3 and 38).
 

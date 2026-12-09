@@ -1,7 +1,7 @@
 ---
 import Slide from '../components/Slide.astro';
 import Code from '../components/Code.astro';
-import AutoregressiveLoop from '../visuals/AutoregressiveLoop';
+import LastRow from '../visuals/LastRow';
 
 const code = `
 def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
@@ -13,7 +13,10 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
 `;
 ---
 
-<Slide title="LLMs write one token per pass">
-  <AutoregressiveLoop client:load />
-  <Code class="mt-16" code={code} focus={['4-5']} />
+<Slide title="Decoding keeps only the last row">
+  <LastRow />
+  <div class="mt-auto flex items-end justify-between">
+    <Code code={code} focus={['5']} />
+    <p class="text-body font-bold whitespace-nowrap">200 tokens = 200 passes</p>
+  </div>
 </Slide>

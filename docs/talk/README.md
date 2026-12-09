@@ -95,10 +95,7 @@ Introduce "target" and "draft" once, on slide 14, for people who want to look up
 
 ## Checkpoints
 
-Slides 12, 20, 28 and 36 recap the talk so far. They share one layout:
-
-- Left: the three questions. Each shows its answer so far underneath. Open questions are muted.
-- Right: "So far", a list that grows by one or two items per checkpoint. Earlier items are muted.
+Slides 12, 20, 28 and 36 recap the talk so far. They share one layout: one column per question. An answered question shows a small copy of the picture that proved it, then a short answer of 3 to 6 words. Open questions are muted. The "So far" lists in the part files are for the speaker, not the screen.
 
 Slide 41 answers all three questions. The final slide (43) stays up during Q&A.
 

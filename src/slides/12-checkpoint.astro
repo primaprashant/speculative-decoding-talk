@@ -2,8 +2,4 @@
 import Checkpoint from '../components/Checkpoint.astro';
 ---
 
-<Checkpoint
-  answers={['Partly. Each pass reads the whole model, so checking 8 tokens costs about the same as writing 1.', null, null]}
-  items={2}
-  fresh={2}
-/>
+<Checkpoint answers={[{ text: '8 tokens cost about the same as 1', visual: 'flat' }, null, null]} />

@@ -1,21 +1,41 @@
 ---
 import Slide from '../components/Slide.astro';
-import MemoryToChip from '../visuals/MemoryToChip';
+import WeightsTrip from '../visuals/parts/WeightsTrip';
+import SpeedScale from '../visuals/parts/SpeedScale';
 
-const lines = [
-  'Qwen3-4B in bf16: about 8 GB of weights',
-  'Each token reads all 8 GB from memory',
-  'M5 memory bandwidth: about 153 GB/s',
-  '153 ÷ 8 ≈ 19 tokens/s at most',
-  'Measured: 14 tokens/s',
-];
+// Slide 9: why the slide 2 limit exists. 8 GB / 153 GB/s = 52 ms per token.
+// The math time is an estimate (Apple publishes no bf16 FLOP/s for the M5), see docs/talk/numbers.md.
+const WEIGHTS_MS = 52;
+const MATH_MS = 1.5;
+const total = WEIGHTS_MS + MATH_MS;
 ---
 
-<Slide title="Every token reads all 8 GB of weights">
-  <div class="flex items-center justify-between gap-16">
+<Slide title={"Every token moves all 8\u00a0GB of\u00a0weights to\u00a0compute"}>
+  <WeightsTrip
+    memory={{ width: 640, height: 200, label: 'VRAM: 8 GB of weights', note: 'unified memory on a Mac', large: true }}
+    link={{ width: 440, above: '8 GB per token', below: 'at 153 GB/s' }}
+    compute={{ width: 240, height: 110, label: 'Compute cores' }}
+    outputs={[{ token: 'coffee' }]}
+  />
+
+  <div class="mt-auto grid grid-cols-2 gap-x-20">
     <ul class="flex flex-col gap-6 text-body">
-      {lines.map((line) => <li>{line}</li>)}
+      <li>Each weight does 1 multiply and 1 add per token, then it’s done.</li>
+      <li>8 GB moved for about 8 billion operations.</li>
     </ul>
-    <MemoryToChip client:load />
+    <div class="flex flex-col gap-12 text-small">
+      <div>
+        <p class="text-ink-muted">One token</p>
+        <div class="mt-2 flex h-[36px]">
+          <div class="bg-rule-strong" style={{ width: `${(WEIGHTS_MS / total) * 100}%` }}></div>
+          <div class="bg-ink" style={{ width: `${(MATH_MS / total) * 100}%` }}></div>
+        </div>
+        <div class="mt-2 flex justify-between">
+          <span>moving weights, {WEIGHTS_MS} ms</span>
+          <span>math, about 1 ms</span>
+        </div>
+      </div>
+      <SpeedScale value={14.2} label="measured" width={760} />
+    </div>
   </div>
 </Slide>

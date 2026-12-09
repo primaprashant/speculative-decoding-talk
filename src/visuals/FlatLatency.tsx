@@ -1,8 +1,5 @@
-import { useRef } from 'react';
-import { useStep } from './useStep';
-
-// Slide 10: time per forward pass barely changes with the number of tokens fed in.
-// Step 1 adds the cost if each token needed its own pass.
+// Slide 10: time per forward pass barely changes with the number of tokens fed in,
+// against the cost if each token needed its own pass. Static.
 
 const measured: [number, number][] = [
   [1, 69.3],
@@ -36,11 +33,8 @@ const path = (points: [number, number][]) => points.map(([x, y], i) => `${i ? 'L
 const muted = 'var(--color-ink-muted)';
 
 export default function FlatLatency() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { step } = useStep(ref);
-
   return (
-    <div ref={ref}>
+    <div>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="text-small">
         <text x={plot.left + 20} y={plot.top + 22} fill={muted}>
           ms per pass
@@ -63,10 +57,16 @@ export default function FlatLatency() {
         </text>
         <path d={`M${plot.left},${plot.top} V${axisY} H${plot.right}`} fill="none" stroke="var(--color-rule-strong)" strokeWidth={2} />
 
-        <g className="transition-opacity duration-200" style={{ opacity: step >= 1 ? 1 : 0 }}>
+        <g>
           <path d={path(reference)} fill="none" stroke="var(--color-rule-strong)" strokeWidth={3} strokeDasharray="12 10" />
           <text x={px(10.5)} y={py(560)} fill={muted}>
             if each token cost a full pass
+          </text>
+          {/* At 8 tokens: one pass vs eight separate passes. */}
+          <line x1={px(8)} x2={px(8)} y1={py(70.3) - 14} y2={py(69.3 * 8) + 14} stroke="var(--color-ink)" strokeWidth={2} />
+          <circle cx={px(8)} cy={py(69.3 * 8)} r={6} fill="var(--color-rule-strong)" />
+          <text x={px(8) - 20} y={py(69.3 * 8) + 10} textAnchor="end" fill={muted} className="tabular-nums">
+            554
           </text>
         </g>
 

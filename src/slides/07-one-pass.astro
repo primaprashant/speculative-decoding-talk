@@ -1,0 +1,12 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import OnePass from '../visuals/OnePass';
+
+const code = `logits = model(mx.array(tokens)[None])`;
+---
+
+<Slide title="One pass gives a prediction for every token">
+  <OnePass />
+  <Code class="mt-auto" code={code} />
+</Slide>

@@ -1,0 +1,36 @@
+---
+import Slide from '../components/Slide.astro';
+import WeightsTrip from '../visuals/parts/WeightsTrip';
+
+// Slide 11: the slide 9 diagram twice. A server fills one trip with many users' tokens;
+// one user gets one token per trip.
+const trip = {
+  memory: { width: 260, height: 170, label: '8 GB of weights' },
+  link: { width: 100 },
+  compute: { width: 150, height: 90, label: 'Compute' },
+};
+const users = ['coffee', 'def', 'Tokyo'];
+const rows = [
+  { name: 'Server', text: 'Many users, one token each, one trip.', outputs: users.map((token, i) => ({ label: `user ${i + 1}`, token })) },
+  { name: 'Laptop', text: 'One user, one token per trip.', outputs: [{ label: 'user 1', token: 'coffee' }] },
+];
+---
+
+<Slide title="Batching helps servers, not one user">
+  <div class="grid grid-cols-2 items-center gap-x-20 gap-y-12">
+    {
+      rows.map(({ name, text, outputs }) => (
+        <>
+          <WeightsTrip {...trip} outputs={outputs} />
+          <div class="text-body">
+            <p class="font-bold">{name}</p>
+            <p>{text}</p>
+          </div>
+        </>
+      ))
+    }
+  </div>
+  <p class="mt-auto max-w-measure text-title font-bold text-balance">
+    What if one trip through the weights gave one user several tokens?
+  </p>
+</Slide>
