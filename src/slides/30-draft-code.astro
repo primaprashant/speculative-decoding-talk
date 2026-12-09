@@ -1,0 +1,11 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import RoundGrid from '../visuals/RoundGrid';
+import { DRAFT } from '../data/code';
+---
+
+<Slide title="Step 1: the small model guesses">
+  <Code code={DRAFT} size="large" />
+  <div class="mt-auto"><RoundGrid code="draft" /></div>
+</Slide>

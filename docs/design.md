@@ -35,6 +35,7 @@ Charter for text, Commit Mono for code, both from anandprashant.com. Sizes are o
 | `text-body` | 44 / 1.4 | Text, lists |
 | `text-small` | 30 / 1.4 | Captions, labels |
 | `text-code` | 28 / 1.4, mono | Code, lines in focus |
+| `text-code-large` | 36 / 1.4, mono | Code on the part 5 step slides (`Code size="large"`); focus only fades |
 | `text-code-small` | 18 / 1.4, mono | Code lines out of focus, long outputs (the race) |
 
 ## Layout

@@ -27,3 +27,13 @@
 .code:has(.is-focus) .indent {
   font-size: var(--text-code-small);
 }
+
+/* Large code (part 5 step slides): bigger type, and focus only fades the other lines. */
+.code-large pre {
+  font-size: var(--text-code-large);
+}
+
+.code-large:has(.is-focus) .line:not(.is-focus),
+.code-large:has(.is-focus) .indent {
+  font-size: var(--text-code-large);
+}

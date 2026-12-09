@@ -1,0 +1,26 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import { VERIFY } from '../data/code';
+
+// Slide 32: verify, with part 4's numbers beside the lines each click focuses.
+const notes = [
+  { code: 'if … < p / q', lines: ['milk: 0.10 / 0.50 = 0.2,', 'accept 1 time in 5'] },
+  { code: 'residual', lines: ['max(p − q, 0): 0.25, 0.15, 0', 'rescaled: 0.625, 0.375, 0'] },
+  { code: 'sample(p[-1])', lines: ['every guess accepted:', 'extra token from the last row of p'] },
+];
+---
+
+<Slide title="Step 3: keep guesses until one is rejected">
+  <Code code={VERIFY} size="large" focus={['', '3-4', '6-7', '8']} />
+  <div class="mt-auto grid grid-cols-3 gap-x-20 text-small">
+    {
+      notes.map((note, i) => (
+        <div data-step={i + 1}>
+          <p class="mb-3 font-mono text-code text-ink-muted">{note.code}</p>
+          {note.lines.map((line) => <p>{line}</p>)}
+        </div>
+      ))
+    }
+  </div>
+</Slide>

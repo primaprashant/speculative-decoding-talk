@@ -1,0 +1,12 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import RoundGrid from '../visuals/RoundGrid';
+import { CHECK, PROBS } from '../data/code';
+---
+
+<Slide title="Step 2: the big model checks in one pass">
+  <Code code={CHECK} size="large" />
+  <Code class="mt-8" code={PROBS} />
+  <div class="mt-auto"><RoundGrid code="check" /></div>
+</Slide>

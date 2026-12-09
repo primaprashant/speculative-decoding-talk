@@ -10,10 +10,12 @@ interface Props {
   lang?: string;
   /** Lines in focus per step, e.g. ['', '3', '6-10,12']. Index is the step; '' means no focus. */
   focus?: string[];
+  /** large: 36px, and focus fades without shrinking. */
+  size?: 'normal' | 'large';
   class?: string;
 }
 
-const { code, lang = 'python', focus = [], class: className } = Astro.props;
+const { code, lang = 'python', focus = [], size = 'normal', class: className } = Astro.props;
 
 // '6-10,12' -> [6, 7, 8, 9, 10, 12]
 const parse = (spec: string) =>
@@ -46,6 +48,6 @@ const transformer: ShikiTransformer = {
 };
 ---
 
-<div class:list={['code', className]}>
+<div class:list={['code', size === 'large' && 'code-large', className]}>
   <ShikiCode code={code.trim()} lang={lang as any} theme={theme} transformers={[transformer]} />
 </div>

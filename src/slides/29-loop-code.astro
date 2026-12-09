@@ -1,0 +1,33 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import { LOOP } from '../data/code';
+
+// Slide 29: the loop, mapped onto the flowchart's steps. It opens with the four step comments
+// in focus; each click focuses one step's lines and its box in the strip.
+const steps = ['Guess', 'Check', 'Keep or replace', 'Rewind'];
+---
+
+<Slide title="The loop is four steps">
+  <div class="mb-12 flex items-center text-body">
+    {
+      steps.map((name, i) => (
+        <>
+          {i > 0 && (
+            <svg width="80" height="20" class="shrink-0 text-ink-muted">
+              <path d="M8,10 H70 M62,3 L71,10 L62,17" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          )}
+          <p
+            data-focus={`0 ${i + 1}`}
+            class="flex items-baseline gap-4 border-2 border-rule-strong px-6 py-3 font-bold text-ink-muted transition-colors duration-200 [&.is-focus]:border-ink [&.is-focus]:text-ink"
+          >
+            <span class="text-small font-normal">{i + 1}</span>
+            {name}
+          </p>
+        </>
+      ))
+    }
+  </div>
+  <Code code={LOOP} focus={['2,7,9,13', '2-6', '7-8', '9-12', '13-15']} />
+</Slide>

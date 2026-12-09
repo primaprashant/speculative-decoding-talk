@@ -2,14 +2,16 @@
 
 Goal: the flowchart from slide 27b as Python. The loop first, then one slide per step, each beside the picture it implements. Nothing new to learn here. The audience should recognize every line.
 
-Code comes from [speculative.py](speculative.py). Keep slide code in sync with that file. Each slide shows one short chunk, never the whole file. Line numbers below refer to that file.
+Code comes from [speculative.py](speculative.py). Keep slide code in sync with that file. Each slide shows one short chunk, never the whole file. Line numbers below refer to that file. On the step slides (30 to 33) the code is shown large, without comments or docstrings: the pictures and the speaker carry them.
+
+There is no slide 34: greedy is covered by slide 21, and the rest of the talk is about sampling.
 
 The cache gets one sentence wherever it shows up: the models remember tokens they've already read, so each pass only feeds in new ones. No more than that.
 
 ## 29. The loop is four steps (17:00–17:30)
 
 - **Purpose:** the whole algorithm in about 15 lines, mapped onto the flowchart the audience already knows.
-- **On screen:** left, the loop from `speculative_generate`, lines 102–119 with blank lines removed. Right, the slide 27b flowchart, small.
+- **On screen:** the loop from `speculative_generate`, lines 102–119 with blank lines removed. Above it, a strip of the flowchart's four steps: Guess, Check, Keep or replace, Rewind.
 
 ```python
 while len(tokens) - len(prompt) < max_tokens and eos not in tokens[len(prompt) :]:
@@ -29,7 +31,7 @@ while len(tokens) - len(prompt) < max_tokens and eos not in tokens[len(prompt) :
     draft.rewind(len(tokens) - 1)
 ```
 
-- **Visual:** `[VISUAL: code-to-flowchart]` Four clicks, one per numbered comment. Each click brings that step's lines into focus and draws a thin rule from the comment to its box in the flowchart. The rules stay, so after four clicks every box is connected to its code.
+- **Visual:** `[VISUAL: code-to-flowchart]` It opens with the four numbered comments in focus. Four clicks, one per step: each brings that step's lines and its box in the strip into focus. (The full flowchart doesn't fit beside readable code.)
 - **Point:** the next four slides take one step each.
 
 ## 30. Step 1: the small model guesses (17:30–18:00)
@@ -64,7 +66,7 @@ def probs(self, tokens: list[int]) -> mx.array:
 - **Visual:** `[VISUAL: check-code]` Beside the code, the slide 16 shape: "a" plus the 4 guesses in, `(1, 5)`, and 5 rows of `p` out. A bracket over the 5 rows is labelled `[-(k + 1):]`.
 - **Point:** with k = 4, `[-(k + 1):]` is the 5 rows from slide 16: one per guess, plus one for the extra token. In `probs`, `tokens[self.seen():]` is the cache: only tokens the model hasn't read yet go in.
 
-## 32. Step 3: verify is part 4 in ten lines (18:35–19:30)
+## 32. Step 3: keep guesses until one is rejected (18:35–19:30)
 
 - **On screen:** the body of `verify`, lines 73–84.
 
@@ -108,30 +110,12 @@ def rewind(self, n: int) -> None:
 - **Visual:** `[VISUAL: rewind-tape]` The round 1 tokens in a row: "Every morning I brew a cup of coffee", then a vertical rule labelled "read up to here", then "with" after it. The rejected "in" sits further right, struck through and faded, with "forgotten" under it. Static.
 - **Point:** the big model read "in" during the check, so it must forget it. In general both models can hold guesses that got dropped, so both rewind to the last token we kept. "with" is new and neither model has read it yet. `- 1` leaves it out, so it's read at the start of the next round.
 
-## 34. Greedy is the same code (19:55–20:20)
+## 35. The same text in 2 big passes instead of 9 (20:20–20:40)
 
-- **Purpose:** close the loop with slide 21. No separate greedy version is needed.
-- **On screen:** `to_probs`, lines 14–19, with the `# one-hot` line in focus.
-
-```python
-def to_probs(logits: mx.array, temperature: float) -> mx.array:
-    """Turn logits into next-token probabilities. Temperature 0 means greedy."""
-    if temperature == 0:
-        best = mx.argmax(logits, axis=-1, keepdims=True)
-        return (mx.arange(logits.shape[-1]) == best).astype(mx.float32)  # one-hot
-    return mx.softmax(logits.astype(mx.float32) / temperature, axis=-1)
-```
-
-- **Visual:** `[VISUAL: one-hot-verify]` The slide 21 example as one-hot bars: `q` is 1 on milk, `p` is 1 on coffee. Under them, `verify` worked through: `p / q` for milk = 0 / 1 = 0, so it's always rejected. `max(p − q, 0)` is 1 on coffee, so the new token is always coffee.
-- **Point:** with temperature 0, every bar is 0 or 1. Then `min(1, p/q)` is either 1 (same top token) or 0 (different), and the leftover is the big model's top token. That's exactly the greedy rule from slide 21, from the same ten lines.
-
-## 35. Plain decoding and speculative decoding, side by side (20:20–20:40)
-
-- **On screen:** two columns, small.
-  - Left, `generate` from slide 8, lines 60–63. Label: "one pass, one token".
-  - Right, the loop from slide 29. Label: "one big pass, 1 to k + 1 tokens".
-  - Below: "The whole file: 120 lines, 64 of them code. Two libraries: `mlx` and `mlx-lm`. Link at the end."
-- **Point:** same shape, a `while` loop that appends tokens. The only difference is how many tokens each pass of the big model adds.
+- **On screen:** the same text, "cup of coffee with a V60 and a paper", written twice in large type.
+  - Plain: line 62, `tokens.append(...)`. A bracket under every token: 9 big passes.
+  - Speculative: lines 113–114, `tokens += new_tokens`. Brackets under rounds 1 and 2: 2 big passes. Token colors as everywhere: guesses `accent`, tokens from the check `ink`.
+- **Point:** same shape, a `while` loop that adds tokens. The only difference is how many tokens each pass of the big model adds.
 
 ## 36. Checkpoint 4 (20:40–21:00)
 
@@ -146,5 +130,5 @@ def to_probs(logits: mx.array, temperature: float) -> mx.array:
   - Keep guesses up to the first rejection, plus one token from the check: 1 to k + 1 tokens per pass.
   - Accept a guess with probability `min(1, p/q)`. On rejection, sample from what's missing, `max(p − q, 0)`.
   - Kept plus missing equals the big model's odds, for any small model.
-  - In code: a 15-line loop and a 10-line `verify`. Greedy is the same code with one-hot odds.
+  - In code: a 15-line loop and a 10-line `verify`.
 - **Transition:** "So why was the race 2.5× faster on code, and not 4×, or 1.5×?"

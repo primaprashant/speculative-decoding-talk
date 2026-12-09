@@ -127,7 +127,6 @@ Every setup should pay off later.
 | Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), the race explained (38) |
 | Race: the outputs are identical (4) | Greedy check (21), same odds, not the same text (27) |
 | The loop flowchart with math (27b) | The loop code mapped onto it (29) |
-| Greedy check (21) | Greedy is the same code with one-hot odds (34) |
 | Three questions (5) | Three answers, each with the picture that proved it (41) |
 | Coffee nerd (6) | Favorite coffee shop (37), coffee, tea and milk odds (21–27) |
 | 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (31) |

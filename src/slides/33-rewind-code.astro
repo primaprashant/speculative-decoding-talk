@@ -1,0 +1,12 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import RewindTape from '../visuals/RewindTape';
+import { REWIND, REWIND_CALLS } from '../data/code';
+---
+
+<Slide title="Step 4: both models forget the rejected guesses">
+  <Code code={REWIND_CALLS} size="large" />
+  <Code class="mt-8" code={REWIND} />
+  <div class="mt-auto"><RewindTape /></div>
+</Slide>

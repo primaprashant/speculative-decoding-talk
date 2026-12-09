@@ -1,0 +1,51 @@
+---
+import Slide from '../components/Slide.astro';
+import Code from '../components/Code.astro';
+import { APPEND, KEEP } from '../data/code';
+import { tokenClass } from '../visuals/parts/tokens';
+
+// Slide 35: the same text written twice. Plain decoding takes one big pass per token; speculative
+// decoding takes 2 (rounds 1 and 2 from docs/talk/example.md). Each row shows the line that adds tokens.
+const WORDS = [
+  { text: 'cup', kind: 'guess' },
+  { text: 'of', kind: 'guess' },
+  { text: 'coffee', kind: 'guess' },
+  { text: 'with', kind: 'big' },
+  { text: 'a', kind: 'guess' },
+  { text: 'V60', kind: 'guess' },
+  { text: 'and', kind: 'guess' },
+  { text: 'a', kind: 'guess' },
+  { text: 'paper', kind: 'big' },
+] as const;
+
+const rows = [
+  { name: 'Plain', passes: WORDS.map(() => 1), code: APPEND, plain: true },
+  { name: 'Speculative', passes: [4, 5], code: KEEP, plain: false },
+];
+---
+
+<Slide title="The same text in 2 big passes instead of 9">
+  <div class="grid grid-cols-[360px_repeat(9,auto)] items-baseline justify-start gap-x-6">
+    {
+      rows.map((row, r) => (
+        <>
+          <p class:list={['text-body font-bold', r > 0 && 'mt-16']}>{row.name}</p>
+          <div class:list={['col-span-9', r > 0 && 'mt-16']}>
+            <Code code={row.code} size="large" />
+          </div>
+          <p class="mt-6 text-body text-ink-muted">{row.passes.length} big passes</p>
+          {WORDS.map((word) => (
+            <p class:list={['mt-6 text-title', row.plain ? tokenClass.big : tokenClass[word.kind]]}>{word.text}</p>
+          ))}
+          <span />
+          {row.passes.map((span, i) => (
+            <div class="mt-2" style={{ gridColumn: `span ${span}` }}>
+              <div class="h-4 border-2 border-t-0 border-ink-muted" />
+              <p class="mt-1 text-center text-small text-ink-muted tabular-nums">{i + 1}</p>
+            </div>
+          ))}
+        </>
+      ))
+    }
+  </div>
+</Slide>
