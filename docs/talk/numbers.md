@@ -13,6 +13,9 @@
 | This implementation vs `mlx_lm`'s built-in speculative decoding | Within about 10% | Same |
 | Lines in `speculative.py` | 120 total, 95 non-blank, 64 code | Counted |
 | Wrong-rule distances from `p` | 0.124, 0.378, 0.25, vs 0.0011 for the correct rule | Talk repo `code/README.md`, section 01 |
+| Tokens in "I can't start my day without a cup of" (Qwen3) | 10, ids 40 646 944 1191 847 1899 2041 264 10525 315 | Measured with `mlx_lm` |
+| Qwen3 vocabulary size | 151,936 | Model config, measured logits shape `(1, 10, 151936)` |
+| Next token after that sentence, Qwen3-4B bf16 | coffee 0.858, tea 0.090, milk 0.0001 | Measured with `mlx_lm` |
 | M5 memory bandwidth | About 153 GB/s | `[VERIFY]` Apple spec |
 | Original papers | Leviathan, Kalman, Matias, arXiv 2211.17192 (Nov 2022, ICML 2023 oral). Chen et al., arXiv 2302.01318 (Feb 2023, DeepMind). | arXiv |
 | Used in Google's AI Overviews | Google Research blog, Dec 2024, "Looking back at speculative decoding" | `[VERIFY]` wording |
@@ -31,7 +34,6 @@ Build these in the talk repo. Leave `speculative.py` unchanged so the slides sta
    - The opening prompt prints `same? True`.
    - Wall time of the live bench.
    - The k=4 rows for slide 27.
-   - Qwen3 tokenization of the slide 7 sentence.
 
 ## Slides waiting on data
 
@@ -40,8 +42,7 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 | Slide | Needs | File |
 | --- | --- | --- |
 | 3, 4, 17, 39 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
-| 7 | Qwen3 tokenization and token ids for the sentence. Ids show as "[id]". | `src/data/next-token.ts` (`SENTENCE`, `TOKEN_IDS`) |
-| 8, 11 | Qwen3-4B's top-3 next-token probabilities after each prefix of the sentence. | `src/data/next-token.ts` (`PREDICTIONS`) |
+| 7, 8 | Measured, see the table above. `src/data/next-token.ts` still holds the old sentence and needs the new one, its ids and the toy coffee, tea, milk bars. | `src/data/next-token.ts` |
 | 16 | The big model's prediction after the last guess ("in") in round 1. Shows "…". | `src/data/example.ts` |
 | 27 | The real k=4 rows of the live bench ("..." cells). | `src/data/bench.ts` |
 | 38 | Token origins for the code and story outputs. Shows "[placeholder data]". | `src/data/token-origin.ts` |

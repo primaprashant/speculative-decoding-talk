@@ -17,7 +17,7 @@ Markers used in these files:
 | File | Slides |
 | --- | --- |
 | [1-opening.md](1-opening.md) | 1–6: title, the speed limit, the race, three questions, about me |
-| [2-why-slow.md](2-why-slow.md) | 7–12: why LLMs are slow |
+| [2-why-we-need-it.md](2-why-we-need-it.md) | 7–12: why we need speculative decoding |
 | [3-the-trick.md](3-the-trick.md) | 13–20: guess, check, keep |
 | [4-the-code.md](4-the-code.md) | 21–28: the code and the live run |
 | [5-sampling.md](5-sampling.md) | 29–36: why it stays exact with sampling |
@@ -108,7 +108,7 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | Part | Time | Slides | Ends with |
 | --- | --- | --- | --- |
 | 1. Opening | 0:00–2:30 | 1–6 | The promise: about 100 lines, run live |
-| 2. Why LLMs are slow | 2:30–7:30 | 7–12 | Checking is almost free |
+| 2. Why we need speculative decoding | 2:30–7:30 | 7–12 | One trip through the weights, one token |
 | 3. The trick | 7:30–12:30 | 13–20 | Greedy output is identical |
 | 4. The code | 12:30–17:00 | 21–28 | Live run: same text, about 2.5× faster |
 | 5. Sampling | 17:00–21:00 | 29–36 | Kept plus leftover equals the big model's odds |
@@ -128,8 +128,10 @@ Every setup should pay off later.
 | Race: the outputs are identical (4) | Greedy argument (19), live `same? True` (27), stacked bars (33) |
 | "About 100 lines, run live" (5) | Live run (27) |
 | Coffee nerd (6) | Guessing game (13), big vs small model odds (30) |
+| 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (24) |
 | Plain loop `generate()` (8) | Same shape in `speculative_generate()` (24) |
 | Compute waits on memory (9) | Guessing isn't free either (40) |
+| Batching helps servers, not one user (11) | Gains shrink at large batch sizes (B6) |
 | "A cup of ___" vs a favorite coffee shop (13) | Counting and code are easy, stories are hard (37) |
 | The one-hot line (23) and `verify()` read as greedy (26) | The same lines read with probabilities (34) |
 | "Identical" (4) | Exact in math, nearly exact in floating point (35) |

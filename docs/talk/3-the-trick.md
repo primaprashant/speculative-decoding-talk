@@ -37,7 +37,7 @@ Uses the running example in [example.md](example.md).
   - after "of" → "coffee" (matches)
   - after "coffee" → "with" (differs from "in")
   - and a prediction for the position after the last guess
-- **Point:** one pass costs about one token (slide 10), and gives the big model's choice at every spot (slide 11).
+- **Point:** one pass costs about one token (slide 10), and gives the big model's choice at every spot (slide 7).
 
 ## 17. Step 3: keep guesses up to the first mismatch (10:15–11:00)
 
