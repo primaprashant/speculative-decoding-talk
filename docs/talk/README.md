@@ -23,7 +23,7 @@ Markers used in these files:
 | [5-the-code.md](5-the-code.md) | 29–36: the code, step by step |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
 | [7-close.md](7-close.md) | 41–43: the three answers, using it, final slide |
-| [backup.md](backup.md) | B1–B10, for Q&A |
+| [backup.md](backup.md) | Speaker notes for Q&A (B1–B10). There are no backup slides |
 | [numbers.md](numbers.md) | Measured numbers, sources, data still to collect |
 | [example.md](example.md) | The illustrative examples: the coffee rounds (parts 3 and 5) and coffee, tea and milk (parts 2, 4 and 5) |
 | [speculative.py](speculative.py) | The full code. Part 5 shows short chunks of it |

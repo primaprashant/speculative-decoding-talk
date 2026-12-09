@@ -70,12 +70,11 @@ Use them with `client:load`, and set `steps` on the slide:
 </Slide>
 ```
 
-`active` is false while another slide shows, so pause loops then. For Three.js or other code that touches `window` during render, use `client:only="react"`. See `src/visuals/NearTie.tsx` for a small example. Static visuals need no `client:` directive and no `useStep`.
+`active` is false while another slide shows, so pause loops then. For Three.js or other code that touches `window` during render, use `client:only="react"`. See `src/visuals/RoundGrid.tsx` for an example. Static visuals need no `client:` directive and no `useStep`.
 
 Shared pieces live in `src/visuals/parts/`:
 
 - `tokens.ts`: token colors (`tokenClass.guess` and so on)
-- `Bars.tsx`: simple probability bars
 - `MiniFlat.tsx`, `MiniRounds.tsx`, `MiniOdds.tsx`: checkpoint thumbnails
 - `ModelSize.tsx`: the big and small model as 100 MB squares
 - `SpeedScale.tsx`: the 0 to 40 tokens/s scale with the 19 tokens/s limit (slides 2, 3 and 9)

@@ -1,4 +1,6 @@
-# Backup slides (Q&A only, after slide 43)
+# Q&A notes
+
+Answers to likely questions, for the speaker. They have no slides: answer out loud, or go back to a main slide.
 
 Figures named here live in `~/tries/2026-10-27-pycon-speculative-decoding-talk/`.
 
