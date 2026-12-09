@@ -20,7 +20,7 @@ Markers used in these files:
 | [2-why-we-need-it.md](2-why-we-need-it.md) | 7–12: why we need speculative decoding |
 | [3-the-loop.md](3-the-loop.md) | 14–20: the loop: guess, check, keep, rewind |
 | [4-sampling.md](4-sampling.md) | 21–28 and 27b: how the check accepts and rejects |
-| [5-the-code.md](5-the-code.md) | 29–36: the code and the live run |
+| [5-the-code.md](5-the-code.md) | 29–36: the code, step by step |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
 | [7-close.md](7-close.md) | 41–42: real tools, final slide |
 | [backup.md](backup.md) | B1–B8, for Q&A |
@@ -37,7 +37,7 @@ The talk opens with a hard limit: this model can't run faster than 19 tokens/s o
 | | Question | Answered in |
 | --- | --- | --- |
 | Q1 | Where does the speed come from? | Parts 2 and 3 |
-| Q2 | Is the output identical? | Part 3 (greedy), part 4 (sampling), part 5 (live) |
+| Q2 | Is the output identical? | Part 3 (greedy), part 4 (sampling) |
 | Q3 | Why is some text faster? | Part 6 |
 
 At the end the race replays, and every part of it can now be explained.
@@ -109,11 +109,11 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 
 | Part | Time | Slides | Ends with |
 | --- | --- | --- | --- |
-| 1. Opening | 0:00–2:30 | 1–6 | The promise: about 100 lines, run live |
+| 1. Opening | 0:00–2:30 | 1–6 | The three questions |
 | 2. Why we need speculative decoding | 2:30–7:30 | 7–12 | One trip through the weights, one token |
 | 3. The loop | 7:30–12:30 | 14–20 | 1 to k + 1 tokens per big pass |
 | 4. Accept and reject | 12:30–17:00 | 21–28 | Same odds, not the same text |
-| 5. The code | 17:00–21:00 | 29–36 | Live run: same text, about 2.5× faster |
+| 5. The code | 17:00–21:00 | 29–36 | A 15-line loop and a 10-line `verify` |
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The race replay |
 | 7. Close | 23:45–25:00 | 41–42 | Final slide stays up during Q&A |
 
@@ -127,12 +127,13 @@ Every setup should pay off later.
 | --- | --- |
 | The 19 tokens/s limit (2) | Why every token reads all the weights (9), the limit is per pass, not per token (10) |
 | Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), race replay (39) |
-| Race: the outputs are identical (4) | Greedy check (21), same odds, not the same text (27), live `same? True` (35) |
-| "About 100 lines, run live" (5) | Live run (35) |
+| Race: the outputs are identical (4) | Greedy check (21), same odds, not the same text (27) |
+| The loop flowchart with math (27b) | The loop code mapped onto it (29) |
+| Greedy check (21) | Greedy is the same code with one-hot odds (34) |
 | Coffee nerd (6) | Favorite coffee shop (37), coffee, tea and milk odds (21–27) |
-| 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (32) |
+| 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (31) |
 | The loop flowchart, math left out (19) | The same flowchart with `min(1, p/q)` and `max(p − q, 0)` filled in (27b) |
-| Plain loop `generate()` (8) | Same shape in `speculative_generate()` (32) |
+| Plain loop `generate()` (8) | Same shape as the speculative loop (35) |
 | Compute waits on memory (9) | Guessing isn't free either (40) |
 | Batching helps servers, not one user (11) | Gains shrink at large batch sizes (B6) |
 | "A cup of ___" (7), most next tokens are obvious (14) | "A cup of ___" vs a favorite coffee shop, counting and code are easy, stories are hard (37) |

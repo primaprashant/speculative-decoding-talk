@@ -35,7 +35,7 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
   - Then the left finishes. Final numbers: 14.2 vs 36.0 tokens per second, 2.5× faster.
   - Last step: the speed scale from slide 2 returns under both columns. 14.2 sits under the limit, 36.0 well past it.
   - `[MEASURE]` Record with the trace logger (see [numbers.md](numbers.md)). README bench, greedy, k=4, 200 tokens: plain 14.2 tok/s, speculative 36.0 tok/s, 2.53×.
-- **Note:** say it's recorded on this laptop, and that it runs live in part 5. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at nearly twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
+- **Note:** say it's recorded on this laptop, and that part 5 shows the code behind it. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at nearly twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
 
 ## 4. The two outputs are identical (1:20–1:45)
 

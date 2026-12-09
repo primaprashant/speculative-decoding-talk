@@ -14,7 +14,7 @@ def speculative_generate(target_model, draft_model, prompt, max_tokens, k=4,
         # 2. Check: the big model scores every guess in ONE forward pass.
         p = target.probs(tokens + guesses)[-(k + 1):]
 
-        # 3. Keep the guesses it agrees with, plus one token of its own.
+        # 3. Keep guesses up to the first rejection, plus one token from the check.
         new_tokens = verify(guesses, mx.stack(q), p)
         tokens += new_tokens
         accepted.append(len(new_tokens) - 1)

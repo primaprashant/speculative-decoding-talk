@@ -64,7 +64,7 @@ def generate(
 
 
 def verify(guesses: list[int], q: mx.array, p: mx.array) -> list[int]:
-    """Decide which guesses to keep, and add one token chosen by the target model.
+    """Decide which guesses to keep, and add one token from the check.
 
     q[i] is the draft's distribution that guess i was sampled from, and p[i] is
     the target's distribution at that same position (p has one extra row: the
@@ -109,7 +109,7 @@ def speculative_generate(
         # 2. Check: the big model scores every guess in ONE forward pass.
         p = target.probs(tokens + guesses)[-(k + 1) :]
 
-        # 3. Keep the guesses it agrees with, plus one token of its own.
+        # 3. Keep guesses up to the first rejection, plus one token from the check.
         new_tokens = verify(guesses, mx.stack(q), p)
         tokens += new_tokens
         accepted.append(len(new_tokens) - 1)
