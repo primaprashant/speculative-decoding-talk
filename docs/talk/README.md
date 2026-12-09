@@ -99,6 +99,10 @@ Slides 12, 20, 28 and 36 recap the talk so far. They share one layout:
 
 The final slide (42) answers all three questions.
 
+## Section slides
+
+Before each of parts 2 to 7 a section slide lists all six parts, with the next one in bold and the rest muted. They sit after slide 6 and after each checkpoint, and keep the slide numbers in this brief (files `06b`, `12b`, `20b`, `28b`, `36b`, `40b`). About 5 seconds each.
+
 ## Timeline
 
 | Part | Time | Slides | Ends with |

@@ -48,6 +48,10 @@ Step 0 is the slide as it first appears. Each forward key press shows the next s
 
 `src/components/Checkpoint.astro` lays out slides 12, 20, 28, 36: answers per question (`null` while open) and how many "So far" items to show (`src/data/so-far.ts`).
 
+## Section slides
+
+`src/components/Section.astro` lists the parts (`src/data/sections.ts`) with the next one in bold. Each part links to the slide after its section slide (files named `*-section.astro`, in order). Each `NNb-section.astro` slide sets `current`.
+
 ## Interactive visuals
 
 Visuals are React components in `src/visuals/`, using Motion (`motion/react`) for animation.

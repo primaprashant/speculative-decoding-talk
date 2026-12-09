@@ -1,0 +1,36 @@
+---
+// Section slide before each part: every part listed, the next one in bold ink.
+// Each part links to the slide after its section slide.
+import Slide from './Slide.astro';
+import { sections } from '../data/sections';
+
+interface Props {
+  /** Index into sections of the part that starts next. */
+  current: number;
+}
+
+const { current } = Astro.props;
+
+// Slide files in deck order; the nth section file opens part n.
+const files = Object.keys(import.meta.glob('../slides/*.astro')).sort();
+const starts = files.flatMap((file, i) => (file.endsWith('-section.astro') ? [i + 2] : []));
+---
+
+<Slide layout="statement">
+  <p class="mb-12 text-small text-ink-muted">Next</p>
+  <ol class="flex flex-col gap-8 text-title">
+    {
+      sections.map((name, i) => (
+        <li>
+          <a
+            href={`#${starts[i]}`}
+            class:list={['flex gap-12 hover:underline', i === current ? 'font-bold' : 'text-ink-muted']}
+          >
+            <span class:list={[i === current && 'text-ink-muted']}>{i + 1}</span>
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</Slide>
