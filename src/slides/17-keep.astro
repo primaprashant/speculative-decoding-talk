@@ -15,6 +15,6 @@ const fix = ROUND_COLUMNS.find((c) => c.result === 'rejected')?.fix;
       <span class={tokenClass.prompt}>{ROUND_CONTEXT} </span><span class={tokenClass.guess}>{kept.join(' ')} </span><span
         class={tokenClass.big}>{fix}</span>
     </p>
-    <p class="text-body font-bold">1 big pass → 4 tokens</p>
+    <p class="text-body font-bold"><span class="highlight">1 big pass → 4 tokens</span></p>
   </div>
 </Slide>

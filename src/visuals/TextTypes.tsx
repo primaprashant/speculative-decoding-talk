@@ -11,7 +11,7 @@ export default function TextTypes() {
       {TEXT_TYPES.map((t) => (
         <div key={t.name} className="contents">
           <p className="text-body">{t.name}</p>
-          <div className="h-12 bg-ink" style={{ width: t.speedup * SCALE }} />
+          <div className="h-12 bg-accent" style={{ width: t.speedup * SCALE }} />
           <p className="text-small whitespace-nowrap text-ink-muted">
             <span className="mr-4 text-body font-bold text-ink">{t.speedup.toFixed(2)}×</span>
             {Math.round(t.accepted * 100)}% kept

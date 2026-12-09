@@ -28,7 +28,7 @@ const { answers, reveal = false } = Astro.props;
         const Visual = answer?.visual && visuals[answer.visual];
         return (
           <li class:list={['flex flex-col', !answer && 'text-ink-muted']}>
-            <span class="text-small text-ink-muted tabular-nums">{i + 1}</span>
+            <span class:list={['text-small font-bold tabular-nums', answer ? 'text-accent' : 'text-ink-muted']}>{i + 1}</span>
             <p class="mt-2 min-h-[124px] text-body text-balance">{question}</p>
             <div data-step={reveal ? i + 1 : undefined}>
               {Visual && (

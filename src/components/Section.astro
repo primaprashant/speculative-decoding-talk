@@ -1,5 +1,5 @@
 ---
-// Section slide before each part: every part listed, the next one in bold ink.
+// Section slide before each part: every part listed, the next one in bold, its number in accent.
 // Each part links to the slide after its section slide.
 import Slide from './Slide.astro';
 import { sections } from '../data/sections';
@@ -26,7 +26,7 @@ const starts = files.flatMap((file, i) => (file.endsWith('-section.astro') ? [i 
             href={`#${starts[i]}`}
             class:list={['flex gap-12 hover:underline', i === current ? 'font-bold' : 'text-ink-muted']}
           >
-            <span class:list={[i === current && 'text-ink-muted']}>{i + 1}</span>
+            <span class:list={[i === current && 'text-accent']}>{i + 1}</span>
             {name}
           </a>
         </li>

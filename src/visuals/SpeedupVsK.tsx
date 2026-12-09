@@ -40,8 +40,8 @@ export default function SpeedupVsK() {
           const end = speedup[speedup.length - 1];
           return (
             <g key={name}>
-              <polyline points={speedup.map((s, i) => `${x(KS[i])},${y(s)}`).join(' ')} fill="none" stroke="var(--color-ink)" strokeWidth={3} />
-              <circle cx={x(KS[best])} cy={y(speedup[best])} r={7} fill="var(--color-ink)" />
+              <polyline points={speedup.map((s, i) => `${x(KS[i])},${y(s)}`).join(' ')} fill="none" stroke="var(--color-accent)" strokeWidth={3} />
+              <circle cx={x(KS[best])} cy={y(speedup[best])} r={7} fill="var(--color-accent)" />
               <text x={W - PAD.right + 16} y={y(end) + 10} className="text-small" fill="var(--color-ink)">
                 {name}, best k = {KS[best]}
               </text>

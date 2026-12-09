@@ -2,7 +2,7 @@ import trace from '../data/race-trace.json';
 import { tokenClass } from './parts/tokens';
 
 // Slide 38: the race from slide 3, explained. The speculative output in large type: every big pass
-// is a run of accepted guesses (accent) ending in one token from the check (ink). Rejected guesses
+// is a run of accepted guesses (accent) ending in one token from the check (big). Rejected guesses
 // are left out of the text and only counted. Beside it, the numbers that explain the speed. Static.
 
 const K = 4; // guesses per round in the recorded run

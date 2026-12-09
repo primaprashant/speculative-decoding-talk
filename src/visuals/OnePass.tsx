@@ -23,7 +23,7 @@ export default function OnePass() {
         <p className="text-small text-ink-muted">last row, toy vocabulary</p>
         <HBars data={TOY} width={360} row={56} digits={1} className="text-body" />
       </div>
-      <div className="mt-6 flex h-[96px] items-center justify-center border-2 border-ink text-small text-ink-muted">big model</div>
+      <div className="mt-6 flex h-[96px] items-center justify-center border-2 border-big text-small text-ink-muted">big model</div>
       <span />
       <Columns className="mt-6">
         {TOKENS.map(({ text, id }) => (

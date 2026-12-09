@@ -79,7 +79,7 @@ export default function RoundGrid({ rows = 3, stagger = false, code }: Props) {
       )}
 
       {/* The big model: one pass over "a" and the 4 guesses, a prediction at each position. */}
-      <div className={`col-span-5 mt-4 flex h-[56px] items-center justify-between border-2 border-ink px-6 ${row(2)}`}>
+      <div className={`col-span-5 mt-4 flex h-[56px] items-center justify-between border-2 border-big px-6 ${row(2)}`}>
         <span className="text-ink-muted">big model, one pass</span>
         <span className="font-mono">
           in (1, 5)<span className="ml-10">out (1, 5, 151936)</span>

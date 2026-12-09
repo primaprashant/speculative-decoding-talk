@@ -1,14 +1,14 @@
 import type { ThemeRegistration } from 'shiki';
 
-// Muted syntax colors from anandprashant.com.
+// Syntax colors from the deck palette: indigo keywords and types, vermilion calls and numbers.
 const colors = {
   ink: '#1A1A1A',
   comment: '#696969',
-  keyword: '#2B4C8C',
+  keyword: '#1E3A7B',
   string: '#3F6B3A',
-  number: '#9A5B13',
-  function: '#7A3E78',
-  class: '#8A3B2E',
+  number: '#B5360F',
+  function: '#B5360F',
+  class: '#1E3A7B',
   punctuation: '#5A5A5A',
 };
 

@@ -10,7 +10,9 @@
   --color-ink-muted: #555555;
   --color-rule: #e6e6e6;
   --color-rule-strong: #c6c6c6;
-  --color-accent: #185c9e;
+  --color-accent: #d13d16;
+  --color-big: #1e3a7b;
+  --color-rejected: #9a9a9a;
 
   --font-*: initial;
   --font-text: "Charter", "Charter Fallback", Georgia, serif;
@@ -54,7 +56,7 @@ body {
 }
 
 ::selection {
-  background: rgb(24 92 158 / 0.16);
+  background: rgb(209 61 22 / 0.16);
 }
 
 /* Stage: fixed 1920x1080, scaled to fit by deck.ts. */
@@ -75,6 +77,13 @@ body {
 
 .slide[data-active] {
   visibility: visible;
+}
+
+/* Highlighter stroke behind a key result. */
+.highlight {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-accent) 24%, transparent) 62%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* Step reveals: hidden but keeps its space until its step. */

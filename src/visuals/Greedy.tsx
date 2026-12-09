@@ -34,7 +34,7 @@ export default function Greedy() {
   return (
     <div className="grid grid-cols-2 gap-x-20">
       <Chart name="small model" model="q" fill="bg-accent" />
-      <Chart name="big model" model="p" fill="bg-ink" />
+      <Chart name="big model" model="p" fill="bg-big" />
     </div>
   );
 }

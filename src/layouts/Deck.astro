@@ -22,7 +22,7 @@ const { title } = Astro.props;
     <main id="stage">
       <slot />
       <div class="absolute inset-x-0 bottom-0 h-1 bg-rule" aria-hidden="true">
-        <div id="progress" class="h-full origin-left bg-ink-muted transition-transform duration-200 ease-out" style="transform: scaleX(0)"></div>
+        <div id="progress" class="h-full origin-left bg-accent transition-transform duration-200 ease-out" style="transform: scaleX(0)"></div>
       </div>
     </main>
     <script src="../scripts/deck.ts"></script>

@@ -1,8 +1,8 @@
 import { ROUNDS_OF_100 } from '../data/cup-of';
 
-// Slides 22 to 27: coffee, tea and milk as rounds out of 100. The big model's count p is an ink
-// outline; the slides fill it in with kept guesses (accent), rejected guesses (rule-strong) and
-// tokens from the check (ink). Every slide uses the same columns, so nothing moves. Static.
+// Slides 22 to 27: coffee, tea and milk as rounds out of 100. The big model's count p is an outline
+// in big; the slides fill it in with kept guesses (accent), rejected guesses (rejected) and
+// tokens from the check (big). Every slide uses the same columns, so nothing moves. Static.
 
 export type Stage = 'want' | 'keep' | 'ratio' | 'wrong' | 'missing' | 'fixed';
 
@@ -14,7 +14,7 @@ const REJECTED = 40; // rounds where the small model's guess is rejected
 type Fill = 'accent' | 'rejected' | 'ink';
 type Segment = { from: number; size: number; fill: Fill; label: string };
 
-const FILL: Record<Fill, string> = { accent: 'bg-accent text-paper', rejected: 'bg-rule-strong text-ink', ink: 'bg-ink text-paper' };
+const FILL: Record<Fill, string> = { accent: 'bg-accent text-paper', rejected: 'bg-rejected text-ink', ink: 'bg-big text-paper' };
 
 function column({ p, q }: { p: number; q: number }, stage: Stage): { segments: Segment[]; caption: string } {
   const kept = Math.min(p, q);
@@ -83,7 +83,7 @@ export default function OutOf100({ stage }: { stage: Stage }) {
                 </div>
               );
             })}
-            <div className="absolute inset-x-0 bottom-0 border-2 border-ink" style={{ height: p * SCALE }} />
+            <div className="absolute inset-x-0 bottom-0 border-2 border-big" style={{ height: p * SCALE }} />
             <span className="absolute right-full mr-3 translate-y-1/2" style={{ bottom: p * SCALE }}>
               {p}
             </span>
@@ -124,7 +124,7 @@ export default function OutOf100({ stage }: { stage: Stage }) {
   );
 }
 
-const SWATCH = { outline: 'border-2 border-ink', accent: 'bg-accent', rejected: 'bg-rule-strong', ink: 'bg-ink' };
+const SWATCH = { outline: 'border-2 border-big', accent: 'bg-accent', rejected: 'bg-rejected', ink: 'bg-big' };
 
 const LEGEND: Record<Stage, { swatch: keyof typeof SWATCH; text: string }[]> = {
   want: [{ swatch: 'outline', text: 'big model wants' }],
