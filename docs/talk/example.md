@@ -1,8 +1,9 @@
 # Running example
 
-Used on slides 15–18 and 21–27. The numbers are illustrative, not measured.
+The numbers are illustrative, not measured. Two examples:
 
-Slides 7, 14, 21 to 27 and 37 use a separate sentence: "I can't start my day without a cup of", with a toy vocabulary of coffee, tea and milk.
+- The rounds below ("Every morning I brew a cup of coffee"): slides 15–18, 30, 31 and 33.
+- The coffee, tea and milk example at the end: slides 7, 21–27, 32 and 34. Slides 14 and 37 use its sentence too: "I can't start my day without a cup of", with a toy vocabulary of coffee, tea and milk.
 
 ## Rounds (k = 4)
 
@@ -23,7 +24,13 @@ Top 3 tokens for each column. The guessed token comes first. The extra column ha
 | in | in 0.50, with 0.30, and 0.20 | with 0.60, and 0.30, in 0.10 | rejected, then "with" |
 | extra | none | the 0.40, a 0.30, my 0.30 | not used |
 
-These numbers also work with the part 4 rule: "in" is accepted with chance 0.10 / 0.50 = 0.2, and the leftover `max(p − q, 0)` is with 0.30, and 0.10, so the new token is "with" 3 times in 4.
+### Round 2 extra column (slide 18)
+
+After "Every morning I brew a cup of coffee with a V60 and a", all 4 guesses are accepted, so the extra column is used. Big model `p`: paper 0.55, filter 0.25, scale 0.20. The extra token is "paper".
+
+### Check against part 4
+
+The round 1 numbers also work with the part 4 rule: "in" is accepted with chance 0.10 / 0.50 = 0.2, and the leftover `max(p − q, 0)` is with 0.30, and 0.10, so the new token is "with" 3 times in 4.
 
 ## Sampling (slides 21 to 27)
 

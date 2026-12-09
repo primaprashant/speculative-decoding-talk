@@ -22,7 +22,7 @@ Markers used in these files:
 | [4-sampling.md](4-sampling.md) | 21–28 and 27b: how the check accepts and rejects |
 | [5-the-code.md](5-the-code.md) | 29–36: the code, step by step |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
-| [7-close.md](7-close.md) | 41–42: real tools, final slide |
+| [7-close.md](7-close.md) | 41–43: the three answers, using it, final slide |
 | [backup.md](backup.md) | B1–B8, for Q&A |
 | [numbers.md](numbers.md) | Measured numbers, sources, data still to collect |
 | [example.md](example.md) | The running example used in parts 3 and 5 |
@@ -100,7 +100,7 @@ Slides 12, 20, 28 and 36 recap the talk so far. They share one layout:
 - Left: the three questions. Each shows its answer so far underneath. Open questions are muted.
 - Right: "So far", a list that grows by one or two items per checkpoint. Earlier items are muted.
 
-The final slide (42) answers all three questions.
+Slide 41 answers all three questions. The final slide (43) stays up during Q&A.
 
 ## Section slides
 
@@ -116,9 +116,9 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | 4. Accept and reject | 12:30–17:00 | 21–28 | Same odds, not the same text |
 | 5. The code | 17:00–21:00 | 29–36 | A 15-line loop and a 10-line `verify` |
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The best k depends on the text |
-| 7. Close | 23:45–25:00 | 41–42 | Final slide stays up during Q&A |
+| 7. Close | 23:45–25:00 | 41–43 | Final slide stays up during Q&A |
 
-The title slide is up before the talk starts. That leaves 41 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short animation steps. Code and demo slides take longer.
+The title slide is up before the talk starts. That leaves 42 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short animation steps. Code and demo slides take longer.
 
 ## Setups and payoffs
 
@@ -126,11 +126,12 @@ Every setup should pay off later.
 
 | Setup | Payoff |
 | --- | --- |
-| The 19 tokens/s limit (2) | Why every token reads all the weights (9), the limit is per pass, not per token (10) |
+| The 19 tokens/s limit (2) | Why every token reads all the weights (9), the limit is per pass, not per token (10), the spoken close (43) |
 | Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), the race explained (38) |
 | Race: the outputs are identical (4) | Greedy check (21), same odds, not the same text (27) |
 | The loop flowchart with math (27b) | The loop code mapped onto it (29) |
 | Greedy check (21) | Greedy is the same code with one-hot odds (34) |
+| Three questions (5) | Three answers, each with the picture that proved it (41) |
 | Coffee nerd (6) | Favorite coffee shop (37), coffee, tea and milk odds (21–27) |
 | 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (31) |
 | The loop flowchart, math left out (19) | The same flowchart with `min(1, p/q)` and `max(p − q, 0)` filled in (27b) |
