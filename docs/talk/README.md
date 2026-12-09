@@ -23,10 +23,10 @@ Markers used in these files:
 | [5-the-code.md](5-the-code.md) | 29–36: the code, step by step |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
 | [7-close.md](7-close.md) | 41–43: the three answers, using it, final slide |
-| [backup.md](backup.md) | B1–B8, for Q&A |
+| [backup.md](backup.md) | B1–B10, for Q&A |
 | [numbers.md](numbers.md) | Measured numbers, sources, data still to collect |
-| [example.md](example.md) | The running example used in parts 3 and 5 |
-| [speculative.py](speculative.py) | The full code shown in the talk |
+| [example.md](example.md) | The illustrative examples: the coffee rounds (parts 3 and 5) and coffee, tea and milk (parts 2, 4 and 5) |
+| [speculative.py](speculative.py) | The full code. Part 5 shows short chunks of it |
 
 ## The idea
 
@@ -40,18 +40,18 @@ The talk opens with a hard limit: this model can't run faster than 19 tokens/s o
 | Q2 | Is the output identical? | Part 3 (greedy), part 4 (sampling) |
 | Q3 | Why is some text faster? | Part 6 |
 
-Near the end the race comes back, and every part of it can now be explained.
+Near the end the race comes back (38), and every part of it can now be explained. Slide 41 answers the three questions.
 
-## Demo setup
+## Measurement setup
 
 - Big model: `mlx-community/Qwen3-4B-bf16`, about 8 GB.
 - Small model: `mlx-community/Qwen3-0.6B-4bit`, about 0.4 GB.
-- Laptop: Apple M5, 32 GB. Both models are in the Hugging Face cache, so the demo needs no network. All speed numbers were measured on this setup.
+- Laptop: Apple M5, 32 GB. All speed numbers and the recorded race were measured on this setup. Nothing runs live in the talk.
 - Code: [speculative.py](speculative.py), from `~/tries/2026-10-27-pycon-speculative-decoding-talk/`. 120 lines, 95 non-blank, 64 lines of code. Uses `mlx` and `mlx-lm`.
 
 ## Audience
 
-- Python developers in Tokyo. Most have used ChatGPT or a local model. Few know how transformers work inside. Many are non-native English speakers.
+- Python developers in Tokyo, many working with AI. Assume they know LLM decoding is memory-bound and have heard of speculative decoding. Few know why it works or why the output stays correct. Many are non-native English speakers.
 - Short, plain English on slides. One idea per slide. A picture beats a phrase, and a phrase beats a sentence.
 - Someone who misses a spoken sentence should still get the point from the slide.
 - Use the same word for the same thing every time (see the glossary).
@@ -72,7 +72,7 @@ Near the end the race comes back, and every part of it can now be explained.
 | token from the check | The new token after a rejection, or the extra token when every guess is accepted. Never call it the big model's own pick. | |
 | check | The big model scoring all guesses in one pass | verify |
 | accepted, rejected | A guess kept or thrown away | |
-| p, q | The big model's and the small model's probability for a token (part 5 only) | |
+| p, q | The big model's and the small model's probability for a token (parts 3 to 5) | |
 
 Introduce "target" and "draft" once, on slide 14, for people who want to look up the papers.
 
@@ -88,7 +88,7 @@ Introduce "target" and "draft" once, on slide 14, for people who want to look up
   | Rejected guess | `rule-strong`, struck through, then removed |
   | Token from the check (the new token after a rejection, or the extra token) | `ink` |
 
-- **Probability bars** (part 5) follow the same rule: the small model's `q` in `accent`, the big model's `p` in `ink`.
+- **Probability bars** (parts 3 to 5) follow the same rule: the small model's `q` in `accent`, the big model's `p` in `ink`.
 - **Visuals** follow docs/design.md. No icons, emoji, logos, badges, cards or decorative effects. Motion only shows what changes, like a token arriving or a bar resizing. Use real data where it exists, and never fake timings.
 - **Build up, don't replace.** Everything a slide explains stays on screen together, so nobody waits for a loop to come around again. Sequences are laid out in space: one column per token, one row per pass. Consecutive slides that tell one story share a layout and add to it.
 - **Code** uses the deck's light code style. Focus lines by fading the others.
@@ -118,7 +118,7 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The best k depends on the text |
 | 7. Close | 23:45–25:00 | 41–43 | Final slide stays up during Q&A |
 
-The title slide is up before the talk starts. That leaves 42 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short animation steps. Code and demo slides take longer.
+The title slide is up before the talk starts. That leaves 42 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short build-up steps. Code slides take longer.
 
 ## Setups and payoffs
 
