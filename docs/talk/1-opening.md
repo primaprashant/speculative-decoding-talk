@@ -64,4 +64,4 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
   - Author, Agentic Coding Weekly
   - Previously ML Engineer at Mercari for 6 years
   - Specialty coffee nerd
-- **Note:** the coffee line sets up the guessing game (13) and the big vs small model odds (30), so those examples feel personal.
+- **Note:** the coffee line sets up the favorite coffee shop (37) and the big vs small model odds (30), so those examples feel personal.

@@ -18,7 +18,7 @@ Markers used in these files:
 | --- | --- |
 | [1-opening.md](1-opening.md) | 1–6: title, the speed limit, the race, three questions, about me |
 | [2-why-we-need-it.md](2-why-we-need-it.md) | 7–12: why we need speculative decoding |
-| [3-the-trick.md](3-the-trick.md) | 13–20: guess, check, keep |
+| [3-the-loop.md](3-the-loop.md) | 14–20: the loop: guess, check, keep, rewind |
 | [4-the-code.md](4-the-code.md) | 21–28: the code and the live run |
 | [5-sampling.md](5-sampling.md) | 29–36: why it stays exact with sampling |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
@@ -28,9 +28,11 @@ Markers used in these files:
 | [example.md](example.md) | The running example used in parts 3 and 5 |
 | [speculative.py](speculative.py) | The full code shown in the talk |
 
+Planned order: part 3 is the loop, part 4 is sampling and why it's exact (now in `5-sampling.md`), part 5 is the code (now in `4-the-code.md`). Part 3 already refers to them by the new numbers. The files and slide numbers move when those parts are rewritten.
+
 ## The idea
 
-Guess with a small model. Check with the big one. Keep only what the big model would have written anyway.
+Guess with a small model. Check with the big one. The output follows the big model's odds exactly.
 
 The talk opens with a hard limit: this model can't run faster than 19 tokens/s on this laptop, because every token reads all 8 GB of weights. Then a race: the same model writes the same Python function at 36 tokens/s, with identical output in greedy mode. That raises three questions, and the rest of the talk answers them.
 
@@ -68,6 +70,7 @@ At the end the race replays, and every part of it can now be explained.
 | guess | A token the small model proposes | |
 | pass | One run of a model over its input | forward pass |
 | k | Number of guesses per round | |
+| token from the check | The new token after a rejection, or the extra token when every guess is accepted. Never call it the big model's own pick. | |
 | check | The big model scoring all guesses in one pass | verify |
 | accepted, rejected | A guess kept or thrown away | |
 | p, q | The big model's and the small model's probability for a token (part 5 only) | |
@@ -84,10 +87,11 @@ Introduce "target" and "draft" once, on slide 14, for people who want to look up
   | Prompt | `ink-muted` |
   | Small model's guess (unchecked or accepted) | `accent` |
   | Rejected guess | `rule-strong`, struck through, then removed |
-  | Big model's own token (the fix after a rejection, or the bonus token) | `ink` |
+  | Token from the check (the new token after a rejection, or the extra token) | `ink` |
 
 - **Probability bars** (part 5) follow the same rule: the small model's `q` in `accent`, the big model's `p` in `ink`.
 - **Visuals** follow docs/design.md. No icons, emoji, logos, badges, cards or decorative effects. Motion only shows what changes, like a token arriving or a bar resizing. Use real data where it exists, and never fake timings.
+- **Build up, don't replace.** Everything a slide explains stays on screen together, so nobody waits for a loop to come around again. Sequences are laid out in space: one column per token, one row per pass. Consecutive slides that tell one story share a layout and add to it.
 - **Code** uses the deck's light code style. Focus lines by fading the others.
 
 ## Checkpoints
@@ -109,13 +113,13 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | --- | --- | --- | --- |
 | 1. Opening | 0:00–2:30 | 1–6 | The promise: about 100 lines, run live |
 | 2. Why we need speculative decoding | 2:30–7:30 | 7–12 | One trip through the weights, one token |
-| 3. The trick | 7:30–12:30 | 13–20 | Greedy output is identical |
+| 3. The loop | 7:30–12:30 | 14–20 | 1 to k + 1 tokens per big pass |
 | 4. The code | 12:30–17:00 | 21–28 | Live run: same text, about 2.5× faster |
 | 5. Sampling | 17:00–21:00 | 29–36 | Kept plus leftover equals the big model's odds |
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The race replay |
 | 7. Close | 23:45–25:00 | 41–42 | Final slide stays up during Q&A |
 
-The title slide is up before the talk starts. That leaves 41 slides in 25 minutes, about 37 seconds each. Many are short animation steps. Code and demo slides take longer.
+The title slide is up before the talk starts. That leaves 40 slides in 25 minutes, about 37 seconds each. There is no slide 13. Many are short animation steps. Code and demo slides take longer.
 
 ## Setups and payoffs
 
@@ -127,11 +131,11 @@ Every setup should pay off later.
 | Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), race replay (39) |
 | Race: the outputs are identical (4) | Greedy argument (19), live `same? True` (27), stacked bars (33) |
 | "About 100 lines, run live" (5) | Live run (27) |
-| Coffee nerd (6) | Guessing game (13), big vs small model odds (30) |
+| Coffee nerd (6) | Favorite coffee shop (37), big vs small model odds (30) |
 | 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (24) |
 | Plain loop `generate()` (8) | Same shape in `speculative_generate()` (24) |
 | Compute waits on memory (9) | Guessing isn't free either (40) |
 | Batching helps servers, not one user (11) | Gains shrink at large batch sizes (B6) |
-| "A cup of ___" vs a favorite coffee shop (13) | Counting and code are easy, stories are hard (37) |
+| "A cup of ___" (7), most next tokens are obvious (14) | "A cup of ___" vs a favorite coffee shop, counting and code are easy, stories are hard (37) |
 | The one-hot line (23) and `verify()` read as greedy (26) | The same lines read with probabilities (34) |
 | "Identical" (4) | Exact in math, nearly exact in floating point (35) |

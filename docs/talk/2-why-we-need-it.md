@@ -16,7 +16,7 @@ Running sentence: "I can't start my day without a cup of". Qwen3 splits it into 
 logits = model(mx.array(tokens)[None])   # in: (1, 10)   out: (1, 10, 151936)
 ```
 
-- **Visual:** `[VISUAL: shape-in-out]` The 10 tokens go into a model box together. Out comes a row above each token, drawn as a long thin strip (the whole vocabulary). Row i is the model's prediction for the token after token i. The last row opens into three bars, labelled "toy vocabulary": coffee 0.6, tea 0.3, milk 0.1.
+- **Visual:** `[VISUAL: shape-in-out]` The 10 tokens go into a model box together. Out comes a row above each token, drawn as a long thin strip (the whole vocabulary). Row i is the model's prediction for the token after token i. The last row opens into three bars, labelled "toy vocabulary": coffee 0.6, tea 0.3, milk 0.1. Everything appears at once.
 - **Note:** say "Remember this shape: 10 tokens in, 10 predictions out." The rows for earlier tokens predict words we already have, so plain decoding ignores them. They come back in part 3. The toy vocabulary keeps the bars readable. The real Qwen3-4B says coffee 0.86, tea 0.09, milk 0.0001.
 
 ## 8. Decoding keeps only the last row (3:30–4:20)
@@ -33,7 +33,7 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
     return finish(tokens[len(prompt):], max_tokens, eos)
 ```
 
-- **Visual:** `[VISUAL: autoregressive-loop]` The rows come out of the model and all but the last fade. The last row picks "coffee". "coffee" joins the sentence, and the sentence goes back into the model. A pass counter counts up. Slow and repetitive on purpose.
+- **Visual:** `[VISUAL: autoregressive-loop]` Three passes stacked top to bottom, one row each, all staying on screen. Each row shows the text so far, the model box, the last row's bars, and the token it adds. The text grows by one token per row: pass 1 adds "coffee", pass 2 adds ".", pass 3 adds "I" (Qwen3-4B's greedy picks, measured). One row per click. Beside the rows: "200 tokens = 200 passes".
 - **Point:** one pass, one new token. 200 tokens means 200 passes through the whole model. Token 50 needs token 49, so the passes can't run side by side.
 - **Note:** taking the top choice is greedy decoding. Say out loud that sampling instead picks coffee 60% of the time, tea 30% and milk 10%. Also say that real code caches its work for earlier tokens, so each pass only feeds in the new one. That saves math, but every pass still reads all the weights. Don't go further into the cache.
 
@@ -44,7 +44,7 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
   - Each weight does 1 multiply and 1 add per token, then it's done.
   - 8 GB moved for about 8 billion operations.
   - The speed scale from slide 2 in a corner, as a reminder: limit 19, measured 14.2.
-- **Visual:** `[VISUAL: memory-to-chip]` A large block labelled "VRAM: 8 GB of weights", with "unified memory on a Mac" underneath in small muted text. A small block labelled "Compute cores". A narrow link between them. For each token the weights stream through. Compute finishes quickly, then waits (muted) for the next stream. The link is the bottleneck.
+- **Visual:** `[VISUAL: memory-to-chip]` A static diagram, all on screen at once. A large block labelled "VRAM: 8 GB of weights", with "unified memory on a Mac" underneath in small muted text. A small block labelled "Compute cores". A narrow link between them, labelled "8 GB per token at 153 GB/s". Below, one bar for the time of one token: a long part "moving weights" and a thin sliver "math". `[VERIFY]` the M5 GPU's peak bf16 FLOP/s to draw the sliver to scale. Otherwise label the bar "not to scale".
 - **Point:** the math is easy. Moving the weights is the work, and all that moving gives back one token.
 
 ## 10. Checking 8 tokens costs about the same as 1 (5:10–6:00)

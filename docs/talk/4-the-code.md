@@ -160,13 +160,13 @@ story       4    ...       14.5       ...     ...x      ...       ...  True
 
 - **Questions:**
   - Q1: Each pass reads the whole model, so checking k guesses costs about one pass.
-  - Q2, partly: With greedy decoding, yes. The big model decides every token. Seen live: same text.
+  - Q2, partly: In greedy mode, a guess is kept only if it's the big model's top token. Seen live: same text.
   - Q3: open.
 - **So far** (new items last):
   - LLMs write one token per pass, and each pass reads the whole model from memory.
   - Feeding in 8 tokens costs about the same as 1, and gives a prediction at every position.
-  - The small model guesses k tokens. The big model checks them in one pass. Keep the matching ones, plus one token from the big model.
-  - The big model decides every token. The small model only decides the speed.
+  - The small model guesses k tokens. The big model checks them all in one pass.
+  - Keep guesses up to the first rejection, plus one token from the check: 1 to k + 1 tokens per pass.
   - It fits in about 64 lines of Python: `LM` with rewind, the four-step loop, and `verify`.
   - Live: same text, about 2.5× faster.
 - **Transition:** everything so far was greedy, always picking the top token. Chat models don't work that way.

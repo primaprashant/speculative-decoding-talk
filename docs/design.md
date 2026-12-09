@@ -22,7 +22,7 @@ Tokens and probability bars use the same colors on every slide (`src/visuals/par
 | Prompt | `ink-muted` |
 | Small model's guess (unchecked or accepted), small model's `q` | `accent` |
 | Rejected guess | `rule-strong`, struck through, then removed |
-| Big model's own token, big model's `p` | `ink` |
+| Token from the check (new token after a rejection, or extra token), big model's `p` | `ink` |
 
 ## Type
 
@@ -57,4 +57,5 @@ Charter for text, Commit Mono for code, both from anandprashant.com. Sizes are o
 - Charts have a 2px `rule-strong` baseline. Chart legends use a small square swatch, then the meaning in `ink`. Token legends (slides 17, 39) write each label in its own token color instead.
 - Accent appears only inside diagrams.
 - No slide transitions. Step reveals fade over 200 ms.
+- Visuals build up. Each step adds to the screen and nothing earlier disappears, so the last step shows the whole idea at once. Lay sequences out in space, one column per token or one row per pass, not one after another in the same spot. No looping or auto-playing animations. A short stagger inside a step (about 250 ms per item) is fine. The race is the one exception: it replays real timings, then stays on screen.
 - Placeholders for content still to come are plain `ink-muted` text in brackets, like `[photo]`.

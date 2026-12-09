@@ -16,6 +16,7 @@
 | Tokens in "I can't start my day without a cup of" (Qwen3) | 10, ids 40 646 944 1191 847 1899 2041 264 10525 315 | Measured with `mlx_lm` |
 | Qwen3 vocabulary size | 151,936 | Model config, measured logits shape `(1, 10, 151936)` |
 | Next token after that sentence, Qwen3-4B bf16 | coffee 0.858, tea 0.090, milk 0.0001 | Measured with `mlx_lm` |
+| Next greedy tokens after that sentence, Qwen3-4B bf16 (slide 8) | coffee 0.858, "." 0.809, " I" 0.256 | Measured with `mlx_lm` |
 | M5 memory bandwidth | About 153 GB/s | `[VERIFY]` Apple spec |
 | Original papers | Leviathan, Kalman, Matias, arXiv 2211.17192 (Nov 2022, ICML 2023 oral). Chen et al., arXiv 2302.01318 (Feb 2023, DeepMind). | arXiv |
 | Used in Google's AI Overviews | Google Research blog, Dec 2024, "Looking back at speculative decoding" | `[VERIFY]` wording |
@@ -48,4 +49,4 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 | 38 | Token origins for the code and story outputs. Shows "[placeholder data]". | `src/data/token-origin.ts` |
 | 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
 
-Content still to fill in: the photo (6), the coffee shop name and photo (13), the LinkedIn QR code (42).
+Content still to fill in: the photo (6), the coffee shop name and photo (37), the LinkedIn QR code (42).

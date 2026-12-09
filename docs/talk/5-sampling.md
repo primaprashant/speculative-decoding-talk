@@ -85,8 +85,8 @@ All numbers come from the sampling example in [example.md](example.md). In bar c
 - **So far** (new items last):
   - LLMs write one token per pass, and each pass reads the whole model from memory.
   - Feeding in 8 tokens costs about the same as 1, and gives a prediction at every position.
-  - The small model guesses k tokens. The big model checks them in one pass. Keep the matching ones, plus one token from the big model.
-  - The big model decides every token. The small model only decides the speed.
+  - The small model guesses k tokens. The big model checks them all in one pass.
+  - Keep guesses up to the first rejection, plus one token from the check: 1 to k + 1 tokens per pass.
   - It fits in about 64 lines of Python: `LM` with rewind, the four-step loop, and `verify`.
   - Live: same text, about 2.5× faster.
   - With sampling, accept with `min(1, p/q)`. On rejection, sample from `max(p − q, 0)`.
