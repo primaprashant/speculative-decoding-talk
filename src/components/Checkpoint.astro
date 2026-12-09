@@ -1,20 +1,23 @@
 ---
-// Checkpoint slide (12, 20, 28, 36): one column per question. Answered questions show a
-// small picture from the slide that proved it and a short answer. Open questions are muted.
+// Checkpoint slide (12, 20, 28, 36, and 41 with every answer): one column per question. Answered
+// questions show a small picture from the slide that proved it and a short answer. Open questions
+// are muted. With `reveal`, each answer appears on its own click.
 import Slide from './Slide.astro';
 import { questions } from '../data/questions';
+import MiniChain from '../visuals/parts/MiniChain';
 import MiniFlat from '../visuals/parts/MiniFlat';
 import MiniOdds from '../visuals/parts/MiniOdds';
 import MiniRounds from '../visuals/parts/MiniRounds';
 
-const visuals = { flat: MiniFlat, rounds: MiniRounds, odds: MiniOdds };
+const visuals = { flat: MiniFlat, rounds: MiniRounds, odds: MiniOdds, chain: MiniChain };
 
 interface Props {
   /** One per question; null while open. */
   answers: ({ text: string; visual?: keyof typeof visuals } | null)[];
+  reveal?: boolean;
 }
 
-const { answers } = Astro.props;
+const { answers, reveal = false } = Astro.props;
 ---
 
 <Slide layout="statement">
@@ -27,12 +30,14 @@ const { answers } = Astro.props;
           <li class:list={['flex flex-col', !answer && 'text-ink-muted']}>
             <span class="text-small text-ink-muted tabular-nums">{i + 1}</span>
             <p class="mt-2 min-h-[124px] text-body text-balance">{question}</p>
-            {Visual && (
-              <div class="mt-12">
-                <Visual />
-              </div>
-            )}
-            {answer && <p class="mt-10 text-body font-bold text-balance">{answer.text}</p>}
+            <div data-step={reveal ? i + 1 : undefined}>
+              {Visual && (
+                <div class="mt-12">
+                  <Visual />
+                </div>
+              )}
+              {answer && <p class="mt-10 text-body font-bold text-balance">{answer.text}</p>}
+            </div>
           </li>
         );
       })

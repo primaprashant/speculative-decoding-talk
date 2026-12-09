@@ -5,7 +5,7 @@ Goal: the moment people who drifted off come back. Give them three things they c
 ## 41. Three questions, three answers (23:45–24:15)
 
 - **Purpose:** close the loop opened on slide 5. Each answer comes with a small copy of the picture that proved it.
-- **On screen:** three rows. Question on the left, one-line answer in the middle, a thumbnail of its key visual on the right.
+- **On screen:** the checkpoint layout, with all three answered: one column per question, its thumbnail, and a short bold answer ("One pass checks several guesses", "Same odds, not the same text", "Predictable text keeps more guesses"). Say the longer answers below.
 
   | Question | Answer | Thumbnail |
   | --- | --- | --- |
@@ -13,7 +13,7 @@ Goal: the moment people who drifted off come back. Give them three things they c
   | Is the output identical? | Not token for token. Every token comes from exactly the big model's odds. Greedy text is identical. | The bars that add up to `p` (27) |
   | Why is some text faster? | Predictable text has a higher acceptance rate: more guesses kept per pass. | The guess chain (39) |
 
-- **Visual:** `[VISUAL: three-answers]` The three slide 5 questions, in the same place they were on slide 5. Answers and thumbnails appear one row per click, and stay.
+- **Visual:** `[VISUAL: three-answers]` The questions show at once. Answers and thumbnails appear one column per click, and stay.
 - **Note:** say each answer in one breath. The thumbnails do the remembering.
 
 ## 42. Using it tomorrow (24:15–24:45)
@@ -27,20 +27,25 @@ Goal: the moment people who drifted off come back. Give them three things they c
 
   | Tool | Turn it on |
   | --- | --- |
-  | llama.cpp | `-md small.gguf`, k with `--spec-draft-n-max` `[VERIFY]` |
-  | MLX-LM | `--draft-model …`, k with `--num-draft-tokens` |
-  | LM Studio | "Speculative Decoding" in the model settings |
-  | vLLM | `--speculative-config …` |
+  | llama.cpp | `llama-server -m big.gguf -md small.gguf --spec-draft-n-max 4` |
+  | MLX-LM | `mlx_lm.generate --model big --draft-model small --num-draft-tokens 4` |
+  | vLLM | `--speculative-config '{"model": "small", "num_speculative_tokens": 4}'` |
+  | LM Studio | Speculative Decoding, then Draft Model, in the chat sidebar |
 
-- **Visual:** the three blocks as columns, no boxes. The tool lines in `text-code-small`, muted.
+  Checked against each tool's docs in December 2026: llama.cpp server README, mlx-lm `generate.py`, vLLM draft-model docs, LM Studio speculative decoding docs.
+
+- **Visual:** the three blocks as columns, no boxes. The tool lines in mono, muted, at the bottom. Heading: "Use it for one user and predictable text".
 - **Point:** each block maps to a part of the talk: worth it when compute is idle (part 2), set up so the small model guesses like the big one (parts 3 and 4), tune k by the acceptance rate (part 6).
 
-## 43. Guess with a small model. Check with the big one. (24:45–25:00, up during Q&A)
+## 43. Three things to remember (24:45–25:00, up during Q&A)
 
-- **Purpose:** the line to remember, and where to go next. It stays up for all of Q&A, so it carries no detail that needs explaining.
+- **Purpose:** what to remember about speculative decoding long after the talk, and where to go next. It stays up for all of Q&A, so it carries no detail that needs explaining.
 - **On screen:**
-  - Large, as the heading: "Guess with a small model. Check with the big one."
-  - Under it: "Same odds. Fewer trips through memory."
-  - QR code to the slides and code `[placeholder: URL]`, large enough to scan from the back of the room, with anandprashant.com/talks under it.
-  - Prashant Anand, Orthonormal Labs, Agentic Coding Weekly, on separate lines, with the LinkedIn handle `[placeholder]`.
+  - Heading: "Three things to remember".
+  - Three numbered points, a bold line and a plain line each:
+    1. One token at a time, the chip mostly waits on memory. So checking several guesses costs about the same as one.
+    2. The small model guesses. The big model decides. So the text still follows the big model's odds, just faster.
+    3. Predictable text gets the biggest speed-up. Check the acceptance rate on your own text, then tune k.
+  - A QR code to LinkedIn (`public/images/qr-linkedin.png`) on the right.
+  - Along the bottom: Prashant Anand with Orthonormal Labs and Agentic Coding Weekly, and "Slides and code: anandprashant.com/talks".
 - **Spoken close, about 10 seconds:** "At the start I said this laptop can't run this model faster than 19 tokens a second. That's still true for one token at a time. Speculative decoding stops going one token at a time. Thank you."

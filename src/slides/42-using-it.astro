@@ -1,0 +1,41 @@
+---
+import Slide from '../components/Slide.astro';
+
+// Slide 42: when speculative decoding is worth it, and how to turn it on. Flags checked against each
+// tool's docs (docs/talk/numbers.md).
+const blocks = [
+  { title: 'Worth it when', lines: ['You serve one user at a time, on a laptop or a small server.', 'The text is predictable: code, edits, structured output.'] },
+  { title: 'Not worth it when', lines: ['You already run big batches.', 'The text is open-ended, so most guesses get thrown away.'] },
+  { title: 'How to set it up', lines: ['A small model from the same family, 5 to 10 times smaller.', 'Start at k = 3 or 4. Check the acceptance rate, then adjust.'] },
+];
+
+const tools = [
+  { name: 'llama.cpp', how: 'llama-server -m big.gguf -md small.gguf --spec-draft-n-max 4' },
+  { name: 'MLX-LM', how: 'mlx_lm.generate --model big --draft-model small --num-draft-tokens 4' },
+  { name: 'vLLM', how: `--speculative-config '{"model": "small", "num_speculative_tokens": 4}'` },
+  { name: 'LM Studio', how: 'Speculative Decoding, then Draft Model, in the chat sidebar' },
+];
+---
+
+<Slide title="Use it for one user and predictable text">
+  <div class="grid grid-cols-3 gap-x-20">
+    {
+      blocks.map((block) => (
+        <div class="flex flex-col gap-4">
+          <p class="text-body font-bold">{block.title}</p>
+          {block.lines.map((line) => <p class="text-small text-pretty">{line}</p>)}
+        </div>
+      ))
+    }
+  </div>
+  <dl class="mt-auto grid grid-cols-[220px_1fr] items-baseline gap-y-4 text-ink-muted">
+    {
+      tools.map((tool) => (
+        <>
+          <dt class="text-small">{tool.name}</dt>
+          <dd class:list={[tool.name === 'LM Studio' ? 'text-small' : 'font-mono text-code']}>{tool.how}</dd>
+        </>
+      ))
+    }
+  </dl>
+</Slide>

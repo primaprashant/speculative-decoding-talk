@@ -46,7 +46,7 @@ Step 0 is the slide as it first appears. Each forward key press shows the next s
 
 ## Checkpoints
 
-`src/components/Checkpoint.astro` lays out slides 12, 20, 28, 36: one answer per question (`null` while open), each a short text and an optional thumbnail (`visual`, e.g. `'flat'` for `src/visuals/parts/MiniFlat.tsx`). Add new thumbnails to its `visuals` map.
+`src/components/Checkpoint.astro` lays out slides 12, 20, 28, 36 and 41: one answer per question (`null` while open), each a short text and an optional thumbnail (`visual`, e.g. `'flat'` for `src/visuals/parts/MiniFlat.tsx`). Add new thumbnails to its `visuals` map. `reveal` shows each answer on its own click (slide 41).
 
 ## Section slides
 

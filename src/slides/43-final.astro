@@ -1,0 +1,42 @@
+---
+import Slide from '../components/Slide.astro';
+
+// Slide 43: three things to remember, one per idea of the talk. Stays up during Q&A.
+const points = [
+  { main: 'One token at a time, the chip mostly waits on memory.', more: 'So checking several guesses costs about the same as one.' },
+  { main: 'The small model guesses. The big model decides.', more: 'So the text still follows the big model’s odds, just faster.' },
+  { main: 'Predictable text gets the biggest speed-up.', more: 'Check the acceptance rate on your own text, then tune k.' },
+];
+---
+
+<Slide title="Three things to remember">
+  <div class="grid grid-cols-[1fr_300px] gap-x-20">
+    <ol class="flex flex-col gap-10">
+      {
+        points.map((point, i) => (
+          <li class="grid grid-cols-[56px_1fr] items-baseline">
+            <span class="text-body text-ink-muted tabular-nums">{i + 1}</span>
+            <div>
+              <p class="text-body font-bold">{point.main}</p>
+              <p class="text-body">{point.more}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div>
+      <img src="/images/qr-linkedin.png" alt="QR code to Prashant Anand on LinkedIn" width="300" height="300" class="mix-blend-multiply" />
+      <p class="text-center text-small text-ink-muted">LinkedIn</p>
+    </div>
+  </div>
+  <div class="mt-auto grid grid-cols-2 items-end gap-x-20 text-body">
+    <div>
+      <p class="font-bold">Prashant Anand</p>
+      <p class="text-small">Orthonormal Labs, Agentic Coding Weekly</p>
+    </div>
+    <div>
+      <p class="text-small text-ink-muted">Slides and code</p>
+      <p class="font-bold">anandprashant.com/talks</p>
+    </div>
+  </div>
+</Slide>

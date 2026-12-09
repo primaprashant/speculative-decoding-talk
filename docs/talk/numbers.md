@@ -22,11 +22,11 @@
 | Acceptance rate, measured | Guesses kept = (tokens per pass − 1) / k. Code at k = 4: (3.12 − 1) / 4 = 53% | Derived from the talk repo `README.md` table |
 | Guess chain on slide 39 | 0.9 per guess: 5.2 tokens per pass at k = 6. 0.5 per guess: 2.0 | Computed, illustrative per-guess chances |
 | Original papers | Leviathan, Kalman, Matias, arXiv 2211.17192 (Nov 2022, ICML 2023 oral). Chen et al., arXiv 2302.01318 (Feb 2023, DeepMind). | arXiv |
-| llama.cpp flags | `-md` / `--spec-draft-model`, `--spec-draft-n-max` | `[VERIFY]` llama.cpp `docs/speculative.md` |
+| Tool flags (slide 42) | llama.cpp `-md`, `--spec-draft-n-max`. MLX-LM `--draft-model`, `--num-draft-tokens`. vLLM `--speculative-config` with `model` and `num_speculative_tokens`. LM Studio: Speculative Decoding, Draft Model | Checked December 2026: llama.cpp `tools/server/README.md`, mlx-lm `generate.py`, vLLM draft-model docs, LM Studio docs |
 | MLX-LM flags | `--draft-model`, `--num-draft-tokens` | `[VERIFY]` `mlx_lm/generate.py` |
 | LM Studio setting name | "Speculative Decoding" in the model settings | `[VERIFY]` LM Studio docs |
 | vLLM flag | `--speculative-config` | `[VERIFY]` vLLM docs |
-| Tools that report the acceptance rate (slide 38) | llama.cpp, vLLM | `[VERIFY]` the exact names they print |
+| Tools that report the acceptance rate (slide 38) | llama.cpp logs `draft acceptance rate`. vLLM exposes `spec_decode` metrics (names in flux in V1) | llama.cpp `docs/speculative.md`, vLLM metrics design doc |
 
 ## Data still to collect
 
