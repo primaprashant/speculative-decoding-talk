@@ -1,49 +1,61 @@
 # Part 6: Which text is easy to guess (21:00–23:45)
 
-Goal: answer Q3. How many guesses get accepted depends on how predictable the text is. That explains the race, and shows that more guesses isn't always better.
+Goal: answer Q3. The speed-up depends on one number, the acceptance rate: the share of guesses the check keeps. That depends on how predictable the text is, not on the models. It also decides how many guesses per round are worth making.
 
-## 37. Predictable text gets more guesses accepted (21:00–21:50)
+The story of the part, one slide each:
 
-- **On screen:** measured results. Qwen3-4B-bf16 big model, Qwen3-0.6B-4bit small model, greedy, 200 tokens, best k per prompt.
+1. Same models, different text, very different speed-ups (37).
+2. The number behind it is the acceptance rate, seen in the race (38).
+3. A guess only counts if every guess before it was kept, so low acceptance wastes long guesses (39).
+4. So the best k depends on the text. Measure your own acceptance rate (40).
 
-  | Text | Prompt | Guesses accepted | Tokens per big pass | Speed-up |
-  | --- | --- | --- | --- | --- |
-  | Counting | "Count from 1 to 60" | 97% | 6.84 | 4.18× |
-  | Python code | `is_palindrome` with doctests | 53% | 3.12 | 2.53× |
-  | Explanation | "Explain a hash table" | 43% | 2.74 | 2.02× |
-  | Surreal story | "A lighthouse keeper who collects sounds" | 41% | 1.80 | 1.57× |
+Break-even math stays in backup (B1, B2).
 
-  With sampling at temperature 0.7 and k=4: 3.12×, 1.97×, 1.66× and 1.29×, in the same order.
-- **Visual:** `[VISUAL: text-type-bars]` Four horizontal bars, sorted easy to hard. Length is the speed-up, with the acceptance rate as a label.
-- **Also on screen,** beside the bars, in two steps:
+## 37. Predictable text goes faster (21:00–21:45)
+
+- **On screen,** in three steps:
   1. "I can't start my day without a cup of ___", from slide 7. Everyone knows it.
   2. "My favorite specialty coffee shop in Tokyo is ___". Silence, then the real name with a photo `[placeholder: Prashant's favorite shop]`.
-- **Point:** the first blank is like counting and code: anyone can guess it, including a small model. The second is like the story: nobody can, so the guesses keep getting rejected.
+  3. Measured speed-ups by text type. Qwen3-4B bf16 big model, Qwen3-0.6B 4-bit small model, greedy, 200 tokens, best k for each.
 
-## 38. Code is mostly guessed, stories mostly aren't (21:50–22:30)
+  | Text | Speed-up | Guesses kept |
+  | --- | --- | --- |
+  | Counting from 1 to 60 | 4.18× | 97% |
+  | Python code | 2.53× | 53% |
+  | Explaining a hash table | 2.02× | 43% |
+  | A surreal story | 1.57× | 41% |
 
-- **On screen:** two generated outputs, each token in the token colors: `accent` for an accepted guess, `ink` for a token from the check.
-  - Left, the code output: mostly `accent`. The signature, docstring quotes, `return` and `>>>` were all guessed. Tokens from the check sit at the decisions, like variable names and test strings.
-  - Right, the story output: mostly `ink`. Guesses land only on small words like "the", "of", "and" and commas.
-- **Visual:** `[VISUAL: token-origin-text]` Real generated text with token boundaries visible but quiet. Optional second step: zoom in on one line of each.
-  - `[MEASURE]` Log each token's origin from a real run (see [numbers.md](numbers.md)).
+- **Visual:** `[VISUAL: text-type-bars]` The two blanks on the left, kept on screen. On the right, four horizontal bars, sorted easy to hard. Length is the speed-up, with the share of guesses kept as a label. All four bars appear together.
+- **Point:** same models, same laptop. Only the text changed. Counting and code are like the first blank: a small model guesses them. The story is like the second: nobody can.
+- **Note:** with sampling at temperature 0.7 and k = 4 the order holds: 3.12×, 1.97×, 1.66×, 1.29×. Say it if someone asks about chat settings.
 
-## 39. The opening race, explained (22:30–23:05)
+## 38. The race, explained (21:45–22:25)
 
-- **Purpose:** the race from slide 3 again, and now every part of it can be read. Never cut this slide.
-- **On screen:** the race replays at 2× speed with a legend, each label written in its own color: "accepted guess", "rejected guess", "token from the check". Counters: big model passes, 64 vs 200, and tokens per pass, 3.1 `[MEASURE]`.
-- **Visual:** `[VISUAL: opening-race]` The same component as slide 3, with labels on: each burst on the right is marked "1 pass", and the left column is marked "1 token per pass".
-- **Point:** the three answers in one picture. Speed comes from bursts. The output is identical because the big model approves every token. Code is fast because most of it is easy to guess.
+- **Purpose:** pay off the opening, and name the number behind it. Never cut this slide.
+- **On screen:** the race from slide 3, finished, with every token in the token colors and a legend: "accepted guess", "rejected guess", "token from the check". Under the right column:
+  - 200 tokens in 64 big passes, about 3.1 tokens per pass `[MEASURE]`
+  - Acceptance rate: 53% of guesses kept
+- **Visual:** `[VISUAL: opening-race]` The same component as slide 3, already finished, so everything is visible at once. Each burst on the right is marked "1 pass", and the left column "1 token per pass". In the code, the accent runs cover the boilerplate: the signature, docstring quotes, `return`, `>>>`. Tokens from the check sit at the decisions, like variable names and test strings.
+- **Point:** the acceptance rate is the share of guesses the check keeps. It's the number to watch. llama.cpp and vLLM report it `[VERIFY]`. All three questions in one picture: the speed comes from the bursts, the text is identical because this run is greedy, and code is fast because most of it is easy to guess.
 
-## 40. More guesses can make it slower (23:05–23:45)
+## 39. A guess only counts if every guess before it was kept (22:25–23:05)
 
-- **Purpose:** guessing isn't free, so k needs tuning.
-- **On screen:** measured with Qwen3-8B-4bit as the big model (greedy, from the README):
-  - Story, k = 2: 1.34× faster
-  - Story, k = 6: 0.53×, slower than not using it at all
-  - "On hard text most long guesses get thrown away, and you still pay for the small model and the bigger check."
-  - Takeaway: small k (2–4) for hard text, larger k (4–8) for predictable text. Tools default to around 3–4.
-- **Visual:** `[VISUAL: speedup-vs-k]` Speed-up against k, one line per text type. Easy text rises and levels off. Hard text peaks early, then drops below 1.0×. Mark the 1.0× line and label the area below it "slower". Label each line's best k.
-  - `[MEASURE]` Run `bench.py --k 1 2 3 4 6 8` on the bf16 big model for all four prompts to get one consistent set of lines. The README only has best k for bf16 and a partial table for 8B-4bit.
-- **Optional line:** each extra guess only pays off if every guess before it was accepted.
-- **Note:** the 0.53× comes from the 4-bit big model, where the check pass isn't flat (backup B5). Say "with this setup", and don't generalize.
+- **Purpose:** why low acceptance makes long guesses a waste.
+- **On screen:** two rows of 6 bars, one bar per guess position: the chance that guess is kept.
+  - Easy text, each guess right 9 times in 10: 0.90, 0.81, 0.73, 0.66, 0.59, 0.53. About 5.2 tokens per big pass.
+  - Hard text, each guess right half the time: 0.50, 0.25, 0.13, 0.06, 0.03, 0.02. About 2.0 tokens per big pass.
+  - Line at the bottom: "Every guess costs a small-model pass, whether it's kept or not."
+- **Visual:** `[VISUAL: guess-chain]` Both rows at once, the same scale. On the hard row, guesses 4 to 6 are nearly empty bars, labelled "paid for, almost never used".
+- **Point:** the first rejection ends the round, so guess 4 only counts if guesses 1 to 3 were all kept. On easy text, guessing far ahead pays. On hard text, the later guesses almost never count, but each still costs a small-model pass and a slightly bigger check.
+- **Note:** the per-guess chances are illustrative, chosen to match the measured range. Tokens per pass is 1 plus the sum of the bars. The formula is in backup B1.
+
+## 40. The best k depends on the text (23:05–23:45)
+
+- **Purpose:** the practical takeaway.
+- **On screen:** measured speed-up against k, one line per text type, with each line's best k labelled. Then the takeaway:
+  - Predictable text, like code edits, transcript clean-up or structured output: guess further ahead, k around 4 to 8.
+  - Open-ended text, like stories or brainstorming: guess less, k around 2.
+  - Tools default to around 3 or 4. Check the acceptance rate on your own text, then adjust.
+- **Visual:** `[VISUAL: speedup-vs-k]` Speed-up against k for all four text types, all lines at once. Easy text rises and levels off. Hard text peaks early, then falls. A 1.0× line labelled "slower below this line".
+  - `[MEASURE]` Run `bench.py --k 1 2 3 4 6 8` on the bf16 big model for all four prompts to get one consistent set of lines. The README only has best k for bf16 and a partial table for the 8B 4-bit big model.
+- **Note:** with the Qwen3-8B 4-bit big model, the story at k = 6 runs at 0.53×, slower than not using it, with only 15% of guesses kept. That setup's check pass isn't flat (backup B5), so say "with this setup" and don't generalize.

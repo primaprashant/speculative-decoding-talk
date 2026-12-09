@@ -29,7 +29,7 @@
 
 Build these in the talk repo. Leave `speculative.py` unchanged so the slides stay true.
 
-1. **Trace logger** (`trace.py`, not shown in the talk). Runs plain and speculative generation on one prompt and writes JSON with each token's timestamp, text and origin: accepted, rejected (with the rejected text) or big model (fix or extra token). Feeds slides 3, 4, 38 and 39. The simplest approach wraps `verify` and timestamps each round. Tokens in a round share one timestamp, which gives the bursts.
+1. **Trace logger** (`trace.py`, not shown in the talk). Runs plain and speculative generation on one prompt and writes JSON with each token's timestamp, text and origin: accepted, rejected (with the rejected text) or big model (fix or extra token). Feeds slides 3, 4 and 38, including the acceptance rate and tokens per pass on 38. The simplest approach wraps `verify` and timestamps each round. Tokens in a round share one timestamp, which gives the bursts.
 2. **k sweep** for slide 40: `bench.py --target mlx-community/Qwen3-4B-bf16 --k 1 2 3 4 6 8`, all four prompts, greedy.
 3. **Checks before the talk** `[MEASURE]`:
    - The opening prompt prints `same? True`.
@@ -41,10 +41,9 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 
 | Slide | Needs | File |
 | --- | --- | --- |
-| 3, 4, 17, 39 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
+| 3, 4, 17, 38 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
 | 7, 8 | Measured, see the table above. `src/data/next-token.ts` still holds the old sentence and needs the new one, its ids and the toy coffee, tea, milk bars. | `src/data/next-token.ts` |
 | 16 | The big model's prediction after the last guess ("in") in round 1. Shows "…". | `src/data/example.ts` |
-| 38 | Token origins for the code and story outputs. Shows "[placeholder data]". | `src/data/token-origin.ts` |
 | 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
 
 Content still to fill in: the photo (6), the coffee shop name and photo (37), the LinkedIn QR code (42).

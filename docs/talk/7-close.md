@@ -22,8 +22,8 @@
   - The three questions with their answers:
     1. Where does the speed come from? LLMs are limited by memory reads, so checking k guesses costs about one pass.
     2. Is the output identical? With greedy decoding, yes. With sampling, it comes from the identical distribution: accept with `min(1, p/q)` and fill rejections from the leftover.
-    3. Why is some text faster? Predictable text, like code and lists, gets more guesses accepted.
-  - Try it: a small model from the same family, k around 3–4, measured on your own text.
+    3. Why is some text faster? Predictable text, like code and lists, has a higher acceptance rate: more guesses kept per pass.
+  - Try it: a small model from the same family, k around 3–4. Check the acceptance rate on your own text, then adjust k.
   - Slides and code: anandprashant.com/talks
   - QR code to LinkedIn `[placeholder: URL]`, large enough to scan from the back of the room.
   - Prashant Anand, Orthonormal Labs, Agentic Coding Weekly, on separate lines.

@@ -40,7 +40,7 @@ The talk opens with a hard limit: this model can't run faster than 19 tokens/s o
 | Q2 | Is the output identical? | Part 3 (greedy), part 4 (sampling) |
 | Q3 | Why is some text faster? | Part 6 |
 
-At the end the race replays, and every part of it can now be explained.
+Near the end the race comes back, and every part of it can now be explained.
 
 ## Demo setup
 
@@ -68,6 +68,7 @@ At the end the race replays, and every part of it can now be explained.
 | guess | A token the small model proposes | |
 | pass | One run of a model over its input | forward pass |
 | k | Number of guesses per round | |
+| acceptance rate | The share of guesses the check keeps (part 6) | |
 | token from the check | The new token after a rejection, or the extra token when every guess is accepted. Never call it the big model's own pick. | |
 | check | The big model scoring all guesses in one pass | verify |
 | accepted, rejected | A guess kept or thrown away | |
@@ -114,7 +115,7 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | 3. The loop | 7:30–12:30 | 14–20 | 1 to k + 1 tokens per big pass |
 | 4. Accept and reject | 12:30–17:00 | 21–28 | Same odds, not the same text |
 | 5. The code | 17:00–21:00 | 29–36 | A 15-line loop and a 10-line `verify` |
-| 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The race replay |
+| 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The best k depends on the text |
 | 7. Close | 23:45–25:00 | 41–42 | Final slide stays up during Q&A |
 
 The title slide is up before the talk starts. That leaves 41 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short animation steps. Code and demo slides take longer.
@@ -126,7 +127,7 @@ Every setup should pay off later.
 | Setup | Payoff |
 | --- | --- |
 | The 19 tokens/s limit (2) | Why every token reads all the weights (9), the limit is per pass, not per token (10) |
-| Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), race replay (39) |
+| Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), the race explained (38) |
 | Race: the outputs are identical (4) | Greedy check (21), same odds, not the same text (27) |
 | The loop flowchart with math (27b) | The loop code mapped onto it (29) |
 | Greedy check (21) | Greedy is the same code with one-hot odds (34) |
@@ -134,7 +135,7 @@ Every setup should pay off later.
 | 10 tokens in, 10 predictions out (7) | The check reads k + 1 rows from one pass (16), `[-(k + 1):]` in the code (31) |
 | The loop flowchart, math left out (19) | The same flowchart with `min(1, p/q)` and `max(p − q, 0)` filled in (27b) |
 | Plain loop `generate()` (8) | Same shape as the speculative loop (35) |
-| Compute waits on memory (9) | Guessing isn't free either (40) |
+| Compute waits on memory (9) | Every guess costs a small-model pass, kept or not (39) |
 | Batching helps servers, not one user (11) | Gains shrink at large batch sizes (B6) |
 | "A cup of ___" (7), most next tokens are obvious (14) | "A cup of ___" vs a favorite coffee shop, counting and code are easy, stories are hard (37) |
 | "Identical" (4) | Same odds, not the same text (27), floating point in backup B9 |
