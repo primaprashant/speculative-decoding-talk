@@ -37,6 +37,13 @@ Goal: the moment people who drifted off come back. Give them three things they c
 - **Visual:** the three blocks as columns, no boxes. The tool lines in mono, muted, at the bottom. Heading: "Use it for one user and predictable text".
 - **Point:** each block maps to a part of the talk: worth it when compute is idle (part 2), set up so the small model guesses like the big one (parts 3 and 4), tune k by the acceptance rate (part 6).
 
+## 42b. In practice
+
+- **Purpose:** the whole loop on one long sentence, so everyone sees what generation looks like before the final slide. Nothing new to learn: every part is something they've seen.
+- **On screen:** heading "Guess 4, keep some, add 1, repeat". One row per big pass: the 4 guesses (kept in accent, the rest struck out), the token from the check, and the tokens it gave (+1 to +5). On the right, running totals: tokens per big pass (3.7, instead of 1), big passes, tokens, guesses, kept, thrown away, acceptance rate (67%). Below, the text so far in token colors.
+- **Visual:** `[VISUAL: in-practice]` The slide opens on the empty table: column labels, the totals' names and the prompt, so people can find their way around while you explain it. Each click plays one round (about 2 s): guesses, check, token from the check. 6 rounds cover every case: some kept, all kept plus the extra token, none kept. Rounds are illustrative, in `src/data/in-practice.ts`; rounds 1 and 2 are the running example.
+- **Point:** every pass gives 1 to k + 1 tokens; together they make a sentence several times faster.
+
 ## 43. Three things to remember (24:45–25:00, up during Q&A)
 
 - **Purpose:** what to remember about speculative decoding long after the talk, and where to go next. It stays up for all of Q&A, so it carries no detail that needs explaining.

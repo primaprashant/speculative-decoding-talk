@@ -1,0 +1,10 @@
+---
+import Slide from '../components/Slide.astro';
+import InPractice from '../visuals/InPractice';
+
+// Slide 42b: the whole loop on one long sentence, just before the final slide. One round per click.
+---
+
+<Slide title="Guess 4, keep some, add 1, repeat" steps={6}>
+  <InPractice client:load />
+</Slide>

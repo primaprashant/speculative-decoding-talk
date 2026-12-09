@@ -2,7 +2,7 @@
 
 The numbers are illustrative, not measured. Two examples:
 
-- The rounds below ("Every morning I brew a cup of coffee"): slides 15–18, 30, 31 and 33.
+- The rounds below ("Every morning I brew a cup of coffee"): slides 15–18, 30, 31 and 33. Slide 42b continues them into a 6-round sentence (`src/data/in-practice.ts`).
 - The coffee, tea and milk example at the end: slides 7, 21–27, 32 and 34. Slides 14 and 37 use its sentence too: "I can't start my day without a cup of", with a toy vocabulary of coffee, tea and milk.
 
 ## Rounds (k = 4)

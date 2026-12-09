@@ -22,7 +22,7 @@ Markers used in these files:
 | [4-sampling.md](4-sampling.md) | 21–28 and 27b: how the check accepts and rejects |
 | [5-the-code.md](5-the-code.md) | 29–36: the code, step by step |
 | [6-easy-text.md](6-easy-text.md) | 37–40: which text is easy to guess |
-| [7-close.md](7-close.md) | 41–43: the three answers, using it, final slide |
+| [7-close.md](7-close.md) | 41–43 and 42b: the three answers, using it, in practice, final slide |
 | [backup.md](backup.md) | Speaker notes for Q&A (B1–B10). There are no backup slides |
 | [numbers.md](numbers.md) | Measured numbers, sources, data still to collect |
 | [example.md](example.md) | The illustrative examples: the coffee rounds (parts 3 and 5) and coffee, tea and milk (parts 2, 4 and 5) |
@@ -113,9 +113,9 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | 4. Accept and reject | 12:30–17:00 | 21–28 | Same odds, not the same text |
 | 5. The code | 17:00–21:00 | 29–36 | A 15-line loop and a 10-line `verify` |
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The best k depends on the text |
-| 7. Close | 23:45–25:00 | 41–43 | Final slide stays up during Q&A |
+| 7. Close | 23:45–25:00 | 41–43, 42b | Final slide stays up during Q&A |
 
-The title slide is up before the talk starts. That leaves 42 slides in 25 minutes, about 37 seconds each. There is no slide 13, and 27b sits between 27 and 28. Many are short build-up steps. Code slides take longer.
+The title slide is up before the talk starts. That leaves 42 slides in 25 minutes, about 37 seconds each. There is no slide 13, 27b sits between 27 and 28, and 42b between 42 and 43. Many are short build-up steps. Code slides take longer.
 
 ## Setups and payoffs
 
