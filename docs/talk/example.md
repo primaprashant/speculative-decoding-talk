@@ -24,6 +24,10 @@ Top 3 tokens for each column. The guessed token comes first. The extra column ha
 | in | in 0.50, with 0.30, and 0.20 | with 0.60, and 0.30, in 0.10 | rejected, then "with" |
 | extra | none | the 0.40, a 0.30, my 0.30 | not used |
 
+### Worst case (slide 18)
+
+Context "Every morning I brew a". The small model guesses "pot of hot tea". "pot" is rejected, the check gives "cup", and the other 3 guesses are dropped. 1 token from 1 pass.
+
 ### Round 2 extra column (slide 18)
 
 After "Every morning I brew a cup of coffee with a V60 and a", all 4 guesses are accepted, so the extra column is used. Big model `p`: paper 0.55, filter 0.25, scale 0.20. The extra token is "paper".

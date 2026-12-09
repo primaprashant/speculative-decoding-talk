@@ -37,7 +37,7 @@ The talk opens with a hard limit: this model can't run faster than 19 tokens/s o
 | | Question | Answered in |
 | --- | --- | --- |
 | Q1 | Where does the speed come from? | Parts 2 and 3 |
-| Q2 | Is the output identical? | Part 3 (greedy), part 4 (sampling) |
+| Q2 | Is the output identical? | Part 4 (greedy, then sampling) |
 | Q3 | Why is some text faster? | Part 6 |
 
 Near the end the race comes back (38), and every part of it can now be explained. Slide 41 answers the three questions.

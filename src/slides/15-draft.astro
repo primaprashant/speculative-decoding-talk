@@ -1,9 +1,8 @@
 ---
 import Slide from '../components/Slide.astro';
-import DraftStep from '../visuals/DraftStep';
+import RoundGrid from '../visuals/RoundGrid';
 ---
 
-<Slide title="Step 1: the small model guesses k tokens" steps={1}>
-  <DraftStep client:load />
-  <p data-step="2" class="mt-16 text-body">Like autocomplete in your editor: nothing is committed yet.</p>
+<Slide title="Step 1: the small model guesses k tokens">
+  <RoundGrid client:load rows={1} stagger />
 </Slide>

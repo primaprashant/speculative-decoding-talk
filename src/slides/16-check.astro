@@ -1,8 +1,9 @@
 ---
 import Slide from '../components/Slide.astro';
-import Round from '../visuals/Round';
+import RoundGrid from '../visuals/RoundGrid';
 ---
 
-<Slide title="Step 2: the big model checks every guess in one pass" steps={1}>
-  <Round client:load round={0} mode="check" />
+<Slide title="Step 2: one big pass checks every guess">
+  <RoundGrid rows={2} />
+  <p class="mt-auto text-body">The prediction after “a” sits under “cup”, the guess it checks.</p>
 </Slide>

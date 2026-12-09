@@ -75,7 +75,6 @@ Use them with `client:load`, and set `steps` on the slide:
 Shared pieces live in `src/visuals/parts/`:
 
 - `tokens.ts`: token colors (`tokenClass.guess` and so on)
-- `Legend.tsx`: what the token colors mean
 - `Bars.tsx`: simple probability bars
 - `OddsBars.tsx`, `OddsLegend.tsx`: the part 5 charts of `p` and `q`, built from segments that move between steps
 - `ModelBox.tsx`: the big and small model, to scale
@@ -83,7 +82,7 @@ Shared pieces live in `src/visuals/parts/`:
 - `HBars.tsx`: horizontal probability bars (slides 7 and 8)
 - `WeightsTrip.tsx`: memory, link, compute and the tokens one trip produces (slides 9 and 11)
 
-`Round.tsx` draws one round of the running example (slides 16 to 18), and `Race.tsx` the race (slides 3 and 38).
+`RoundGrid.tsx` draws round 1 as columns that gain rows over slides 15 to 17, `RoundCases.tsx` the worst and best round (18), `LoopFlow.tsx` the loop flowchart (19), and `Race.tsx` the race (slides 3 and 38).
 
 The dev server sometimes misses Tailwind classes used for the first time in a new file. Restart it if a new class has no effect.
 

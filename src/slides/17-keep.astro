@@ -1,17 +1,20 @@
 ---
 import Slide from '../components/Slide.astro';
-import Round from '../visuals/Round';
-import Legend from '../visuals/parts/Legend';
-import RaceStill from '../visuals/RaceStill';
+import RoundGrid from '../visuals/RoundGrid';
+import { ROUND_COLUMNS, ROUND_CONTEXT } from '../data/example';
+import { tokenClass } from '../visuals/parts/tokens';
+
+const kept = ROUND_COLUMNS.filter((c) => c.result === 'accepted').map((c) => c.guess);
+const fix = ROUND_COLUMNS.find((c) => c.result === 'rejected')?.fix;
 ---
 
-<Slide title="Step 3: keep guesses up to the first mismatch" steps={2}>
-  <Round client:load round={0} mode="judge" />
-  <div data-step="2" class="mt-14 grid grid-cols-[1fr_1040px] gap-x-20">
-    <Legend />
-    <div>
-      <p class="mb-4 text-small text-ink-muted">From the opening race</p>
-      <RaceStill lines={3} />
-    </div>
+<Slide title="Step 3: keep guesses up to the first rejection">
+  <RoundGrid rows={3} />
+  <div class="mt-auto flex items-baseline justify-between">
+    <p class="text-body">
+      <span class={tokenClass.prompt}>{ROUND_CONTEXT} </span><span class={tokenClass.guess}>{kept.join(' ')} </span><span
+        class={tokenClass.big}>{fix}</span>
+    </p>
+    <p class="text-body font-bold">1 big pass → 4 tokens</p>
   </div>
 </Slide>

@@ -85,9 +85,8 @@ Each bar chart shows the top 3 tokens with the guessed token's bar marked. The n
 ## 20. Checkpoint 2 (12:10–12:30)
 
 - **Questions:**
-  - Q1: Each pass reads the whole model, so checking k guesses costs about one pass.
-  - Q2, partly: In greedy mode, like the race, a guess is kept only if it's the big model's top token, so the text is identical. With sampling: part 4.
-  - Q3: open.
+  - Q1: 1 to k + 1 tokens per big pass, shown with the worst and best round from slide 18.
+  - Q2 and Q3: open. Part 3 never says how the check decides, so Q2 waits for part 4.
 - **So far** (new items last):
   - LLMs write one token per pass, and each pass reads the whole model from memory.
   - Feeding in 8 tokens costs about the same as 1, and gives a prediction at every position.
