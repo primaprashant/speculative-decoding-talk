@@ -58,7 +58,7 @@ All numbers come from the sampling example in [example.md](example.md). In bar c
   - The leftover pieces (`ink`) stack on top. They add up to 0.30, how often it's rejected.
   - Each stack lands exactly on the `p` outline.
   - Optional second step: a histogram of 1,000,000 speculative samples over `p`, matching. Beside it, the wrong version (on rejection, sample from `p` again) visibly drifts, because it double-counts the overlap. Measured total variation distance: 0.0011 for the correct rule (noise level), 0.124 for the wrong one. Source: `code/01_exactness_single_step.py` in the talk repo.
-- **Point:** this isn't an approximation. Any small model gives exactly the big model's odds. A bad guesser only costs speed.
+- **Point:** this isn't an approximation. Any small model gives exactly the big model's odds. A bad guesser only costs speed. With sampling the tokens still differ from run to run, as they do without the small model. What matches is the distribution they come from.
 
 ## 34. verify already does all of this (20:20–20:40)
 
@@ -80,7 +80,7 @@ All numbers come from the sampling example in [example.md](example.md). In bar c
 
 - **Questions:**
   - Q1: Each pass reads the whole model, so checking k guesses costs about one pass.
-  - Q2: Accept with `min(1, p/q)`, fill rejections from the leftover. The result has exactly the big model's odds.
+  - Q2: Not with sampling. The tokens change from run to run, but each one comes from exactly the big model's odds: accept with `min(1, p/q)`, fill rejections from the leftover.
   - Q3: open.
 - **So far** (new items last):
   - LLMs write one token per pass, and each pass reads the whole model from memory.

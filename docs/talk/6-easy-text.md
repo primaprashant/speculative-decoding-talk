@@ -27,9 +27,9 @@ Goal: answer Q3. How many guesses get accepted depends on how predictable the te
 
 ## 39. The opening race, explained (22:30–23:05)
 
-- **Purpose:** the race from slide 2 again, and now every part of it can be read. Never cut this slide.
+- **Purpose:** the race from slide 3 again, and now every part of it can be read. Never cut this slide.
 - **On screen:** the race replays at 2× speed with a legend, each label written in its own color: "accepted guess", "rejected guess", "big model's own token". Counters: big model passes, 64 vs 200, and tokens per pass, 3.1 `[MEASURE]`.
-- **Visual:** `[VISUAL: opening-race]` The same component as slide 2, with labels on: each burst on the right is marked "1 pass", and the left column is marked "1 token per pass".
+- **Visual:** `[VISUAL: opening-race]` The same component as slide 3, with labels on: each burst on the right is marked "1 pass", and the left column is marked "1 token per pass".
 - **Point:** the three answers in one picture. Speed comes from bursts. The output is identical because the big model approves every token. Code is fast because most of it is easy to guess.
 
 ## 40. More guesses can make it slower (23:05–23:45)

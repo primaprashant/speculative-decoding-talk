@@ -16,7 +16,7 @@ Markers used in these files:
 
 | File | Slides |
 | --- | --- |
-| [1-opening.md](1-opening.md) | 1–6: title, the race, three questions, about me |
+| [1-opening.md](1-opening.md) | 1–6: title, the speed limit, the race, three questions, about me |
 | [2-why-slow.md](2-why-slow.md) | 7–12: why LLMs are slow |
 | [3-the-trick.md](3-the-trick.md) | 13–20: guess, check, keep |
 | [4-the-code.md](4-the-code.md) | 21–28: the code and the live run |
@@ -32,12 +32,12 @@ Markers used in these files:
 
 Guess with a small model. Check with the big one. Keep only what the big model would have written anyway.
 
-The talk opens with a race: the same big model writes the same Python function twice, once about 2.5× faster. The two outputs are identical. That raises three questions, and the rest of the talk answers them.
+The talk opens with a hard limit: this model can't run faster than 19 tokens/s on this laptop, because every token reads all 8 GB of weights. Then a race: the same model writes the same Python function at 36 tokens/s, with identical output in greedy mode. That raises three questions, and the rest of the talk answers them.
 
 | | Question | Answered in |
 | --- | --- | --- |
 | Q1 | Where does the speed come from? | Parts 2 and 3 |
-| Q2 | How is the output identical? | Part 3 (greedy), part 4 (live), part 5 (sampling) |
+| Q2 | Is the output identical? | Part 3 (greedy), part 4 (live), part 5 (sampling) |
 | Q3 | Why is some text faster? | Part 6 |
 
 At the end the race replays, and every part of it can now be explained.
@@ -123,12 +123,13 @@ Every setup should pay off later.
 
 | Setup | Payoff |
 | --- | --- |
-| Race: the right side writes in bursts (2) | Several tokens per big-model pass (16–18), race replay (39) |
-| Race: the outputs are identical (3) | Greedy argument (19), live `same? True` (27), stacked bars (33) |
+| The 19 tokens/s limit (2) | Why every token reads all the weights (9), the limit is per pass, not per token (10) |
+| Race: the right side writes in bursts (3) | Several tokens per big-model pass (16–18), race replay (39) |
+| Race: the outputs are identical (4) | Greedy argument (19), live `same? True` (27), stacked bars (33) |
 | "About 100 lines, run live" (5) | Live run (27) |
 | Coffee nerd (6) | Guessing game (13), big vs small model odds (30) |
 | Plain loop `generate()` (8) | Same shape in `speculative_generate()` (24) |
 | Compute waits on memory (9) | Guessing isn't free either (40) |
 | "A cup of ___" vs a favorite coffee shop (13) | Counting and code are easy, stories are hard (37) |
 | The one-hot line (23) and `verify()` read as greedy (26) | The same lines read with probabilities (34) |
-| "Identical" (3) | Exact in math, nearly exact in floating point (35) |
+| "Identical" (4) | Exact in math, nearly exact in floating point (35) |

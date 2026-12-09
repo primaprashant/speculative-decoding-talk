@@ -27,13 +27,8 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
 
 ## 9. Every token reads all 8 GB of weights (3:50–4:50)
 
-- **Purpose:** the memory bandwidth intuition, with simple arithmetic.
-- **On screen:**
-  - Qwen3-4B in bf16: about 8 GB of weights
-  - Each token reads all 8 GB from memory
-  - M5 memory bandwidth: about 153 GB/s `[VERIFY]`
-  - 153 ÷ 8 ≈ 19 tokens/s at most
-  - Measured: 14 tokens/s
+- **Purpose:** show why the slide 2 limit exists. The arithmetic was on slide 2, so this slide is the picture.
+- **On screen:** the speed scale from slide 2 in a corner, as a reminder: limit 19, measured 14.2.
 - **Visual:** `[VISUAL: memory-to-chip]` A large block labelled "Memory: 8 GB of weights", a small block labelled "Compute", and a narrow connection between them. For each token the weights stream through. Compute finishes quickly, then waits (muted) for the next stream. The connection is the bottleneck.
 
 ## 10. Checking 8 tokens costs about the same as 1 (4:50–6:00)

@@ -66,7 +66,7 @@ Uses the running example in [example.md](example.md).
 
 - **Questions:**
   - Q1: Each pass reads the whole model, so checking k guesses costs about one pass.
-  - Q2, partly: With greedy decoding, the big model decides every token.
+  - Q2, partly: With greedy decoding, yes. The big model decides every token.
   - Q3: open.
 - **So far** (new items last):
   - LLMs write one token per pass, and each pass reads the whole model from memory.

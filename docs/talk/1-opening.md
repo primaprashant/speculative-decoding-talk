@@ -1,15 +1,28 @@
 # Part 1: Opening (0:00–2:30)
 
-Goal: within 90 seconds of the race starting, the audience wants to know how it works.
+Goal: state a hard speed limit, then break it. Within 90 seconds the audience wants to know how.
+
+Assume the audience knows LLM decoding is limited by memory bandwidth, and that speculative decoding uses a small model to guess. Don't teach either here. The hook is the part they likely can't explain: how a small model helps when the big model still has to read all of its weights.
 
 ## 1. Title
 
 - **On screen:** Speculative Decoding in 100 Lines of Python. Prashant Anand. PyCon Mini Tokyo 2026. anandprashant.com/talks.
 - **Note:** up while people settle. The clock starts on slide 2.
 
-## 2. Same model, same prompt (0:00–0:50)
+## 2. This laptop can't run this model faster than 19 tokens/s (0:00–0:40)
 
-- **Purpose:** show a concrete result before explaining anything.
+- **Purpose:** set a limit the audience accepts, so breaking it on the next slide means something.
+- **On screen:** one line per step:
+  - Qwen3-4B in bf16: 8 GB of weights
+  - Every token reads all 8 GB
+  - M5 memory bandwidth: 153 GB/s `[VERIFY]`
+  - 153 ÷ 8 ≈ 19 tokens/s, at most
+- **Visual:** `[VISUAL: speed-limit]` A horizontal tokens-per-second scale from 0 to 40. A vertical rule at 19, labelled "limit". The last step adds a mark at 14.2, labelled "measured".
+- **Note:** say it as a known fact, not a lesson. "You all know decoding is memory-bound. Here's what that means on this laptop." The limit is for plain decoding at batch size 1, which is how most people run local models. Part 2 comes back to why every token reads every weight.
+
+## 3. Same model, 36 tokens/s (0:40–1:20)
+
+- **Purpose:** break the limit with a real run.
 - **On screen:** two columns of monospace output side by side.
   - Labels: "Qwen3-4B" on the left, "Qwen3-4B with a small helper model" on the right.
   - The same prompt above both: "Write a Python function `is_palindrome(s)` with a docstring and three doctests."
@@ -20,32 +33,27 @@ Goal: within 90 seconds of the race starting, the audience wants to know how it 
   - Right: tokens arrive in bursts of 1–5, in the token colors. Sometimes a rejected guess shows struck through, then gets replaced. The colors are explained in part 3.
   - The right column finishes first and shows its final time. Hold for 2–3 seconds while the left keeps going.
   - Then the left finishes. Final numbers: 14.2 vs 36.0 tokens per second, 2.5× faster.
+  - Last step: the speed scale from slide 2 returns under both columns. 14.2 sits under the limit, 36.0 well past it.
   - `[MEASURE]` Record with the trace logger (see [numbers.md](numbers.md)). README bench, greedy, k=4, 200 tokens: plain 14.2 tok/s, speculative 36.0 tok/s, 2.53×.
-- **Note:** the code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
+- **Note:** say it's recorded on this laptop, and that it runs live in part 4. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at nearly twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
 
-## 3. The two outputs are identical (0:50–1:20)
+## 4. The two outputs are identical (1:20–1:45)
 
-- **Purpose:** turn "faster" into "how is that possible?"
+- **Purpose:** rule out the easy explanation that the small model is just writing the answer.
+- **Note:** say this run is greedy. That leaves room for Q2 on the next slide: is it always identical? Part 5 answers it.
 - **On screen:** both outputs, compared line by line. Result: 0 differences, then `left == right` → `True`.
 - **Visual:** `[VISUAL: diff-identical]` A comparison moves down both outputs line by line and ends on "Identical, token for token."
 - `[MEASURE]` Confirm this prompt, k and length print `same? True` in greedy mode on the demo laptop. bf16 near-ties can flip a token after a few dozen tokens (slide 35). If it diverges, shorten the output or pick a run that matches. Don't claim identical for a run that isn't.
 
-## 4. Three questions (1:20–1:50)
+## 5. Three questions (1:45–2:10)
 
-- **Purpose:** set up the three questions the talk answers.
+- **Purpose:** set up the three questions the talk answers, and the promise.
 - **On screen:** no heading. Three large lines, one per step:
   1. Where does the speed come from?
-  2. How is the output identical?
+  2. Is the output identical?
   3. Why is some text faster?
-- **Note:** this is where the name "speculative decoding" is said out loud, with a mention that llama.cpp, LM Studio and MLX already ship it.
 
-## 5. By the end of this talk (1:50–2:10)
-
-- **Purpose:** tell people what they'll get.
-- **On screen:**
-  - You'll know why LLMs are slow, and why that leaves room for this trick.
-  - You'll know why the output can't change.
-  - We'll write it in about 100 lines of Python and run it live.
+- **Note:** this is where the name "speculative decoding" is said out loud, with a mention that llama.cpp, LM Studio and MLX already ship it. Most of the room has heard of it. The talk is about why it works.
 
 ## 6. About me (2:10–2:30)
 

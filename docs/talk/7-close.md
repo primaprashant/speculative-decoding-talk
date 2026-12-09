@@ -21,7 +21,7 @@
 - **On screen:**
   - The three questions with their answers:
     1. Where does the speed come from? LLMs are limited by memory reads, so checking k guesses costs about one pass.
-    2. How is the output identical? The big model approves every token. Accept with `min(1, p/q)` and fill rejections from the leftover, which gives exactly the big model's odds.
+    2. Is the output identical? With greedy decoding, yes. With sampling, it comes from the identical distribution: accept with `min(1, p/q)` and fill rejections from the leftover.
     3. Why is some text faster? Predictable text, like code and lists, gets more guesses accepted.
   - Try it: a small model from the same family, k around 3–4, measured on your own text.
   - Slides and code: anandprashant.com/talks

@@ -24,7 +24,7 @@
 
 Build these in the talk repo. Leave `speculative.py` unchanged so the slides stay true.
 
-1. **Trace logger** (`trace.py`, not shown in the talk). Runs plain and speculative generation on one prompt and writes JSON with each token's timestamp, text and origin: accepted, rejected (with the rejected text) or big model (fix or extra token). Feeds slides 2, 3, 38 and 39. The simplest approach wraps `verify` and timestamps each round. Tokens in a round share one timestamp, which gives the bursts.
+1. **Trace logger** (`trace.py`, not shown in the talk). Runs plain and speculative generation on one prompt and writes JSON with each token's timestamp, text and origin: accepted, rejected (with the rejected text) or big model (fix or extra token). Feeds slides 3, 4, 38 and 39. The simplest approach wraps `verify` and timestamps each round. Tokens in a round share one timestamp, which gives the bursts.
 2. **`demo.py` for the live run** (optional). Streams the speculative output in the terminal with colors matching the token colors, then prints the speed-up and `same? True`. One prompt, about 20 seconds.
 3. **k sweep** for slide 40: `bench.py --target mlx-community/Qwen3-4B-bf16 --k 1 2 3 4 6 8`, all four prompts, greedy.
 4. **Checks before the talk** `[MEASURE]`:
@@ -39,7 +39,7 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 
 | Slide | Needs | File |
 | --- | --- | --- |
-| 2, 3, 17, 39 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
+| 3, 4, 17, 39 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
 | 7 | Qwen3 tokenization and token ids for the sentence. Ids show as "[id]". | `src/data/next-token.ts` (`SENTENCE`, `TOKEN_IDS`) |
 | 8, 11 | Qwen3-4B's top-3 next-token probabilities after each prefix of the sentence. | `src/data/next-token.ts` (`PREDICTIONS`) |
 | 16 | The big model's prediction after the last guess ("in") in round 1. Shows "…". | `src/data/example.ts` |

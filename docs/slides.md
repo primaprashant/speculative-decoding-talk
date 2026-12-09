@@ -80,7 +80,7 @@ Shared pieces live in `src/visuals/parts/`:
 - `OddsBars.tsx`, `OddsLegend.tsx`: the part 5 charts of `p` and `q`, built from segments that move between steps
 - `ModelBox.tsx`: the big and small model, to scale
 
-`Round.tsx` draws one round of the running example (slides 16 to 18), and `Race.tsx` the race (slides 2 and 39).
+`Round.tsx` draws one round of the running example (slides 16 to 18), and `Race.tsx` the race (slides 3 and 39).
 
 The dev server sometimes misses Tailwind classes used for the first time in a new file. Restart it if a new class has no effect.
 
