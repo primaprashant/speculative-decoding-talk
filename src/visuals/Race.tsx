@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import trace from '../data/race-trace.json';
 import { useStep } from './useStep';
 import { tokenClass, type TokenKind } from './parts/tokens';
+import SpeedScale from './parts/SpeedScale';
 
-// The opening race (slides 2 and 39): replays a recorded run with its real timestamps.
-// Step 1 starts the replay. With `explain`, it adds a legend and pass counters.
+// The race (slides 3 and 38): replays a recorded run with its real timestamps.
+// Step 1 starts the replay. Step 2 adds the speed scale from slide 2 under each column.
+// With `explain`, it adds a legend and pass counters instead.
 
 type Token = { t: number; text: string; kind: TokenKind };
 
@@ -45,28 +47,27 @@ export default function Race({ speed = 1, explain = false }: { speed?: number; e
   const done = elapsed >= endTime(plain);
 
   return (
-    <div ref={ref} className="relative flex flex-col gap-16">
-      {!explain && <p className="max-w-measure text-body text-balance text-ink-muted">{trace.prompt}</p>}
+    <div ref={ref} className="relative flex flex-1 flex-col gap-12">
+      {!explain && <p className="text-small text-ink-muted">{trace.prompt}</p>}
       {explain && (
         <div className="flex gap-12 text-body">
           <span className={tokenClass.guess}>accepted guess</span>
           <span className={tokenClass.rejected}>rejected guess</span>
           <span className={tokenClass.big}>big model’s own token</span>
-          {trace.placeholder && <span className="text-small text-ink-muted">[placeholder trace]</span>}
         </div>
       )}
       <div className="grid grid-cols-2 gap-x-20">
         <Column label={labels[0]} note={explain ? '1 token per pass' : undefined} tokens={plain} elapsed={elapsed} speed={speed} explain={explain} />
-        <Column
-          label={labels[1]}
-          tokens={speculative}
-          elapsed={elapsed}
-          speed={speed}
-          explain={explain}
-        />
+        <Column label={labels[1]} tokens={speculative} elapsed={elapsed} speed={speed} explain={explain}>
+          <span className={`font-bold transition-opacity duration-200 ${done ? 'opacity-100' : 'opacity-0'}`}>{speedup.toFixed(1)}× faster</span>
+        </Column>
       </div>
-      <p className={`text-title font-bold transition-opacity duration-200 ${done ? 'opacity-100' : 'opacity-0'}`}>{speedup.toFixed(1)}× faster</p>
-      {trace.placeholder && !explain && <p className="absolute top-0 right-0 text-small text-ink-muted">[placeholder trace]</p>}
+      {!explain && (
+        <div className={`mt-auto grid grid-cols-2 gap-x-20 transition-opacity duration-200 ${step >= 2 ? 'opacity-100' : 'opacity-0'}`}>
+          <SpeedScale value={rate(plain)} width={760} />
+          <SpeedScale value={rate(speculative)} width={760} />
+        </div>
+      )}
     </div>
   );
 }
@@ -78,9 +79,11 @@ interface ColumnProps {
   elapsed: number;
   speed: number;
   explain: boolean;
+  /** Shown at the end of the speed line. */
+  children?: ReactNode;
 }
 
-function Column({ label, note, tokens, elapsed, speed, explain }: ColumnProps) {
+function Column({ label, note, tokens, elapsed, speed, explain, children }: ColumnProps) {
   const end = endTime(tokens);
   const clock = Math.min(elapsed, end);
   const shown = tokens.filter((tok) => tok.t <= clock && (tok.kind !== 'rejected' || elapsed < tok.t + REJECTED_HOLD * speed));
@@ -93,6 +96,7 @@ function Column({ label, note, tokens, elapsed, speed, explain }: ColumnProps) {
       <div className="flex items-baseline gap-12 text-small tabular-nums">
         <span>{clock > 0 ? (count / clock).toFixed(1) : '0.0'} tokens/s</span>
         <span>{clock.toFixed(1)} s</span>
+        {children}
       </div>
       {explain && (
         <div className="flex items-baseline gap-12 text-small tabular-nums">
@@ -100,7 +104,7 @@ function Column({ label, note, tokens, elapsed, speed, explain }: ColumnProps) {
           <span>{note ?? (rounds > 0 ? `${(count / rounds).toFixed(1)} tokens per pass` : '')}</span>
         </div>
       )}
-      <pre className="mt-10 font-mono text-code-small whitespace-pre-wrap">
+      <pre className="mt-6 font-mono text-code-small whitespace-pre-wrap">
         {shown.map((tok, i) => (
           <span key={i} className={tokenClass[tok.kind]}>
             {tok.text}

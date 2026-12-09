@@ -79,6 +79,7 @@ Shared pieces live in `src/visuals/parts/`:
 - `Bars.tsx`: simple probability bars
 - `OddsBars.tsx`, `OddsLegend.tsx`: the part 5 charts of `p` and `q`, built from segments that move between steps
 - `ModelBox.tsx`: the big and small model, to scale
+- `SpeedScale.tsx`: the 0 to 40 tokens/s scale with the 19 tokens/s limit (slides 2 and 3)
 
 `Round.tsx` draws one round of the running example (slides 16 to 18), and `Race.tsx` the race (slides 3 and 38).
 

@@ -1,0 +1,21 @@
+---
+import Slide from '../components/Slide.astro';
+import SpeedScale from '../visuals/parts/SpeedScale';
+
+// Slide 2: the speed limit for plain decoding at batch size 1. Number from docs/talk/numbers.md.
+const lines = [
+  'Qwen3-4B in bf16: 8 GB of weights',
+  'Every token reads all 8 GB',
+  'M5 memory bandwidth: 153 GB/s',
+  '153 ÷ 8 ≈ 19 tokens/s, at most',
+];
+---
+
+<Slide title={"This laptop can’t run this\u00a0model faster\u00a0than\u00a019\u00a0tokens/s"}>
+  <ol class="flex flex-col gap-6 text-body tabular-nums">
+    {lines.map((line, i) => <li class:list={[i === lines.length - 1 && 'font-bold']}>{line}</li>)}
+  </ol>
+  <div class="mt-auto">
+    <SpeedScale value={14.2} label="measured" width={1600} />
+  </div>
+</Slide>

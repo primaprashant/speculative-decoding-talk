@@ -44,7 +44,7 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 
 | Slide | Needs | File |
 | --- | --- | --- |
-| 3, 4, 17, 38 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 20 lines of output, so record a run of about 150 tokens or check the fit. Shows "[placeholder trace]". | `src/data/race-trace.json` |
+| 3, 4, 17, 38 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 18 lines of output, so record a run of about 140 tokens or check the fit. The placeholder shows no label, so replace it before the talk. | `src/data/race-trace.json` |
 | 7, 8 | Measured, see the table above. `src/data/next-token.ts` still holds the old sentence and needs the new one, its ids and the toy coffee, tea, milk bars. | `src/data/next-token.ts` |
 | 15–18, 21–27, 32, 34 | The illustrative bars and rounds in [example.md](example.md), including the extra columns for rounds 1 and 2. `src/data/example.ts` still has the old coffee-gear sampling numbers (V60, Chemex, machine) and no per-column bars for round 1. | `src/data/example.ts` |
 | 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
