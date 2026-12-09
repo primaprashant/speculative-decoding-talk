@@ -81,7 +81,7 @@ Shared pieces live in `src/visuals/parts/`:
 - `HBars.tsx`: horizontal probability bars (slides 7 and 8)
 - `WeightsTrip.tsx`: memory, link, compute and the tokens one trip produces (slides 9 and 11)
 
-`RoundGrid.tsx` draws round 1 as columns that gain rows over slides 15 to 17 (and, with `code`, the parts slides 30 and 31 explain), `RoundCases.tsx` the worst and best round (18), `LoopFlow.tsx` the loop flowchart (19, and 27b with `math`), `Greedy.tsx` the greedy check (21), `OutOf100.tsx` coffee, tea and milk as rounds out of 100 with one `stage` per slide (22 to 27), `RewindTape.tsx` the rewind (33), `TextTypes.tsx` speed-up by text type (37), `GuessChain.tsx` the chance each guess counts (39), `SpeedupVsK.tsx` speed-up against k (40), and `RaceExplained.tsx` the race output with its numbers (38), `Race.tsx` the race (slide 3).
+`RoundGrid.tsx` draws round 1 as columns that gain rows over slides 15 to 17 (and, with `code`, the parts slides 30 and 31 explain), `RoundCases.tsx` the worst and best round (18), `LoopFlow.tsx` the loop flowchart (19, and 27b with `math`), `Greedy.tsx` the greedy check (21), `OutOf100.tsx` coffee, tea and milk as rounds out of 100 with one `stage` per slide (22 to 27), `RewindTape.tsx` the rewind (33), `TextTypes.tsx` speed-up by text type (37), `GuessChain.tsx` the chance each guess counts (39), `SpeedupVsK.tsx` speed-up against k (40), and `RaceExplained.tsx` the race output with its numbers (38), `Race.tsx` the race (slide 3), `TitleStream.tsx` the looping sentences on the title slide.
 
 Part 5 code comes from `src/data/code.ts`, which cuts line ranges straight out of `docs/talk/speculative.py`. Edit the Python file, not the slides.
 

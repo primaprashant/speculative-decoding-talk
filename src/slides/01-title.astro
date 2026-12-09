@@ -1,9 +1,13 @@
 ---
 import Slide from '../components/Slide.astro';
+import TitleStream from '../visuals/TitleStream';
 ---
 
 <Slide>
-  <h1 class="my-auto text-display font-bold">Speculative Decoding<br />in 100&nbsp;Lines of Python</h1>
+  <div class="flex grow flex-col justify-center pb-10">
+    <TitleStream client:load />
+  </div>
+  <h1 class="mb-16 text-display font-bold">Speculative Decoding<br />in 100&nbsp;Lines of Python</h1>
   <div class="grid grid-cols-3 text-body">
     <p>Prashant Anand</p>
     <p class="text-ink-muted">PyCon Mini Tokyo 2026</p>
