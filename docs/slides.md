@@ -76,13 +76,14 @@ Shared pieces live in `src/visuals/parts/`:
 
 - `tokens.ts`: token colors (`tokenClass.guess` and so on)
 - `Bars.tsx`: simple probability bars
-- `OddsBars.tsx`, `OddsLegend.tsx`: the part 5 charts of `p` and `q`, built from segments that move between steps
+- `OddsBars.tsx`, `OddsLegend.tsx`: older `p` and `q` charts, still used by part 5's `OneHotToReal.tsx`
+- `MiniFlat.tsx`, `MiniRounds.tsx`, `MiniOdds.tsx`: checkpoint thumbnails
 - `ModelBox.tsx`: the big and small model, to scale
 - `SpeedScale.tsx`: the 0 to 40 tokens/s scale with the 19 tokens/s limit (slides 2, 3 and 9)
 - `HBars.tsx`: horizontal probability bars (slides 7 and 8)
 - `WeightsTrip.tsx`: memory, link, compute and the tokens one trip produces (slides 9 and 11)
 
-`RoundGrid.tsx` draws round 1 as columns that gain rows over slides 15 to 17, `RoundCases.tsx` the worst and best round (18), `LoopFlow.tsx` the loop flowchart (19), and `Race.tsx` the race (slides 3 and 38).
+`RoundGrid.tsx` draws round 1 as columns that gain rows over slides 15 to 17, `RoundCases.tsx` the worst and best round (18), `LoopFlow.tsx` the loop flowchart (19, and 27b with `math`), `Greedy.tsx` the greedy check (21), `OutOf100.tsx` coffee, tea and milk as rounds out of 100 with one `stage` per slide (22 to 27), and `Race.tsx` the race (slides 3 and 38).
 
 The dev server sometimes misses Tailwind classes used for the first time in a new file. Restart it if a new class has no effect.
 

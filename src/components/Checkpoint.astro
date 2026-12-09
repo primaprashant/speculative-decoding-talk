@@ -4,9 +4,10 @@
 import Slide from './Slide.astro';
 import { questions } from '../data/questions';
 import MiniFlat from '../visuals/parts/MiniFlat';
+import MiniOdds from '../visuals/parts/MiniOdds';
 import MiniRounds from '../visuals/parts/MiniRounds';
 
-const visuals = { flat: MiniFlat, rounds: MiniRounds };
+const visuals = { flat: MiniFlat, rounds: MiniRounds, odds: MiniOdds };
 
 interface Props {
   /** One per question; null while open. */

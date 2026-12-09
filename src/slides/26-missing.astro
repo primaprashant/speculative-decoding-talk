@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+import OutOf100, { OutOf100Legend } from '../visuals/OutOf100';
+---
+
+<Slide title="Fill rejections with what’s still missing">
+  <div class="flex grow gap-x-20">
+    <OutOf100 stage="missing" />
+    <div class="flex w-[520px] flex-col gap-8 text-body">
+      <p>missing = wants − kept<br />= max(p − q, 0)</p>
+      <p class="font-bold">40 rejected, 40 missing. Divide by 40 to get the odds for the new token.</p>
+      <div class="mt-auto"><OutOf100Legend stage="missing" /></div>
+    </div>
+  </div>
+</Slide>

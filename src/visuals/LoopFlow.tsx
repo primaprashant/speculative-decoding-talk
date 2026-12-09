@@ -1,5 +1,5 @@
-// Slide 19: the whole loop as a flowchart, plain words, all at once. The "Accepted?" step
-// is muted and points to part 4; slide 27b will fill it in. Static.
+// Slides 19 and 27b: the whole loop as a flowchart, all at once. On slide 19 the "Accepted?"
+// step is muted and points to part 4; with `math` (27b) it and "Replace" get part 4's two rules. Static.
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -35,19 +35,21 @@ const arrows: { points: [number, number][]; label?: string; at?: [number, number
 ];
 
 // Each box: a one-word step in bold, then a short detail (beside it in short, wide boxes). "Keep" is in the accepted-guess color.
-const steps: { at: Box; n?: number; title: string; detail: string; muted?: boolean; accent?: boolean }[] = [
+const steps = (math: boolean): { at: Box; n?: number; title: string; detail: string; muted?: boolean; accent?: boolean }[] => [
   { at: box.guess, n: 1, title: 'Guess', detail: 'small model, k tokens' },
   { at: box.check, n: 2, title: 'Check', detail: 'big model, one pass' },
-  { at: box.accept, n: 3, title: 'Accepted?', detail: 'next guess, see part 4', muted: true },
+  math
+    ? { at: box.accept, n: 3, title: 'Accepted?', detail: 'min(1,\u00a0p/q)' }
+    : { at: box.accept, n: 3, title: 'Accepted?', detail: 'next guess, see part 4', muted: true },
   { at: box.keep, title: 'Keep', detail: 'then the next guess', accent: true },
   { at: box.extra, n: 4, title: 'Extra token', detail: 'one more, from the last prediction' },
-  { at: box.replace, n: 5, title: 'Replace', detail: 'token from the check, drop the rest' },
+  { at: box.replace, n: 5, title: 'Replace', detail: math ? 'from max(p\u00a0−\u00a0q,\u00a00), drop the rest' : 'token from the check, drop the rest' },
   { at: box.rewind, n: 6, title: 'Rewind', detail: 'both models forget dropped guesses' },
 ];
 
 const ARROW = 'var(--color-ink-muted)';
 
-export default function LoopFlow() {
+export default function LoopFlow({ math = false }: { math?: boolean }) {
   return (
     <div className="relative text-small" style={{ width: W, height: H }}>
       <svg width={W} height={H} className="absolute inset-0 overflow-visible">
@@ -67,7 +69,7 @@ export default function LoopFlow() {
           </span>
         ) : null,
       )}
-      {steps.map(({ at, n, title, detail, muted, accent }) => (
+      {steps(math).map(({ at, n, title, detail, muted, accent }) => (
         <div
           key={title}
           className={`absolute flex border-2 bg-paper px-6 py-4 ${at.h < 120 ? 'items-baseline gap-6' : 'flex-col'} ${muted ? 'border-rule-strong text-ink-muted' : 'border-rule-strong'}`}

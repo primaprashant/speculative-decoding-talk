@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+import OutOf100, { OutOf100Legend } from '../visuals/OutOf100';
+---
+
+<Slide title="Accept with probability min(1, p/q)">
+  <div class="flex grow gap-x-20">
+    <OutOf100 stage="ratio" />
+    <div class="flex w-[520px] flex-col gap-8 text-body">
+      <p>Draw a random number from 0 to 1. Accept if it’s below p / q.</p>
+      <p class="font-bold">Kept: 35 + 15 + 10 = 60 of 100</p>
+      <div class="mt-auto"><OutOf100Legend stage="ratio" /></div>
+    </div>
+  </div>
+</Slide>

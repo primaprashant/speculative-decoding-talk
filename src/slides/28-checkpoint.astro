@@ -2,6 +2,4 @@
 import Checkpoint from '../components/Checkpoint.astro';
 ---
 
-<Checkpoint
-  answers={[{ text: 'Check k guesses in one pass', visual: 'flat' }, { text: 'Same odds as the big model' }, null]}
-/>
+<Checkpoint answers={[{ text: '1 to k + 1 tokens per big pass', visual: 'rounds' }, { text: 'Same odds, not the same text', visual: 'odds' }, null]} />

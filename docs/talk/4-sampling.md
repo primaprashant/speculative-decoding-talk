@@ -123,8 +123,8 @@ The small model is too keen on milk. In bars, `q` is `accent` and `p` is `ink`. 
 ## 28. Checkpoint 3 (16:45–17:00)
 
 - **Questions:**
-  - Q1: Each pass reads the whole model, so checking k guesses costs about one pass.
-  - Q2: Not token for token. Two runs differ even without speculative decoding. But every token comes from exactly the big model's odds. In greedy mode, the text is identical.
+  - Q1: 1 to k + 1 tokens per big pass (same as checkpoint 2).
+  - Q2: Same odds, not the same text, with a small copy of the slide 27 chart. Say it: two runs differ even without speculative decoding, and in greedy mode the text is identical.
   - Q3: open.
 - **So far** (new items last):
   - LLMs write one token per pass, and each pass reads the whole model from memory.

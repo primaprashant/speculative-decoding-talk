@@ -31,3 +31,10 @@ export const PASSES: { added: string; top: Odds }[] = [
   { added: '.', top: [{ label: '.', value: 0.809 }, { label: ',', value: 0.159 }, { label: 'and', value: 0.009 }] },
   { added: ' I', top: [{ label: 'I', value: 0.256 }, { label: 'It', value: 0.199 }, { label: 'What', value: 0.094 }] },
 ];
+
+// Part 4: the same next token, as rounds out of 100. p is the big model's count, q the small model's (illustrative).
+export const ROUNDS_OF_100 = [
+  { label: 'coffee', p: 60, q: 35 },
+  { label: 'tea', p: 30, q: 15 },
+  { label: 'milk', p: 10, q: 50 },
+];

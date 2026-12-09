@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+import OutOf100, { OutOf100Legend } from '../visuals/OutOf100';
+---
+
+<Slide title="Rejected? Why not just ask the big model?">
+  <div class="flex grow gap-x-20">
+    <OutOf100 stage="wrong" />
+    <div class="flex w-[520px] flex-col gap-8 text-body">
+      <p>40 rounds were rejected. Give them tokens from the big model’s odds.</p>
+      <p class="font-bold">Milk gets 14, wants 10.<br />Tea gets 27, wants 30.</p>
+      <div class="mt-auto"><OutOf100Legend stage="wrong" /></div>
+    </div>
+  </div>
+</Slide>

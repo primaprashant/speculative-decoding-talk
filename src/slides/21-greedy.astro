@@ -1,0 +1,14 @@
+---
+import Slide from '../components/Slide.astro';
+import Greedy from '../visuals/Greedy';
+import { tokenClass } from '../visuals/parts/tokens';
+---
+
+<Slide title="Greedy: accept if the top tokens match">
+  <p class="-mt-8 mb-12 text-small text-ink-muted">Next token after “I can’t start my day without a cup of”</p>
+  <Greedy />
+  <div class="mt-auto grid grid-cols-[auto_1fr] items-baseline gap-x-20">
+    <p class="text-title font-bold"><span class={tokenClass.rejected}>milk</span> <span class={tokenClass.big}>coffee</span></p>
+    <p class="text-body">Same top token: accept.<br />Different: reject, use the big model’s top token.</p>
+  </div>
+</Slide>

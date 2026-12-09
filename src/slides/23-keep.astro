@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+import OutOf100, { OutOf100Legend } from '../visuals/OutOf100';
+---
+
+<Slide title="Keep a guess as often as the big model wants it">
+  <div class="flex grow gap-x-20">
+    <OutOf100 stage="keep" />
+    <div class="flex w-[520px] flex-col gap-8 text-body">
+      <p>Proposed less often than wanted: keep every one.</p>
+      <p>Proposed more often: keep only what’s wanted, 10 of 50.</p>
+      <div class="mt-auto"><OutOf100Legend stage="keep" /></div>
+    </div>
+  </div>
+</Slide>

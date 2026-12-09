@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+import OutOf100, { OutOf100Legend } from '../visuals/OutOf100';
+---
+
+<Slide title="With sampling, the goal is the same odds">
+  <div class="flex grow gap-x-20">
+    <OutOf100 stage="want" />
+    <div class="flex w-[520px] flex-col gap-8 text-body">
+      <p>Ask the big model 100 times: about 60 coffee, 30 tea, 10 milk.</p>
+      <p class="font-bold">Speculative decoding has to give the same 60, 30 and 10.</p>
+      <div class="mt-auto"><OutOf100Legend stage="want" /></div>
+    </div>
+  </div>
+</Slide>
