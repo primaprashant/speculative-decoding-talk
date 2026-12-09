@@ -36,7 +36,7 @@ const SENTENCES: { prompt: string; rounds: Round[] }[] = [
 ];
 
 // Pace in ms, slow enough to follow from the back of the room.
-const PACE = { start: 600, guess: 200, beforeCheck: 600, showReject: 900, showKeep: 350, afterRound: 500, hold: 1500, fade: 300 };
+const PACE = { start: 600, guess: 200, beforeCheck: 600, showReject: 900, showKeep: 350, afterRound: 500, hold: 1000, fade: 300 };
 
 const CLASS: Record<Kind, string> = {
   prompt: 'text-ink-muted',
