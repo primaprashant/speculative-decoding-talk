@@ -43,7 +43,7 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
 - **On screen:**
   - Each weight does 1 multiply and 1 add per token, then it's done.
   - 8 GB moved for about 8 billion operations.
-  - The speed scale from slide 2 in a corner, as a reminder: limit 19, measured 14.2.
+  - The speed scale from slide 2 in a corner, as a reminder: limit 19, measured 15.0.
 - **Visual:** `[VISUAL: memory-to-chip]` A static diagram, all on screen at once. A large block labelled "VRAM: 8 GB of weights", with "unified memory on a Mac" underneath in small muted text. A small block labelled "Compute cores". A narrow link between them, labelled "8 GB per token at 153 GB/s". Below, one bar for the time of one token: a long part "moving weights" and a thin sliver "math". `[VERIFY]` the M5 GPU's peak bf16 FLOP/s to draw the sliver to scale. Otherwise label the bar "not to scale".
 - **Point:** the math is easy. Moving the weights is the work, and all that moving gives back one token.
 

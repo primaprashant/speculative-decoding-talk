@@ -5,10 +5,12 @@ import { tokenClass } from './parts/tokens';
 // is a run of accepted guesses (accent) ending in one token from the check (big). Rejected guesses
 // are left out of the text and only counted. Beside it, the numbers that explain the speed. Static.
 
-const K = 4; // guesses per round in the recorded run
+const K = 5; // guesses per round in the recorded run
 
 const tokens = trace.speculative.filter((tok) => tok.origin !== 'rejected');
 const passes = new Set(trace.speculative.map((tok) => tok.t)).size;
+// The text starts at the code block, so it fits; the stats still count the whole run.
+const shown = tokens.slice(tokens.findIndex((tok) => tok.text.includes('```')));
 const perPass = tokens.length / passes;
 const keptShare = (perPass - 1) / K;
 
@@ -22,9 +24,9 @@ export default function RaceExplained() {
   return (
     <div className="grid grid-cols-[1fr_440px] gap-x-20">
       <pre className="font-mono text-code whitespace-pre-wrap">
-        {tokens.map((tok, i) => (
+        {shown.map((tok, i) => (
           <span key={i} className={tok.origin === 'accepted' ? tokenClass.guess : tokenClass.big}>
-            {tok.text}
+            {i === shown.length - 1 ? tok.text.trimEnd() : tok.text}
           </span>
         ))}
       </pre>

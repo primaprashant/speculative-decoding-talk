@@ -32,12 +32,12 @@ Break-even math stays in backup (B1, B2).
 ## 38. Most of the code came from the small model (21:45–22:25)
 
 - **Purpose:** pay off the opening, and name the number behind it. Never cut this slide.
-- **On screen:** the speculative output from the race on slide 3, large, in the token colors. Rejected guesses are left out of the text. Every big pass is a run of accepted guesses (`accent`) ending in one token from the check (`ink`), so the colors show the passes. Beside it:
-  - 35 big passes, instead of 114 `[MEASURE]`
-  - 3.3 tokens per pass, instead of 1
-  - 56% of guesses kept: the acceptance rate
+- **On screen:** the speculative output from the race on slide 3, from the code block on (the intro sentence is left out so it fits), large, in the token colors. Rejected guesses are left out of the text. Every big pass is a run of accepted guesses (`accent`) ending in one token from the check (`ink`), so the colors show the passes. Beside it:
+  - 26 big passes, instead of 108
+  - 4.2 tokens per pass, instead of 1
+  - 63% of guesses kept: the acceptance rate (k = 5)
   - Key: accepted guesses + 1 token from the check = one big pass
-- **Visual:** `[VISUAL: race-explained]` Static. The accent runs cover the boilerplate: the signature, docstring quotes, `return`, `>>>`. Tokens from the check sit at the decisions, like variable names and test strings.
+- **Visual:** `[VISUAL: race-explained]` Static. The accent runs cover the boilerplate: the signature, docstring quotes, `Args:`, `return`. Tokens from the check sit at the decisions, like variable names and test strings.
 - **Point:** the acceptance rate is the share of guesses the check keeps. It's the number to watch. llama.cpp and vLLM report it `[VERIFY]`. All three questions in one picture: the speed comes from the runs, the text is identical because this run is greedy, and code is fast because most of it is easy to guess.
 
 ## 39. On hard text, later guesses rarely count (22:25–23:05)

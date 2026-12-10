@@ -17,7 +17,7 @@ const differences = Array.from({ length: rows }, (_, i) => i).filter((i) => left
 export default function Identical() {
   return (
     <div className="flex flex-col gap-12">
-      <div className="grid grid-cols-[1fr_80px_1fr] font-mono text-code-small">
+      <div className="grid grid-cols-[minmax(0,1fr)_80px_minmax(0,1fr)] font-mono text-code-small">
         <p className="mb-6 font-text text-small font-bold">{labels[0]}</p>
         <span />
         <p className="mb-6 font-text text-small font-bold">{labels[1]}</p>
@@ -40,9 +40,9 @@ export default function Identical() {
 function Row({ left, right }: { left: string; right: string }) {
   return (
     <>
-      <span className="whitespace-pre">{left || ' '}</span>
+      <span className="whitespace-pre-wrap">{left || ' '}</span>
       <span className="text-center">{left === right ? '=' : '≠'}</span>
-      <span className="whitespace-pre">{right || ' '}</span>
+      <span className="whitespace-pre-wrap">{right || ' '}</span>
     </>
   );
 }

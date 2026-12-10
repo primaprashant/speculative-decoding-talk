@@ -131,4 +131,4 @@ def rewind(self, n: int) -> None:
   - Accept a guess with probability `min(1, p/q)`. On rejection, sample from what's missing, `max(p − q, 0)`.
   - Kept plus missing equals the big model's odds, for any small model.
   - In code: a 15-line loop and a 10-line `verify`.
-- **Transition:** "So why was the race 2.5× faster on code, and not 4×, or 1.5×?"
+- **Transition:** "So why was the race 3× faster on code, and not 4×, or 1.5×?"

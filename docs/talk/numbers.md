@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | Speed-up by text type (Qwen3-4B-bf16 + Qwen3-0.6B-4bit, greedy, best k) | 4.18×, 2.53×, 2.02×, 1.57× | Talk repo `README.md` |
 | Same, sampling at T=0.7, k=4 | 3.12×, 1.97×, 1.66×, 1.29× | Same |
-| Plain decoding speed, Qwen3-4B bf16 | 14.2–14.8 tok/s | Same |
+| Plain decoding speed, Qwen3-4B bf16 | 14.2–14.8 tok/s (15.0 in the race) | Same |
+| The race (slides 3, 4, 38): `is_palindrome` prompt, greedy, k=5, first 108 tokens | 15.0 vs 44.8 tok/s, 3.0×. 26 big passes, 4.2 tokens per pass, 63% of guesses kept, identical output. From 3 runs of 200 tokens: 2.90×, 2.82×, 2.81× (middle one shown, cut to fit) | `src/data/race-trace.json`, recorded December 2026 with `code/` |
 | Time per pass by tokens fed in, Qwen3-4B bf16 | 69.3, 68.5, 68.3, 70.3, 83.7 ms for 1, 2, 4, 8, 16 | Same |
 | Story at k=6 with the Qwen3-8B-4bit big model | 0.53× | Same |
 | bf16 near-tie example | `' allows'` 19.125 vs `' index'` 19.0 | Same, finding #1 |
@@ -30,13 +31,11 @@
 
 ## Data still to collect
 
-Build these in the talk repo. Don't change `speculative.py` without updating `docs/talk/speculative.py` and the slide code to match.
+Run these with `code/` (see its README).
 
-1. **Trace logger** (`trace.py`, not shown in the talk). Runs plain and speculative generation on one prompt and writes JSON with each token's timestamp, text and origin: accepted guess, rejected guess (with the rejected text) or token from the check (new token after a rejection, or extra token). Feeds slides 3, 4 and 38, including the acceptance rate and tokens per pass on 38. The simplest approach wraps `verify` and timestamps each round. Tokens in a round share one timestamp, which gives the bursts.
-2. **k sweep** for slide 40: `bench.py --target mlx-community/Qwen3-4B-bf16 --k 1 2 3 4 6 8`, all four prompts, greedy.
-3. **Checks before the talk** `[MEASURE]`:
-   - The opening prompt prints `same? True`.
-   - The k=4 rows for backup B10.
+1. **k sweep** for slide 40: `bench.py --target mlx-community/Qwen3-4B-bf16 --k 1 2 3 4 6 8`, all four prompts, greedy.
+2. **Checks before the talk** `[MEASURE]`:
+   - The opening prompt prints `same? True` at k=5 (`make demo` in `code/`).
 
 ## Slides waiting on data
 
@@ -44,7 +43,6 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 
 | Slide | Needs | File |
 | --- | --- | --- |
-| 3, 4, 17, 38 | Race trace from the trace logger (plain and speculative tokens with timestamps and origin). The race columns fit about 18 lines of output, so record a run of about 140 tokens or check the fit. The placeholder shows no label, so replace it before the talk. | `src/data/race-trace.json` |
 | 15–18, 21–27, 32, 34 | The illustrative bars and rounds in [example.md](example.md), including the extra columns for rounds 1 and 2. `src/data/example.ts` still has the old coffee-gear sampling numbers (V60, Chemex, machine) and no per-column bars for round 1. | `src/data/example.ts` |
 | 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
 

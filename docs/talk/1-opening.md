@@ -17,10 +17,10 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
   - Every token reads all 8 GB
   - M5 memory bandwidth: 153 GB/s `[VERIFY]`
   - 153 ÷ 8 ≈ 19 tokens/s, at most
-- **Visual:** `[VISUAL: speed-limit]` A horizontal tokens-per-second scale from 0 to 40. A vertical rule at 19, labelled "limit". The last step adds a mark at 14.2, labelled "measured".
+- **Visual:** `[VISUAL: speed-limit]` A horizontal tokens-per-second scale from 0 to 50. A vertical rule at 19, labelled "limit". The last step adds a mark at 15.0, labelled "measured".
 - **Note:** say it as a known fact, not a lesson. "You all know decoding is memory-bound. Here's what that means on this laptop." The limit is for plain decoding at batch size 1, which is how most people run local models. Part 2 comes back to why every token reads every weight.
 
-## 3. Same model, 36 tokens/s (0:40–1:20)
+## 3. Same model, 45 tokens/s (0:40–1:20)
 
 - **Purpose:** break the limit with a real run.
 - **On screen:** two columns of monospace output side by side.
@@ -32,10 +32,10 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
   - Left: tokens appear one at a time at a steady pace.
   - Right: tokens arrive in bursts of 1–5, in the token colors. Sometimes a rejected guess shows struck through, then gets replaced. The colors are explained in part 3.
   - The right column finishes first and shows its final time. Hold for 2–3 seconds while the left keeps going.
-  - Then the left finishes. Final numbers: 14.2 vs 36.0 tokens per second, 2.5× faster.
-  - Last step: the speed scale from slide 2 returns under both columns. 14.2 sits under the limit, 36.0 well past it.
-  - `[MEASURE]` Record with the trace logger (see [numbers.md](numbers.md)). README bench, greedy, k=4, 200 tokens: plain 14.2 tok/s, speculative 36.0 tok/s, 2.53×.
-- **Note:** say it's recorded on this laptop, and that part 5 shows the code behind it. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at nearly twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
+  - Then the left finishes. Final numbers: 15.0 vs 44.8 tokens per second, 3.0× faster.
+  - Last step: the speed scale from slide 2 returns under both columns. Plain sits under the limit, speculative well past it.
+  - Recorded on the M5 with a one-off script, greedy, k=5. 3 runs of 200 tokens: 2.90×, 2.82×, 2.81×, identical output every time; the slide uses the middle one, cut to the first 108 tokens (up to `return s == s[::-1]`, no doctest lines) so it fits. Greedy runs are deterministic, so this is the same as a 108-token run. The prose after the code is harder to guess, which is why the full 200-token run is slower (2.8×). k=5 is the only fast k whose output matches plain decoding on this prompt (k=4 splits at token 98 on a bf16 near-tie). Data in `src/data/race-trace.json`.
+- **Note:** say it's recorded on this laptop, and that part 5 shows the code behind it. The point to land: the helper model doesn't make the 8 GB read any faster, yet the big model is now running at more than twice its limit. The code prompt is on purpose. Counting would show 4×, which looks like cheating, and this audience writes Python.
 
 ## 4. The two outputs are identical (1:20–1:45)
 

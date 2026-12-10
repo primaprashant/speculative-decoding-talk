@@ -1,8 +1,8 @@
-// Tokens-per-second scale from 0 to 40 with the 19 tokens/s limit (slides 2 and 3).
+// Tokens-per-second scale from 0 to 50 with the 19 tokens/s limit (slides 2 and 3).
 // One bar for a measured speed.
 
 export const LIMIT = 19;
-const MAX = 40;
+const MAX = 50;
 
 interface Props {
   value: number;
@@ -27,8 +27,14 @@ export default function SpeedScale({ value, label, width }: Props) {
         </span>
       </div>
       <div className="flex h-[48px] items-center gap-4">
-        <div className="h-[36px] bg-ink" style={{ width: `${(value / MAX) * 100}%` }} />
-        <span className="font-bold">{value.toFixed(1)}</span>
+        {/* Below the limit the number sits inside the bar, so the limit line doesn't cross it. */}
+        <div
+          className="flex h-[36px] items-center justify-end bg-ink px-3 font-bold text-paper"
+          style={{ width: `${(value / MAX) * 100}%` }}
+        >
+          {value < LIMIT && value.toFixed(1)}
+        </div>
+        {value >= LIMIT && <span className="font-bold">{value.toFixed(1)}</span>}
       </div>
       <div className="h-[2px] bg-rule-strong" />
       <div className="relative h-[42px] text-ink-muted">

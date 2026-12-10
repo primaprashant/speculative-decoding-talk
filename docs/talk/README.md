@@ -32,7 +32,7 @@ Markers used in these files:
 
 Guess with a small model. Check with the big one. The output follows the big model's odds exactly.
 
-The talk opens with a hard limit: this model can't run faster than 19 tokens/s on this laptop, because every token reads all 8 GB of weights. Then a race: the same model writes the same Python function at 36 tokens/s, with identical output in greedy mode. That raises three questions, and the rest of the talk answers them.
+The talk opens with a hard limit: this model can't run faster than 19 tokens/s on this laptop, because every token reads all 8 GB of weights. Then a race: the same model writes the same Python function at 45 tokens/s, with identical output in greedy mode. That raises three questions, and the rest of the talk answers them.
 
 | | Question | Answered in |
 | --- | --- | --- |
