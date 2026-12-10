@@ -20,4 +20,6 @@ Slides for the PyCon Mini Tokyo 2026 talk "Speculative Decoding in 100 Lines of 
 
 Run the dev server in the background with `npx astro dev --background` (manage it with `astro dev stop`, `status` and `logs`).
 
+Work and commit directly on `main`. Don't create branches.
+
 `drafts/` is git-ignored and holds unaccepted drafts (speaker notes, the original brief). Don't build from it.
