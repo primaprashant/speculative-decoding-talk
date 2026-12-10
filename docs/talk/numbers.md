@@ -19,7 +19,7 @@
 | Qwen3 vocabulary size | 151,936 | Model config, measured logits shape `(1, 10, 151936)` |
 | Next token after that sentence, Qwen3-4B bf16 | coffee 0.858, tea 0.090, milk 0.0001 | Measured with `mlx_lm` |
 | Next greedy tokens after that sentence, Qwen3-4B bf16 (slide 8), top 3 each | coffee 0.858, tea 0.090, black 0.011. "." 0.809, "," 0.159, and 0.009. " I" 0.256, It 0.199, What 0.094 | Measured with `mlx_lm`, float32 softmax, raw text |
-| Part 4 example, 1,000,000 simulated rounds (p = 0.6, 0.3, 0.1; q = 0.35, 0.15, 0.5) | Correct rule 0.599, 0.301, 0.100 (distance 0.0008). Resample from p: 0.589, 0.271, 0.140 (distance 0.040) | numpy simulation, seed 0 |
+| Part 4 example, 1,000,000 simulated rounds (p = 0.6, 0.3, 0.1; q = 0.35, 0.15, 0.5) | Correct rule 0.599, 0.301, 0.100 (distance 0.0008). Resample from p: 0.589, 0.271, 0.140 (distance 0.040) | numpy simulation, seed 0. Re-run December 2026, same result. `verify()` from `code/speculative.py`, 100,000 rounds: 0.599, 0.301, 0.100 |
 | M5 memory bandwidth | 153 GB/s | Apple newsroom, M5 announcement (Oct 2025) |
 | M5 GPU bf16 math speed (slide 9, the math sliver) | Measured bf16 matmul: 13.2 TFLOP/s at 4096², 8.9 at 8192². 8 GFLOP per token is 0.6–0.9 ms; slide 9 draws 0.9 ms and says "about 1 ms". Apple publishes no figure | `mx.matmul` timing on the M5, December 2026 |
 | Acceptance rate, measured | Guesses kept = (tokens per pass − 1) / k. Code at k = 4: (3.12 − 1) / 4 = 53% | Derived from the talk repo `README.md` table |
@@ -45,7 +45,6 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 
 | Slide | Needs | File |
 | --- | --- | --- |
-| 21–27, 32, 34 | The coffee, tea and milk numbers in [example.md](example.md). Check in the part 4 review. | `src/data/cup-of.ts` |
 | 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
 
 Content still to fill in: the photo (6), the coffee shop name and photo (37), the QR code URL and LinkedIn handle (43).
