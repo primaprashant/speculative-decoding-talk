@@ -3,10 +3,12 @@ import { useStep } from './useStep';
 
 // Slide 1: sentences typed by speculative decoding, on a loop while the slide shows.
 // The small model's guesses appear faint in vermilion, one pass checks them all at once:
-// kept guesses turn solid, the first wrong one is struck out, and the big model's token
-// follows in indigo.
+// kept guesses turn solid, the first wrong one and those after it are struck out, and the
+// token from the check follows in indigo. Every round has k = 4 guesses and ends with one
+// token from the check, as in the code. Sentence 2 uses the running example's rounds
+// (slides 15–18, 35) with a shorter prompt, so it fits on one line.
 
-type Round = { guesses: string[]; kept: number; fix?: string };
+type Round = { guesses: string[]; kept: number; fix: string };
 type Kind = 'prompt' | 'draft' | 'kept' | 'rejected' | 'big';
 type Token = { text: string; kind: Kind };
 
@@ -16,14 +18,13 @@ const SENTENCES: { prompt: string; rounds: Round[] }[] = [
     prompt: 'Welcome to PyCon',
     rounds: [
       { guesses: [' Mini', ' Tokyo', ' 2025', '!'], kept: 2, fix: ' 2026' },
-      { guesses: ['!'], kept: 1 },
     ],
   },
   {
-    prompt: 'Every morning I brew a',
+    prompt: 'I brew a',
     rounds: [
       { guesses: [' cup', ' of', ' coffee', ' in'], kept: 3, fix: ' with' },
-      { guesses: [' a', ' V60', '.'], kept: 3 },
+      { guesses: [' a', ' V60', ' and', ' a'], kept: 4, fix: ' paper' },
     ],
   },
   {
@@ -81,7 +82,7 @@ export default function TitleStream() {
           setTokens([...done, ...checked]);
           setPasses(r + 1);
           await wait(kept < guesses.length ? PACE.showReject : PACE.showKeep);
-          done = [...done, ...checked.slice(0, kept), ...(fix ? [{ text: fix, kind: 'big' as const }] : [])];
+          done = [...done, ...checked.slice(0, kept), { text: fix, kind: 'big' }];
           setTokens(done);
           await wait(PACE.afterRound);
         }

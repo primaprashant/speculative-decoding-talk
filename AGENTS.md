@@ -22,4 +22,4 @@ Run the dev server in the background with `npx astro dev --background` (manage i
 
 Work and commit directly on `main`. Don't create branches.
 
-`drafts/` is git-ignored and holds unaccepted drafts (speaker notes, the original brief). Don't build from it.
+`drafts/` is git-ignored and holds unaccepted drafts (speaker notes, the original brief). Don't build from it, and ignore the speaker notes entirely: don't check or update them.
