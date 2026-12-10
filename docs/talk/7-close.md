@@ -27,12 +27,12 @@ Goal: the moment people who drifted off come back. Give them three things they c
 
   | Tool | Turn it on |
   | --- | --- |
-  | llama.cpp | `llama-server -m big.gguf -md small.gguf --spec-draft-n-max 4` |
+  | llama.cpp | `llama-server -m big -md small --spec-type draft-simple --spec-draft-n-max 4` |
   | MLX-LM | `mlx_lm.generate --model big --draft-model small --num-draft-tokens 4` |
   | vLLM | `--speculative-config '{"model": "small", "num_speculative_tokens": 4}'` |
   | LM Studio | Speculative Decoding, then Draft Model, in the chat sidebar |
 
-  Checked against each tool's docs in December 2026: llama.cpp server README, mlx-lm `generate.py`, vLLM draft-model docs, LM Studio speculative decoding docs.
+  Checked against each tool's code or docs in December 2026: llama.cpp `common/arg.cpp` and `docs/speculative.md`, mlx-lm `generate.py`, vLLM draft-model docs, LM Studio speculative decoding docs.
 
 - **Visual:** the three blocks as columns, no boxes. The tool lines in mono, muted, at the bottom. Heading: "Use it for one user and predictable text".
 - **Point:** each block maps to a part of the talk: worth it when compute is idle (part 2), set up so the small model guesses like the big one (parts 3 and 4), tune k by the acceptance rate (part 6).

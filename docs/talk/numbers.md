@@ -26,12 +26,9 @@
 | Acceptance rate, measured | Guesses kept = (tokens per pass − 1) / k. Code at k = 5: (3.85 − 1) / 5 = 57% | k sweep |
 | Guess chain on slide 39 | 0.9 per guess: 5.2 tokens per pass at k = 6. 0.5 per guess: 2.0 | Computed, illustrative per-guess chances |
 | Original papers | Leviathan, Kalman, Matias, arXiv 2211.17192 (Nov 2022, ICML 2023 oral). Chen et al., arXiv 2302.01318 (Feb 2023, DeepMind). | arXiv |
-| Tool flags (slide 42) | llama.cpp `-md`, `--spec-draft-n-max`. MLX-LM `--draft-model`, `--num-draft-tokens`. vLLM `--speculative-config` with `model` and `num_speculative_tokens`. LM Studio: Speculative Decoding, Draft Model | Checked December 2026: llama.cpp `tools/server/README.md`, mlx-lm `generate.py`, vLLM draft-model docs, LM Studio docs |
-| MLX-LM flags | `--draft-model`, `--num-draft-tokens` | `[VERIFY]` `mlx_lm/generate.py` |
-| LM Studio setting name | "Speculative Decoding" in the model settings | `[VERIFY]` LM Studio docs |
-| vLLM flag | `--speculative-config` | `[VERIFY]` vLLM docs |
+| Tool flags (slide 42) | llama.cpp `-md`, `--spec-type draft-simple` (without it a plain draft model gets type `none`), `--spec-draft-n-max`. MLX-LM `--draft-model`, `--num-draft-tokens`, run on the M5. vLLM `--speculative-config` with `model` and `num_speculative_tokens`; `method` is optional and detected from the draft model (the docs example sets `draft_model`; the short form was not run). LM Studio: Speculative Decoding, then Draft Model, in the chat sidebar; needs Power User mode, labels not checked in the app | Checked December 2026: llama.cpp `common/arg.cpp`, `common/speculative.cpp`, `docs/speculative.md`; mlx-lm `generate.py`; vLLM draft-model docs; LM Studio docs |
 | Default k in tools (slide 40) | llama.cpp `--spec-draft-n-max` 3, MLX-LM `--num-draft-tokens` 3, LM Studio 3 (blog posts, not official docs), vLLM no default | llama.cpp `common/common.h`, `mlx_lm/generate.py`, vLLM `config/speculative.py`, December 2026 |
-| Tools that report the acceptance rate (slide 38) | llama.cpp logs `draft acceptance rate`. vLLM exposes `spec_decode` metrics (names in flux in V1) | llama.cpp `docs/speculative.md`, vLLM metrics design doc |
+| Tools that report the acceptance rate (slide 38) | llama-server logs `draft acceptance = …`. vLLM exposes `spec_decode` metrics (names in flux in V1) | llama.cpp `docs/speculative.md`, vLLM metrics design doc |
 
 ## Data still to collect
 
@@ -43,5 +40,3 @@ Run these with `code/` (see its README).
 ## Slides waiting on data
 
 None. All slide data is measured or marked illustrative.
-
-Content still to fill in: the photo (6), the coffee shop name and photo (37), the QR code URL and LinkedIn handle (43).

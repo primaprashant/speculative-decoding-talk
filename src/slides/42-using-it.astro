@@ -10,7 +10,7 @@ const blocks = [
 ];
 
 const tools = [
-  { name: 'llama.cpp', how: 'llama-server -m big.gguf -md small.gguf --spec-draft-n-max 4' },
+  { name: 'llama.cpp', how: 'llama-server -m big -md small --spec-type draft-simple --spec-draft-n-max 4' },
   { name: 'MLX-LM', how: 'mlx_lm.generate --model big --draft-model small --num-draft-tokens 4' },
   { name: 'vLLM', how: `--speculative-config '{"model": "small", "num_speculative_tokens": 4}'` },
   { name: 'LM Studio', how: 'Speculative Decoding, then Draft Model, in the chat sidebar' },
