@@ -58,7 +58,7 @@ Assume the audience knows LLM decoding is limited by memory bandwidth, and that 
 ## 6. About me (2:10–2:30)
 
 - **Purpose:** 20 seconds of background, then move on.
-- **On screen:** photo `[placeholder]`, then one line each:
+- **On screen:** photo (`public/images/prashant.jpg`), then one line each:
   - Prashant Anand
   - Founder, Orthonormal Labs
   - Author, Agentic Coding Weekly
