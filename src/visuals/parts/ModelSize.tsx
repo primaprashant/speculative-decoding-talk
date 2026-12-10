@@ -1,7 +1,7 @@
-// A model's size in memory as squares of 100 MB: 80 for the big model (8 GB), 4 for the
-// small one (0.4 GB). Big in the big color, small in accent, like their p and q bars. Static.
+// A model's size in memory as squares of 100 MB: 80 for the big model (8.04 GB), 3 for the
+// small one (0.34 GB). Big in the big color, small in accent, like their p and q bars. Static.
 
-const SIZE = { big: 80, small: 4 };
+const SIZE = { big: 80, small: 3 };
 const COLUMNS = 10;
 
 interface Props {

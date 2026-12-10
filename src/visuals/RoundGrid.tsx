@@ -56,7 +56,7 @@ export default function RoundGrid({ rows = 3, stagger = false, code }: Props) {
       {/* The small model: its q bars, then its guesses. */}
       <div className={`flex flex-col items-end gap-2 pr-10 text-right text-ink-muted ${draftRow}`}>
         <ModelSize kind="small" cell={14} />
-        <p className="whitespace-nowrap tabular-nums">{code ? <span className="font-mono text-ink">q</span> : 'small model, 4 × 5 ms'}</p>
+        <p className="whitespace-nowrap tabular-nums">{code ? <span className="font-mono text-ink">q</span> : 'small model, 4 × 4 ms'}</p>
       </div>
       {ROUND_COLUMNS.map(({ guess, q }, i) => (
         <div key={i} className={`${draftRow} ${guess ? shown(i) : ''}`}>

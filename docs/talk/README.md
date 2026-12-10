@@ -45,7 +45,7 @@ Near the end the race comes back (38), and every part of it can now be explained
 ## Measurement setup
 
 - Big model: `mlx-community/Qwen3-4B-bf16`, about 8 GB.
-- Small model: `mlx-community/Qwen3-0.6B-4bit`, about 0.4 GB.
+- Small model: `mlx-community/Qwen3-0.6B-4bit`, about 0.3 GB.
 - Laptop: Apple M5, 32 GB. All speed numbers and the recorded race were measured on this setup. Nothing runs live in the talk.
 - Code: [speculative.py](speculative.py), from `~/tries/2026-10-27-pycon-speculative-decoding-talk/`. 120 lines, 95 non-blank, 64 lines of code. Uses `mlx` and `mlx-lm`.
 

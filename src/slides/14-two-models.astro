@@ -2,11 +2,11 @@
 import Slide from '../components/Slide.astro';
 import ModelSize from '../visuals/parts/ModelSize';
 
-// Slide 14: the two models, sized by memory in 100 MB squares. Small model speed `[VERIFY]`
-// against the 4.7 ms in backup B5.
+// Slide 14: the two models, sized by memory in 100 MB squares. Time per pass measured with one
+// token in and a 300-token context (docs/talk/numbers.md).
 const models = [
-  { kind: 'big', name: 'Big model', model: 'Qwen3-4B, 8 GB in bf16, about 69 ms per pass', role: 'The one whose output we want.', aka: 'target model' },
-  { kind: 'small', name: 'Small model', model: 'Qwen3-0.6B, 0.4 GB in 4-bit, about 5 ms per pass', role: 'A fast guesser.', aka: 'draft model' },
+  { kind: 'big', name: 'Big model', model: 'Qwen3-4B, 8 GB in bf16, about 68 ms per pass', role: 'The one whose output we want.', aka: 'target model' },
+  { kind: 'small', name: 'Small model', model: 'Qwen3-0.6B, 0.3 GB in 4-bit, about 4 ms per pass', role: 'A fast guesser.', aka: 'draft model' },
 ] as const;
 ---
 

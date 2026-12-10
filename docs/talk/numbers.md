@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Speed-up by text type (Qwen3-4B-bf16 + Qwen3-0.6B-4bit, greedy, best k) | 4.18×, 2.53×, 2.02×, 1.57× | Talk repo `README.md` |
 | Same, sampling at T=0.7, k=4 | 3.12×, 1.97×, 1.66×, 1.29× | Same |
+| Model sizes on disk (slide 14) | Qwen3-4B bf16: 8.04 GB. Qwen3-0.6B 4-bit: 0.34 GB. Same `tokenizer.json`, vocabulary 151,936 | Hugging Face cache, December 2026 |
 | Plain decoding speed, Qwen3-4B bf16 | 14.2–14.8 tok/s (15.0 in the race) | Same |
 | The race (slides 3, 4, 38): `is_palindrome` prompt, greedy, k=5, first 108 tokens | 15.0 vs 44.8 tok/s, 3.0×. 26 big passes, 4.2 tokens per pass, 63% of guesses kept, identical output. From 3 runs of 200 tokens: 2.90×, 2.82×, 2.81× (middle one shown, cut to fit) | `src/data/race-trace.json`, recorded December 2026 with `code/` |
 | Time per pass by tokens fed in, Qwen3-4B bf16 (slide 10) | 68.0, 67.2, 67.4, 69.3, 84.5 ms for 1, 2, 4, 8, 16 | Re-measured December 2026: 300-token context, median of 30 passes |
@@ -44,7 +45,7 @@ Placeholder data is marked `PLACEHOLDER` in its file. Slides that show it say so
 
 | Slide | Needs | File |
 | --- | --- | --- |
-| 15–18, 21–27, 32, 34 | The illustrative bars and rounds in [example.md](example.md), including the extra columns for rounds 1 and 2. `src/data/example.ts` still has the old coffee-gear sampling numbers (V60, Chemex, machine) and no per-column bars for round 1. | `src/data/example.ts` |
+| 21–27, 32, 34 | The coffee, tea and milk numbers in [example.md](example.md). Check in the part 4 review. | `src/data/cup-of.ts` |
 | 40 | k sweep on the bf16 big model for all four prompts. Shows "[placeholder data]". | `src/data/k-sweep.ts` |
 
 Content still to fill in: the photo (6), the coffee shop name and photo (37), the QR code URL and LinkedIn handle (43).

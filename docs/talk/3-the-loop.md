@@ -9,13 +9,13 @@ Uses the rounds in [example.md](example.md). Probability bars on these slides ar
 ## 14. A small model can guess most of the next tokens (7:30–8:10)
 
 - **On screen:** two columns.
-  - Big model: Qwen3-4B. 8 GB (bf16). About 69 ms per pass. "The one whose output we want."
-  - Small model: Qwen3-0.6B. 0.4 GB (4-bit). About 5 ms per pass `[VERIFY]` against the 4.7 ms in backup B5. "A fast guesser."
+  - Big model: Qwen3-4B. 8 GB (bf16). About 68 ms per pass. "The one whose output we want."
+  - Small model: Qwen3-0.6B. 0.3 GB (4-bit, 0.34 GB on disk). About 4 ms per pass (4.4 measured, backup B5). "A fast guesser."
   - Below both: "Same family, same tokenizer. That's the one hard requirement."
   - Last line, larger: "Most next tokens are obvious, like 'a cup of ___'. A small model gets many of them right."
 - **Visual:** `[VISUAL: two-models]` Two rectangles, sized to scale by model size. Reuse these two shapes in later diagrams.
 - **Point:** this answers part 2's question. The extra tokens for one trip through the weights come from a cheap guesser, and most text is easy enough to guess.
-- **Note:** the small model is about 14× faster per pass (69 / 4.7). Introduce "target" and "draft" here, once. Part 6 shows which text is easy and which isn't.
+- **Note:** the small model is about 15× faster per pass (68 / 4.4). Introduce "target" and "draft" here, once. Part 6 shows which text is easy and which isn't.
 
 ## Slides 15 to 17 share one layout
 
@@ -33,7 +33,7 @@ Each bar chart shows the top 3 tokens with the guessed token's bar marked. The n
 ## 15. Step 1: the small model guesses k tokens (8:10–9:00)
 
 - **On screen:** rows 1 and 2. The context, the 4 guesses "cup of coffee in" in the guess color, and the small model's bars `q` above each guess.
-- **Visual:** the four columns appear left to right, about 250 ms apart, and stay. Each column's bars and its sampled token appear together. Beside the small model box: "4 small passes ≈ 4 × 5 ms".
+- **Visual:** the four columns appear left to right, about 250 ms apart, and stay. Each column's bars and its sampled token appear together. Beside the small model box: "4 small passes ≈ 4 × 4 ms".
 - **Point:** the small model samples its guesses the same way the big model would sample, with the same temperature, so its guesses look like the big model's. We keep its bars. The check needs them.
 - **Line on slide:** "Like autocomplete in your editor: nothing is committed yet."
 
