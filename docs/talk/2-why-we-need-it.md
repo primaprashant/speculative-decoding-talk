@@ -22,15 +22,16 @@ logits = model(mx.array(tokens)[None])   # in: (1, 10)   out: (1, 10, 151936)
 ## 8. Decoding keeps only the last row (3:30–4:20)
 
 - **Purpose:** plain decoding as Python the audience can read.
-- **On screen:** the animation on the left, the plain loop from `speculative.py` on the right. Highlight `[-1]` and `tokens.append(...)`.
+- **On screen:** the animation on the left, the plain loop, cut straight from `code/speculative.py`, on the right. Highlight `[-1]` and `tokens.append(...)`.
 
 ```python
-def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
-    """Plain autoregressive decoding: one full forward pass of the model per token."""
+def generate(
+    model, prompt: list[int], max_tokens: int, temperature: float = 0.0, eos: int | None = None
+) -> list[int]:
     lm, tokens = LM(model, temperature), list(prompt)
     while len(tokens) - len(prompt) < max_tokens and tokens[-1] != eos:
         tokens.append(sample(lm.probs(tokens)[-1]))
-    return finish(tokens[len(prompt):], max_tokens, eos)
+    return finish(tokens[len(prompt) :], max_tokens, eos)
 ```
 
 - **Visual:** `[VISUAL: autoregressive-loop]` Three passes stacked top to bottom, one row each, all staying on screen. Each row shows the text so far, the model box, the last row's bars, and the token it adds. The text grows by one token per row: pass 1 adds "coffee", pass 2 adds ".", pass 3 adds "I" (Qwen3-4B's greedy picks, measured). One row per click. Beside the rows: "200 tokens = 200 passes".
@@ -44,7 +45,7 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
   - Each weight does 1 multiply and 1 add per token, then it's done.
   - 8 GB moved for about 8 billion operations.
   - The speed scale from slide 2 in a corner, as a reminder: limit 19, measured 15.0.
-- **Visual:** `[VISUAL: memory-to-chip]` A static diagram, all on screen at once. A large block labelled "VRAM: 8 GB of weights", with "unified memory on a Mac" underneath in small muted text. A small block labelled "Compute cores". A narrow link between them, labelled "8 GB per token at 153 GB/s". Below, one bar for the time of one token: a long part "moving weights" and a thin sliver "math". `[VERIFY]` the M5 GPU's peak bf16 FLOP/s to draw the sliver to scale. Otherwise label the bar "not to scale".
+- **Visual:** `[VISUAL: memory-to-chip]` A static diagram, all on screen at once. A large block labelled "VRAM: 8 GB of weights", with "unified memory on a Mac" underneath in small muted text. A small block labelled "Compute cores". A narrow link between them, labelled "8 GB per token at 153 GB/s". Below, one bar for the time of one token: a long part "moving weights" and a thin sliver "math". The sliver is to scale: 8 GFLOP at the measured 9–13 TFLOP/s is 0.6–0.9 ms, drawn as 0.9 ms against 52 ms.
 - **Point:** the math is easy. Moving the weights is the work, and all that moving gives back one token.
 
 ## 10. Checking 8 tokens costs about the same as 1 (5:10–6:00)
@@ -54,14 +55,14 @@ def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
 
   | Tokens in one pass | 1 | 2 | 4 | 8 | 16 |
   | --- | --- | --- | --- | --- | --- |
-  | Time (ms) | 69.3 | 68.5 | 68.3 | 70.3 | 83.7 |
+  | Time (ms) | 68.0 | 67.2 | 67.4 | 69.3 | 84.5 |
 
 - **Visual:** `[VISUAL: flat-latency-chart]`
   - The measured line stays almost flat up to 8 tokens, then rises a little at 16.
-  - A dashed reference line, "if each token cost a full pass" (69 ms × n), rises steeply.
+  - A dashed reference line, "if each token cost a full pass" (68 ms × n), rises steeply.
   - Optional second step: the slide 9 diagram again, with 8 tokens going through on one trip of the weights.
 - **Point:** the weights are read once either way, so the extra tokens are nearly free. With slide 7, that's 8 tokens in and 8 predictions out for the price of one. But when writing, we only ever have one new token to feed in.
-- **Note:** 4-bit models don't stay flat on MLX (Qwen3-8B-4bit: 37.7 → 98.4 ms from 1 to 8 tokens). That's why the demo uses a bf16 big model. Details in backup B5.
+- **Note:** 4-bit models don't stay flat on MLX (Qwen3-8B-4bit: 38.2 → 81.0 ms from 1 to 8 tokens). That's why the demo uses a bf16 big model. Details in backup B5.
 
 ## 11. Batching helps servers, not one user (6:00–7:00)
 

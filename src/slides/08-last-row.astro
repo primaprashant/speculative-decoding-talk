@@ -2,21 +2,16 @@
 import Slide from '../components/Slide.astro';
 import Code from '../components/Code.astro';
 import LastRow from '../visuals/LastRow';
+import source from '../../code/speculative.py?raw';
 
-const code = `
-def generate(model, prompt, max_tokens, temperature=0.0, eos=None):
-    """Plain autoregressive decoding: one full forward pass of the model per token."""
-    lm, tokens = LM(model, temperature), list(prompt)
-    while len(tokens) - len(prompt) < max_tokens and tokens[-1] != eos:
-        tokens.append(sample(lm.probs(tokens)[-1]))
-    return finish(tokens[len(prompt):], max_tokens, eos)
-`;
+// The plain loop, cut straight from code/speculative.py.
+const code = source.split('\n\n\n').find((block) => block.startsWith('def generate('))!.trim();
 ---
 
 <Slide title="Decoding keeps only the last row">
   <LastRow />
   <div class="mt-auto flex items-end justify-between">
-    <Code code={code} focus={['5']} />
+    <Code code={code} focus={['6']} />
     <p class="text-body font-bold whitespace-nowrap"><span class="highlight">200 tokens = 200 passes</span></p>
   </div>
 </Slide>

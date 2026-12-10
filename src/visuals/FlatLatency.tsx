@@ -1,17 +1,20 @@
 // Slide 10: time per forward pass barely changes with the number of tokens fed in,
 // against the cost if each token needed its own pass. Static.
 
+// Measured December 2026, median of 30 passes. Sources in docs/talk/numbers.md.
 const measured: [number, number][] = [
-  [1, 69.3],
-  [2, 68.5],
-  [4, 68.3],
-  [8, 70.3],
-  [16, 83.7],
+  [1, 68.0],
+  [2, 67.2],
+  [4, 67.4],
+  [8, 69.3],
+  [16, 84.5],
 ];
 const labelled = [1, 8, 16];
+const ONE = measured[0][1]; // one token, one pass
+const AT_8 = measured[3][1];
 const reference: [number, number][] = [
-  [1, 69.3],
-  [16, 69.3 * 16],
+  [1, ONE],
+  [16, ONE * 16],
 ];
 const xTicks = [1, 2, 4, 8, 16];
 const yTicks = [0, 250, 500, 750, 1000];
@@ -63,10 +66,10 @@ export default function FlatLatency() {
             if each token cost a full pass
           </text>
           {/* At 8 tokens: one pass vs eight separate passes. */}
-          <line x1={px(8)} x2={px(8)} y1={py(70.3) - 14} y2={py(69.3 * 8) + 14} stroke="var(--color-ink)" strokeWidth={2} />
-          <circle cx={px(8)} cy={py(69.3 * 8)} r={6} fill="var(--color-rule-strong)" />
-          <text x={px(8) - 20} y={py(69.3 * 8) + 10} textAnchor="end" fill={muted} className="tabular-nums">
-            554
+          <line x1={px(8)} x2={px(8)} y1={py(AT_8) - 14} y2={py(ONE * 8) + 14} stroke="var(--color-ink)" strokeWidth={2} />
+          <circle cx={px(8)} cy={py(ONE * 8)} r={6} fill="var(--color-rule-strong)" />
+          <text x={px(8) - 20} y={py(ONE * 8) + 10} textAnchor="end" fill={muted} className="tabular-nums">
+            {Math.round(ONE * 8)}
           </text>
         </g>
 

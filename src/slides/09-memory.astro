@@ -4,9 +4,9 @@ import WeightsTrip from '../visuals/parts/WeightsTrip';
 import SpeedScale from '../visuals/parts/SpeedScale';
 
 // Slide 9: why the slide 2 limit exists. 8 GB / 153 GB/s = 52 ms per token.
-// The math time is an estimate (Apple publishes no bf16 FLOP/s for the M5), see docs/talk/numbers.md.
+// The math time is measured: 8 GFLOP at the M5's measured bf16 matmul speed, see docs/talk/numbers.md.
 const WEIGHTS_MS = 52;
-const MATH_MS = 1.5;
+const MATH_MS = 0.9;
 const total = WEIGHTS_MS + MATH_MS;
 ---
 

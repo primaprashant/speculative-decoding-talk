@@ -8,7 +8,8 @@
 | Same, sampling at T=0.7, k=4 | 3.12×, 1.97×, 1.66×, 1.29× | Same |
 | Plain decoding speed, Qwen3-4B bf16 | 14.2–14.8 tok/s (15.0 in the race) | Same |
 | The race (slides 3, 4, 38): `is_palindrome` prompt, greedy, k=5, first 108 tokens | 15.0 vs 44.8 tok/s, 3.0×. 26 big passes, 4.2 tokens per pass, 63% of guesses kept, identical output. From 3 runs of 200 tokens: 2.90×, 2.82×, 2.81× (middle one shown, cut to fit) | `src/data/race-trace.json`, recorded December 2026 with `code/` |
-| Time per pass by tokens fed in, Qwen3-4B bf16 | 69.3, 68.5, 68.3, 70.3, 83.7 ms for 1, 2, 4, 8, 16 | Same |
+| Time per pass by tokens fed in, Qwen3-4B bf16 (slide 10) | 68.0, 67.2, 67.4, 69.3, 84.5 ms for 1, 2, 4, 8, 16 | Re-measured December 2026: 300-token context, median of 30 passes |
+| Same, other models (backup B5) | Qwen3-0.6B bf16: 12.9, 13.0, 12.4, 12.4, 14.6. Qwen3-0.6B 4-bit: 4.4, 4.7, 7.3, 8.8, 11.9. Qwen3-8B 4-bit: 38.2, 38.4, 43.3, 81.0, 104.7 | Same |
 | Story at k=6 with the Qwen3-8B-4bit big model | 0.53× | Same |
 | bf16 near-tie example | `' allows'` 19.125 vs `' index'` 19.0 | Same, finding #1 |
 | This implementation vs `mlx_lm`'s built-in speculative decoding | Within about 10% | Same |
@@ -19,7 +20,7 @@
 | Next greedy tokens after that sentence, Qwen3-4B bf16 (slide 8), top 3 each | coffee 0.858, tea 0.090, black 0.011. "." 0.809, "," 0.159, and 0.009. " I" 0.256, It 0.199, What 0.094 | Measured with `mlx_lm`, float32 softmax, raw text |
 | Part 4 example, 1,000,000 simulated rounds (p = 0.6, 0.3, 0.1; q = 0.35, 0.15, 0.5) | Correct rule 0.599, 0.301, 0.100 (distance 0.0008). Resample from p: 0.589, 0.271, 0.140 (distance 0.040) | numpy simulation, seed 0 |
 | M5 memory bandwidth | 153 GB/s | Apple newsroom, M5 announcement (Oct 2025) |
-| M5 GPU peak bf16 FLOP/s (slide 9, the math sliver) | No official figure. Estimates: about 15 TFLOPS fp16 matrix with neural accelerators, 3.8–5 TFLOPS fp32. 8 GFLOP per token is 0.5–2 ms. Slide 9 draws 1.5 ms and says "about 1 ms" | Apple says only "over 4x M4 peak GPU compute". Estimates from tzakharko.github.io/apple-neural-accelerators-benchmark and cpu-monkey.com |
+| M5 GPU bf16 math speed (slide 9, the math sliver) | Measured bf16 matmul: 13.2 TFLOP/s at 4096², 8.9 at 8192². 8 GFLOP per token is 0.6–0.9 ms; slide 9 draws 0.9 ms and says "about 1 ms". Apple publishes no figure | `mx.matmul` timing on the M5, December 2026 |
 | Acceptance rate, measured | Guesses kept = (tokens per pass − 1) / k. Code at k = 4: (3.12 − 1) / 4 = 53% | Derived from the talk repo `README.md` table |
 | Guess chain on slide 39 | 0.9 per guess: 5.2 tokens per pass at k = 6. 0.5 per guess: 2.0 | Computed, illustrative per-guess chances |
 | Original papers | Leviathan, Kalman, Matias, arXiv 2211.17192 (Nov 2022, ICML 2023 oral). Chen et al., arXiv 2302.01318 (Feb 2023, DeepMind). | arXiv |
