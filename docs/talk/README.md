@@ -26,7 +26,6 @@ Markers used in these files:
 | [backup.md](backup.md) | Speaker notes for Q&A (B1–B10). There are no backup slides |
 | [numbers.md](numbers.md) | Measured numbers, sources, data still to collect |
 | [example.md](example.md) | The illustrative examples: the coffee rounds (parts 3 and 5) and coffee, tea and milk (parts 2, 4 and 5) |
-| [speculative.py](speculative.py) | The full code. Part 5 shows short chunks of it |
 
 ## The idea
 
@@ -47,7 +46,7 @@ Near the end the race comes back (38), and every part of it can now be explained
 - Big model: `mlx-community/Qwen3-4B-bf16`, about 8 GB.
 - Small model: `mlx-community/Qwen3-0.6B-4bit`, about 0.3 GB.
 - Laptop: Apple M5, 32 GB. All speed numbers and the recorded race were measured on this setup. Nothing runs live in the talk.
-- Code: [speculative.py](speculative.py), from `~/tries/2026-10-27-pycon-speculative-decoding-talk/`. 120 lines, 95 non-blank, 64 lines of code. Uses `mlx` and `mlx-lm`.
+- Code: [code/speculative.py](../../code/speculative.py), 81 lines, 64 non-blank, no comments. Uses `mlx` and `mlx-lm`. How to run it: [code/README.md](../../code/README.md).
 
 ## Audience
 
@@ -111,7 +110,7 @@ Before each of parts 2 to 7 a section slide lists all six parts, with the next o
 | 2. Why we need speculative decoding | 2:30–7:30 | 7–12 | One trip through the weights, one token |
 | 3. The loop | 7:30–12:30 | 14–20 | 1 to k + 1 tokens per big pass |
 | 4. Accept and reject | 12:30–17:00 | 21–28 | Same odds, not the same text |
-| 5. The code | 17:00–21:00 | 29–36 | A 15-line loop and a 10-line `verify` |
+| 5. The code | 17:00–21:00 | 29–36 | An 11-line loop and an 8-line `verify` |
 | 6. Which text is easy to guess | 21:00–23:45 | 37–40 | The best k depends on the text |
 | 7. Close | 23:45–25:00 | 41–43, 42b | Final slide stays up during Q&A |
 

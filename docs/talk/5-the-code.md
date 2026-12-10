@@ -2,7 +2,7 @@
 
 Goal: the flowchart from slide 27b as Python. The loop first, then one slide per step, each beside the picture it implements. Nothing new to learn here. The audience should recognize every line.
 
-Code comes from [speculative.py](speculative.py). Keep slide code in sync with that file. Each slide shows one short chunk, never the whole file. Line numbers below refer to that file. On the step slides (30 to 33) the code is shown large, without comments or docstrings: the pictures and the speaker carry them.
+Code comes from [code/speculative.py](../../code/speculative.py), the plain file with no comments. `src/data/code.ts` cuts each chunk out of it, so the slides can't drift from the code. Each slide shows one short chunk, never the whole file. On the step slides (30 to 33) the code is shown large: the pictures and the speaker explain it.
 
 There is no slide 34: greedy is covered by slide 21, and the rest of the talk is about sampling.
 
@@ -10,33 +10,29 @@ The cache gets one sentence wherever it shows up: the models remember tokens the
 
 ## 29. The loop is four steps (17:00–17:30)
 
-- **Purpose:** the whole algorithm in about 15 lines, mapped onto the flowchart the audience already knows.
-- **On screen:** the loop from `speculative_generate`, lines 102–119 with blank lines removed. Above it, a strip of the flowchart's four steps: Guess, Check, Keep or replace, Rewind.
+- **Purpose:** the whole algorithm in 11 lines, mapped onto the flowchart the audience already knows.
+- **On screen:** the `while` loop from `speculative_generate`. Above it, a strip of the flowchart's four steps: Guess, Check, Keep or replace, Rewind.
 
 ```python
 while len(tokens) - len(prompt) < max_tokens and eos not in tokens[len(prompt) :]:
-    # 1. Draft: the small model guesses k tokens, one at a time.
     guesses, q = [], []
     for _ in range(k):
         q.append(draft.probs(tokens + guesses)[-1])
         guesses.append(sample(q[-1]))
-    # 2. Check: the big model scores every guess in ONE forward pass.
     p = target.probs(tokens + guesses)[-(k + 1) :]
-    # 3. Keep guesses up to the first rejection, plus one token from the check.
     new_tokens = verify(guesses, mx.stack(q), p)
     tokens += new_tokens
     accepted.append(len(new_tokens) - 1)
-    # 4. Both models forget the rejected guesses.
     target.rewind(len(tokens) - 1)
     draft.rewind(len(tokens) - 1)
 ```
 
-- **Visual:** `[VISUAL: code-to-flowchart]` It opens with the four numbered comments in focus. Four clicks, one per step: each brings that step's lines and its box in the strip into focus. (The full flowchart doesn't fit beside readable code.)
+- **Visual:** `[VISUAL: code-to-flowchart]` It opens with the whole loop. Four clicks, one per step: each brings that step's lines and its box in the strip into focus. (The full flowchart doesn't fit beside readable code.)
 - **Point:** the next four slides take one step each.
 
 ## 30. Step 1: the small model guesses (17:30–18:00)
 
-- **On screen:** lines 104–107, large.
+- **On screen:** the four guess lines from the loop, large.
 
 ```python
 guesses, q = [], []
@@ -50,7 +46,7 @@ for _ in range(k):
 
 ## 31. Step 2: the big model checks in one pass (18:00–18:35)
 
-- **On screen:** line 110, large, and `LM.probs` (lines 45–48) small underneath.
+- **On screen:** the check line from the loop, large, and `LM.probs` small underneath.
 
 ```python
 p = target.probs(tokens + guesses)[-(k + 1) :]
@@ -58,7 +54,6 @@ p = target.probs(tokens + guesses)[-(k + 1) :]
 
 ```python
 def probs(self, tokens: list[int]) -> mx.array:
-    """Read the tokens not seen yet; return one next-token distribution per token read."""
     logits = self.model(mx.array(tokens[self.seen() :])[None], cache=self.cache)[0]
     return to_probs(logits, self.temperature)
 ```
@@ -68,21 +63,17 @@ def probs(self, tokens: list[int]) -> mx.array:
 
 ## 32. Step 3: keep guesses until one is rejected (18:35–19:30)
 
-- **On screen:** the body of `verify`, lines 73–84.
+- **On screen:** the body of `verify`.
 
 ```python
 kept = []
 for i, guess in enumerate(guesses):
-    # Accept with probability min(1, p/q): always if the target likes the
-    # guess at least as much as the draft did, otherwise only sometimes.
     if mx.random.uniform().item() < (p[i, guess] / q[i, guess]).item():
         kept.append(guess)
     else:
-        # Rejected: resample from the probability mass the draft
-        # under-predicted. This is what makes the output distribution exact.
         residual = mx.maximum(p[i] - q[i], 0)
         return kept + [sample(residual / residual.sum())]
-return kept + [sample(p[-1])]  # All guesses accepted: a bonus token for free.
+return kept + [sample(p[-1])]
 ```
 
 - **Visual:** `[VISUAL: verify-code]` Three clicks. Each focuses a few lines and puts the matching part 4 numbers beside them, small. Each set of numbers stays when the next appears:
@@ -93,7 +84,7 @@ return kept + [sample(p[-1])]  # All guesses accepted: a bonus token for free.
 
 ## 33. Step 4: both models forget the rejected guesses (19:30–19:55)
 
-- **On screen:** lines 118–119 and `LM.rewind` (lines 50–53).
+- **On screen:** the two rewind lines from the loop and `LM.rewind`.
 
 ```python
 target.rewind(len(tokens) - 1)
@@ -113,8 +104,8 @@ def rewind(self, n: int) -> None:
 ## 35. The same text in 2 big passes instead of 9 (20:20–20:40)
 
 - **On screen:** the same text, "cup of coffee with a V60 and a paper", written twice in large type.
-  - Plain: line 62, `tokens.append(...)`. A bracket under every token: 9 big passes.
-  - Speculative: lines 113–114, `tokens += new_tokens`. Brackets under rounds 1 and 2: 2 big passes. Token colors as everywhere: guesses `accent`, tokens from the check `ink`.
+  - Plain: `tokens.append(...)` from `generate`. A bracket under every token: 9 big passes.
+  - Speculative: `new_tokens = verify(...)` and `tokens += new_tokens` from the loop. Brackets under rounds 1 and 2: 2 big passes. Token colors as everywhere: guesses `accent`, tokens from the check `ink`.
 - **Point:** same shape, a `while` loop that adds tokens. The only difference is how many tokens each pass of the big model adds.
 
 ## 36. Checkpoint 4 (20:40–21:00)
@@ -130,5 +121,5 @@ def rewind(self, n: int) -> None:
   - Keep guesses up to the first rejection, plus one token from the check: 1 to k + 1 tokens per pass.
   - Accept a guess with probability `min(1, p/q)`. On rejection, sample from what's missing, `max(p − q, 0)`.
   - Kept plus missing equals the big model's odds, for any small model.
-  - In code: a 15-line loop and a 10-line `verify`.
+  - In code: an 11-line loop and an 8-line `verify` body.
 - **Transition:** "So why was the race 3× faster on code, and not 4×, or 1.5×?"

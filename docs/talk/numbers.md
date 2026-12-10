@@ -14,7 +14,7 @@
 | Story at k=6 with the Qwen3-8B-4bit big model | 0.53× | Same |
 | bf16 near-tie example | `' allows'` 19.125 vs `' index'` 19.0 | Same, finding #1 |
 | This implementation vs `mlx_lm`'s built-in speculative decoding | Within about 10% | Same |
-| Lines in `speculative.py` | 120 total, 95 non-blank, 64 code | Counted |
+| Lines in `code/speculative.py` | 81 total, 64 non-blank, no comments or docstrings | `wc -l`, December 2026 |
 | Tokens in "I can't start my day without a cup of" (Qwen3) | 10, ids 40 646 944 1191 847 1899 2041 264 10525 315 | Measured with `mlx_lm` |
 | Qwen3 vocabulary size | 151,936 | Model config, measured logits shape `(1, 10, 151936)` |
 | Next token after that sentence, Qwen3-4B bf16 | coffee 0.858, tea 0.090, milk 0.0001 | Measured with `mlx_lm` |

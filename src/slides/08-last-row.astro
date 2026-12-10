@@ -2,16 +2,13 @@
 import Slide from '../components/Slide.astro';
 import Code from '../components/Code.astro';
 import LastRow from '../visuals/LastRow';
-import source from '../../code/speculative.py?raw';
-
-// The plain loop, cut straight from code/speculative.py.
-const code = source.split('\n\n\n').find((block) => block.startsWith('def generate('))!.trim();
+import { GENERATE } from '../data/code';
 ---
 
 <Slide title="Decoding keeps only the last row">
   <LastRow />
   <div class="mt-auto flex items-end justify-between">
-    <Code code={code} focus={['6']} />
+    <Code code={GENERATE} focus={['6']} />
     <p class="text-body font-bold whitespace-nowrap"><span class="highlight">200 tokens = 200 passes</span></p>
   </div>
 </Slide>
