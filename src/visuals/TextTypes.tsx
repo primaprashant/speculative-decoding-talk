@@ -3,7 +3,7 @@ import { TEXT_TYPES } from '../data/text-types';
 // Slide 37: speed-up by text type, easy to hard. Bar length is the speed-up, with the share of
 // guesses kept beside it. Static.
 
-const SCALE = 52; // px per 1x
+const SCALE = 38; // px per 1x, so the longest bar (5.65x) fits beside its label
 
 export default function TextTypes() {
   return (

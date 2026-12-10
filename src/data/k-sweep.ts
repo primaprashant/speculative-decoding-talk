@@ -1,10 +1,9 @@
-// PLACEHOLDER k sweep for slide 40, not measured. Replace with
-// `bench.py --target mlx-community/Qwen3-4B-bf16 --k 1 2 3 4 6 8` (docs/talk/numbers.md).
-export const PLACEHOLDER = true;
-export const KS = [1, 2, 3, 4, 6, 8];
+// Slide 40: speed-up against k. Qwen3-4B-bf16 + Qwen3-0.6B-4bit, greedy, 200 tokens, the four
+// bench.py prompts, median of 3 runs on the M5, December 2026 (docs/talk/numbers.md).
+export const KS = [1, 2, 3, 4, 5, 6, 8];
 export const SWEEP = [
-  { name: 'Counting', speedup: [1.8, 2.6, 3.3, 3.8, 4.18, 4.1] },
-  { name: 'Python code', speedup: [1.6, 2.1, 2.4, 2.53, 2.4, 2.2] },
-  { name: 'Explaining', speedup: [1.5, 1.8, 1.95, 2.02, 1.9, 1.7] },
-  { name: 'Story', speedup: [1.4, 1.57, 1.5, 1.35, 1.1, 0.9] },
+  { name: 'Counting', speedup: [1.83, 2.62, 3.37, 3.94, 4.47, 4.94, 5.65] },
+  { name: 'Python code', speedup: [1.67, 2.18, 2.32, 2.41, 2.81, 2.33, 2.21] },
+  { name: 'Explaining', speedup: [1.55, 1.78, 1.85, 2.03, 1.86, 1.68, 1.76] },
+  { name: 'Story', speedup: [1.42, 1.6, 1.64, 1.57, 1.51, 1.4, 1.16] },
 ];

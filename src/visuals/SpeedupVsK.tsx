@@ -1,4 +1,4 @@
-import { KS, PLACEHOLDER, SWEEP } from '../data/k-sweep';
+import { KS, SWEEP } from '../data/k-sweep';
 
 // Slide 40: speed-up against k, one line per text type, each labelled at its end with its best k marked.
 // The 1.0x line is dashed; below it is slower than plain decoding.
@@ -7,7 +7,7 @@ const W = 960;
 const H = 560;
 const PAD = { left: 70, right: 360, top: 20, bottom: 100 };
 const MAX_K = 8;
-const MAX_Y = 4.5;
+const MAX_Y = 6;
 
 const x = (k: number) => PAD.left + ((k - 1) / (MAX_K - 1)) * (W - PAD.left - PAD.right);
 const y = (s: number) => PAD.top + (1 - s / MAX_Y) * (H - PAD.top - PAD.bottom);
@@ -22,7 +22,7 @@ export default function SpeedupVsK() {
         <text x={PAD.left + 12} y={y(1) + 36} className="text-small" fill="var(--color-ink-muted)">
           slower
         </text>
-        {[1, 2, 3, 4].map((s) => (
+        {[1, 2, 3, 4, 5, 6].map((s) => (
           <text key={s} x={PAD.left - 16} y={y(s) + 10} textAnchor="end" className="text-small" fill="var(--color-ink-muted)">
             {s}×
           </text>
@@ -49,7 +49,6 @@ export default function SpeedupVsK() {
           );
         })}
       </svg>
-      {PLACEHOLDER && <p className="absolute top-0 right-0 text-small text-ink-muted">[placeholder data]</p>}
     </div>
   );
 }
