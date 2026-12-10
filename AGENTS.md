@@ -16,6 +16,7 @@ Slides for the PyCon Mini Tokyo 2026 talk "Speculative Decoding in 100 Lines of 
 - [docs/talk/](docs/talk/README.md): the talk brief, what goes on each slide and why; build slides from this
 - [docs/slides.md](docs/slides.md): running the deck, adding slides, steps, code, interactive visuals
 - [docs/design.md](docs/design.md): design tokens and rules; read before any visual change
+- [code/](code/README.md): the Python implementation the talk shows, a uv project. `speculative.py` is the plain file whose line count the title promises; `speculative_annotated.py` is the same code with comments
 
 Run the dev server in the background with `npx astro dev --background` (manage it with `astro dev stop`, `status` and `logs`).
 

@@ -1,0 +1,22 @@
+[project]
+name = "speculative-decoding"
+version = "0.1.0"
+description = "Speculative decoding in 100 lines of Python (MLX, Apple Silicon)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx>=0.32.4",
+    "mlx-lm>=0.32.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
