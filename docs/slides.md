@@ -12,6 +12,8 @@ Present from `npm run preview` in a full-screen Chrome tab. Opening `dist/index.
 
 Keys: Right, Space, PageDown go forward. Left, PageUp go back. Home and End jump to the ends. `F` toggles fullscreen. The URL hash (`#3/2` is slide 3, step 2) keeps your place on reload.
 
+On touch screens (phones, tablets) the deck switches to scroll mode instead: all slides stacked vertically at page width, each at its last step, code focused as at step 0. Visuals count as active while on screen. Check that a new slide still reads well this way.
+
 ## Add a slide
 
 Each file in `src/slides/` is one slide, ordered by filename (`01-title.astro`, `02-...`). Leave gaps or rename to reorder.
@@ -93,5 +95,5 @@ Data lives in `src/data/`. Files marked PLACEHOLDER are listed in [talk/numbers.
 
 - `src/pages/index.astro`: collects slides
 - `src/layouts/Deck.astro`: page shell, stage, progress bar
-- `src/scripts/deck.ts`: keys, steps, hash, scaling
+- `src/scripts/deck.ts`: keys, steps, hash, scaling, scroll mode
 - `src/styles/`: tokens, fonts, code styles

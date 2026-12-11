@@ -1,4 +1,5 @@
 // Slide navigation: keys, steps, URL hash, stage scaling, progress bar.
+// On touch screens the slides stack vertically instead, each at its last step.
 // See docs/slides.md for the step API.
 
 const STAGE_WIDTH = 1920;
@@ -8,6 +9,8 @@ const stage = document.getElementById('stage')!;
 const progress = document.getElementById('progress')!;
 const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
 const stepCounts = slides.map(countSteps);
+
+const scrollMode = matchMedia('(pointer: coarse)').matches;
 
 let index = 0;
 let step = 0;
@@ -19,10 +22,7 @@ function countSteps(slide: HTMLElement): number {
   return Math.max(Number(slide.dataset.steps ?? 0), ...values);
 }
 
-function render() {
-  slides.forEach((slide, i) => slide.toggleAttribute('data-active', i === index));
-
-  const slide = slides[index];
+function showStep(slide: HTMLElement, step: number) {
   slide.dataset.currentStep = String(step);
   slide.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
     el.classList.toggle('is-shown', Number(el.dataset.step) <= step);
@@ -30,9 +30,20 @@ function render() {
   slide.querySelectorAll<HTMLElement>('[data-mark]').forEach((el) => {
     el.classList.toggle('is-marked', Number(el.dataset.mark) <= step);
   });
+}
+
+function showFocus(slide: HTMLElement, step: number) {
   slide.querySelectorAll<HTMLElement>('[data-focus]').forEach((el) => {
     el.classList.toggle('is-focus', el.dataset.focus!.split(' ').includes(String(step)));
   });
+}
+
+function render() {
+  slides.forEach((slide, i) => slide.toggleAttribute('data-active', i === index));
+
+  const slide = slides[index];
+  showStep(slide, step);
+  showFocus(slide, step);
 
   const fraction = slides.length > 1 ? index / (slides.length - 1) : 1;
   progress.style.transform = `scaleX(${fraction})`;
@@ -57,7 +68,8 @@ function prev() {
 }
 
 function fit() {
-  const scale = Math.min(innerWidth / STAGE_WIDTH, innerHeight / STAGE_HEIGHT);
+  const width = document.documentElement.clientWidth;
+  const scale = scrollMode ? width / STAGE_WIDTH : Math.min(width / STAGE_WIDTH, innerHeight / STAGE_HEIGHT);
   stage.style.setProperty('--scale', String(scale));
 }
 
@@ -79,15 +91,41 @@ const keys: Record<string, () => void> = {
   f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
 };
 
-addEventListener('keydown', (event) => {
-  if (event.metaKey || event.ctrlKey || event.altKey) return;
-  const action = keys[event.key];
-  if (!action) return;
-  event.preventDefault();
-  action();
-});
+// Scroll mode: all slides at their last step, code focused as at step 0 (so it fits). Visuals run while in view.
+function startScrollMode() {
+  document.documentElement.classList.add('scroll-mode');
+  slides.forEach((slide, i) => {
+    showStep(slide, stepCounts[i]);
+    showFocus(slide, 0);
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => entry.target.toggleAttribute('data-active', entry.isIntersecting));
+      window.dispatchEvent(new CustomEvent('deck:change'));
+    },
+    { threshold: 0.3 },
+  );
+  slides.forEach((slide) => observer.observe(slide));
+
+  const scrollToHash = () => slides[(parseInt(location.hash.slice(1)) || 1) - 1]?.scrollIntoView();
+  addEventListener('hashchange', scrollToHash);
+  scrollToHash();
+}
+
+function startDeckMode() {
+  addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const action = keys[event.key];
+    if (!action) return;
+    event.preventDefault();
+    action();
+  });
+  addEventListener('hashchange', readHash);
+  readHash();
+}
 
 addEventListener('resize', fit);
-addEventListener('hashchange', readHash);
 fit();
-readHash();
+if (scrollMode) startScrollMode();
+else startDeckMode();
